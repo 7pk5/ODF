@@ -57,7 +57,7 @@ Everything — text extraction, embedding, storage, retrieval — runs **on your
 
 - **Semantic search** — natural-language queries over document *content*, powered by the `BAAI/bge-small-en-v1.5` embedding model (384-dim, ONNX, CPU-only).
 - **Exact-match boosting** — results whose filename or text literally contain the query are boosted above pure-semantic matches, so ID-style lookups (`INV-2024-001`) still rank first.
-- **Spotlight-style overlay UI** — a borderless, always-on-top search bar (CustomTkinter) summoned from anywhere with a global **Ctrl+K** hotkey.
+- **Spotlight-style overlay UI** — a borderless, always-on-top search bar (PySide6 / Qt, styled by the ODF design system in `ui/design/`) summoned from anywhere with a global **Ctrl+K** hotkey.
 - **Incremental indexing** — files are fingerprinted with `MD5(path + mtime)`; unchanged files are skipped on re-index, and entries for deleted files are cleaned up automatically.
 - **Parallel ingestion** — text extraction runs on up to 8 worker threads; the UI never blocks (search, indexing, and model loading all run off the main thread).
 - **Persistent local index** — ChromaDB with HNSW (cosine) storage on disk; index once, search forever.
@@ -84,7 +84,7 @@ ODF is a three-layer desktop application. The UI layer never talks to storage di
 flowchart TB
     subgraph UI["&nbsp;🖥️ Presentation Layer · ui/&nbsp;"]
         HK(["⌨️ Global Hotkey<br/>Ctrl+K · keyboard lib"])
-        SW("🔍 SearchWindow<br/>CustomTkinter overlay")
+        SW("🔍 SearchWindow<br/>PySide6 overlay")
     end
 
     subgraph ENGINE["&nbsp;⚙️ Engine Layer · search_engine/&nbsp;"]
@@ -227,7 +227,7 @@ flowchart LR
 | Vector store | [ChromaDB](https://www.trychroma.com/) (embedded, persistent) | HNSW ANN search, zero-config local persistence, no server process |
 | PDF extraction | `pdfminer.six` | Pure-Python, permissive license, reliable text-layer extraction |
 | DOCX extraction | `python-docx` | Paragraphs + tables |
-| UI | [CustomTkinter](https://customtkinter.tomschimansky.com/) | Modern dark UI on top of stdlib Tkinter — tiny footprint vs Electron/Qt |
+| UI | [PySide6](https://doc.qt.io/qtforpython-6/) (Qt 6) | Native widgets, rich-text highlights, light/dark themes driven by design tokens (`ui/design/tokens.json`) |
 | Global hotkey | `keyboard` | OS-level Ctrl+K registration |
 | Packaging | PyInstaller (`build_exe.py`) + GitHub Actions | One-file Windows EXE, built automatically on version tags |
 
@@ -334,7 +334,10 @@ ODF/
 ├── build_exe.py                # PyInstaller build script → dist/ODF.exe
 ├── requirements.txt
 ├── ui/
-│   └── search_window.py        # Spotlight-style overlay (CustomTkinter)
+│   ├── search_window.py        # Spotlight-style overlay (PySide6)
+│   ├── components.py           # Design-system components (ResultRow, PreviewPane, …)
+│   ├── theme.py                # tokens.json → Qt stylesheet, palette, fonts
+│   └── design/                 # ODF design system tokens + guidelines
 ├── search_engine/
 │   ├── embedder.py             # FastEmbed wrapper (bge-small-en-v1.5, ONNX)
 │   ├── file_indexer.py         # Folder scan, text extraction, fingerprinting

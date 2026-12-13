@@ -79,8 +79,11 @@ def build_exe():
         "--collect-all", "onnxruntime",
         "--collect-all", "tokenizers",
         "--collect-all", "huggingface_hub",
-        "--collect-all", "customtkinter",
         "--collect-all", "pdfminer",
+
+        # Design tokens read at runtime by ui/theme.py
+        "--add-data", f"ui{os.sep}design{os.sep}tokens.json{os.pathsep}ui{os.sep}design",
+        "--add-data", f"ODF_Logo.ico{os.pathsep}.",
 
         # Hidden imports that PyInstaller may miss
         "--hidden-import", "fastembed",

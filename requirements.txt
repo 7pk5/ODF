@@ -11,9 +11,8 @@ fastembed>=0.2.0
 pdfminer.six>=20220524
 python-docx>=0.8.11
 
-# UI
-customtkinter
-pillow
+# UI (Qt)
+PySide6-Essentials>=6.6
 
 # Global hotkey (Ctrl+K)
 keyboard

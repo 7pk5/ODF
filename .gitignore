@@ -269,3 +269,6 @@ graphify-out/.graphify_*.json
 graphify-out/.graphify_*.txt
 graphify-out/.needs_update
 graphify-out/.graphify_old.json
+
+# E2E test screenshots
+tests/e2e/output/
