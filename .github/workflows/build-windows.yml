@@ -48,7 +48,8 @@ jobs:
             --collect-all onnxruntime `
             --collect-all tokenizers `
             --collect-all huggingface_hub `
-            --collect-all customtkinter `
+            --add-data "ui/design/tokens.json;ui/design" `
+            --add-data "ODF_Logo.ico;." `
             --collect-all pdfminer `
             --hidden-import fastembed `
             --hidden-import fastembed.common `

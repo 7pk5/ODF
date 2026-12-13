@@ -1,660 +1,613 @@
 """
-ODF Search Window
-Spotlight-inspired UI: clean, minimal, two-panel layout.
+ODF Search Window (PySide6)
+
+A floating search bar with a results panel below it, styled by the ODF design
+system (ui/design/tokens.json → ui/theme.py). The engine layer is unchanged:
+model loading, searching and indexing run on background threads and report
+back to the Qt main thread through signals.
 """
 
-import customtkinter as ctk
-import tkinter as tk
-from tkinter import filedialog, messagebox
-import threading
+import hashlib
+import logging
 import os
-import datetime
+import threading
 
-from search_engine.vector_search import VectorSearch
+from PySide6.QtCore import QObject, Qt, QTimer, Signal
+from PySide6.QtGui import QColor, QGuiApplication
+from PySide6.QtWidgets import (
+    QApplication, QFileDialog, QFrame, QGraphicsDropShadowEffect, QHBoxLayout,
+    QMessageBox, QScrollArea, QStackedWidget, QVBoxLayout, QWidget,
+)
+
 from search_engine.file_indexer import FileIndexer
-from utils.open_file import open_file
+from search_engine.vector_search import VectorSearch
+from ui import theme
+from ui.components import (
+    Button, EmptyState, FilterChips, PreviewPane, ResultRow, SearchBar,
+    StatusPill, hairline, progress_bar, query_terms, text_label,
+)
+from utils.open_file import open_file, open_folder
 
-# ── Colour palette ───────────────────────────────────────────────
-BG         = "#1c1c1e"   # Window background  (macOS-dark)
-BG_PANEL   = "#242426"   # Right detail panel
-HOVER      = "#3a3a3c"   # Row hover
-SELECTED   = "#0A84FF"   # Apple-blue selection
-SEPARATOR  = "#38383a"   # Divider lines
-TEXT_1     = "#ffffff"   # Primary text
-TEXT_2     = "#98989e"   # Secondary / muted text
-ACCENT     = "#0A84FF"   # Button accent
-DANGER     = "#ff453a"   # Danger / close
+log = logging.getLogger(__name__)
 
-ctk.set_appearance_mode("Dark")
-ctk.set_default_color_theme("blue")
+MAX_FILES = 12          # unique files shown per query
+DEBOUNCE_MS = 280       # wait after the last keystroke
+MIN_QUERY = 2           # characters before searching
 
 
-class SearchWindow:
-    # Layout constants
-    WIDTH         = 740
-    LIST_W        = 400   # left panel width
-    DETAIL_W      = 300   # right panel width  (LIST_W + DETAIL_W = 700 + padding)
-    BAR_H         = 64    # search-bar-only height
-    FOOTER_H      = 38    # always-visible footer
-    IDLE_H        = BAR_H + FOOTER_H   # collapsed window height
-    ROW_H         = 58    # each result row
-    MAX_ROWS      = 6     # rows visible before scrolling
-    MAX_H         = BAR_H + FOOTER_H + MAX_ROWS * ROW_H + 2  # max window height
+class Bridge(QObject):
+    """Signals emitted from worker threads, delivered on the Qt main thread."""
+    ready = Signal(int)                 # files in index
+    failed = Signal(str)
+    results = Signal(int, str, list)    # seq, query, results
+    progress = Signal(int, int)         # done, total
+    indexed = Signal(int)               # files in index after the run
+    index_failed = Signal(str)
+    index_empty = Signal()
+    toggle = Signal()                   # from the global-hotkey thread
 
-    def __init__(self):
-        self.root          = None
+
+class SearchWindow(QWidget):
+    WIDTH = 860          # panel width; the window adds room for the bar's shadow
+    CONTENT_H = 420      # results + preview height
+    PREVIEW_W = 360
+    EMPTY_H = 168       # empty-state height
+
+    def __init__(self, hotkey_label: str = ""):
+        super().__init__()
+        self.hotkey_label = hotkey_label
         self.vector_search = None
-        self.file_indexer  = None
-        self._ready        = False
-        self.results       = []
-        self.selected_idx  = -1
-        self.search_timer  = None
-        self._win_h        = self.IDLE_H
+        self.file_indexer = None
+        self.backend = "loading"        # loading | ready | failed
+        self.files_in_index = 0
+        self.index_pct = None           # None when not indexing
+        self.results_all = []
+        self.results_shown = []
+        self.rows = []
+        self.selected = -1
+        self._seq = 0
+        self._last_query = ""
+
+        self.bridge = Bridge()
+        self.bridge.ready.connect(self._on_ready)
+        self.bridge.failed.connect(self._on_failed)
+        self.bridge.results.connect(self._on_results)
+        self.bridge.progress.connect(self._on_progress)
+        self.bridge.indexed.connect(self._on_indexed)
+        self.bridge.index_failed.connect(self._on_index_failed)
+        self.bridge.index_empty.connect(self._on_index_empty)
+        self.bridge.toggle.connect(self.toggle)
+
+        self.timer = QTimer(self)
+        self.timer.setSingleShot(True)
+        self.timer.setInterval(DEBOUNCE_MS)
+        self.timer.timeout.connect(self._search_now)
+
+        self._build()
+        self.apply_theme()
+        hints = QGuiApplication.styleHints()
+        if hasattr(hints, "colorSchemeChanged"):
+            hints.colorSchemeChanged.connect(lambda *_: self.apply_theme())
+
+        QTimer.singleShot(50, self._start_backend)
+
+    # ── Build ────────────────────────────────────────────────────
+
+    def _build(self):
+        self.setObjectName("Root")
+        self.setWindowTitle("ODF")
+        self.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Window)
+        self.setAttribute(Qt.WA_TranslucentBackground)
+
+        root = QVBoxLayout(self)
+        root.setContentsMargins(28, 16, 28, 28)   # room for shadow-float
+        root.setSpacing(theme.SPACE["space-2"])
+        root.setSizeConstraint(QVBoxLayout.SetFixedSize)
+
+        # SearchBar — the only element with a shadow
+        self.bar = SearchBar(self.hotkey_label)
+        self.bar.setFixedWidth(self.WIDTH)
+        self.shadow = QGraphicsDropShadowEffect(self.bar)
+        self.bar.setGraphicsEffect(self.shadow)
+        self.input = self.bar.input
+        self.input.textChanged.connect(self._on_type)
+        self.input.installEventFilter(self)
+        root.addWidget(self.bar)
+
+        # Panel: [chips + count] / content / footer
+        self.panel = QFrame()
+        self.panel.setObjectName("Panel")
+        self.panel.setFixedWidth(self.WIDTH)
+        pl = QVBoxLayout(self.panel)
+        pl.setContentsMargins(1, 1, 1, 1)
+        pl.setSpacing(0)
+
+        self.body = QWidget()
+        bl = QVBoxLayout(self.body)
+        bl.setContentsMargins(0, 0, 0, 0)
+        bl.setSpacing(0)
+
+        top = QWidget()
+        tl = QHBoxLayout(top)
+        tl.setContentsMargins(16, 12, 16, 12)
+        tl.setSpacing(theme.SPACE["space-2"])
+        self.chips = FilterChips()
+        self.chips.changed.connect(self._render)
+        self.count_lbl = text_label("", "meta", muted=True)
+        tl.addWidget(self.chips, 1)
+        tl.addWidget(self.count_lbl)
+        self.top = top
+        bl.addWidget(top)
+        bl.addWidget(hairline())
+
+        self.stack = QStackedWidget()
+        self.stack.setFixedHeight(self.CONTENT_H)
+
+        # page 0: results list + preview
+        content = QWidget()
+        cl = QHBoxLayout(content)
+        cl.setContentsMargins(8, 8, 12, 12)
+        cl.setSpacing(theme.SPACE["space-2"])
+        self.scroll = QScrollArea()
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.list_host = QWidget()
+        self.list_host.setObjectName("ResultsHost")
+        self.list_lay = QVBoxLayout(self.list_host)
+        self.list_lay.setContentsMargins(0, 0, 4, 0)
+        self.list_lay.setSpacing(2)
+        self.list_lay.addStretch(1)
+        self.scroll.setWidget(self.list_host)
+        cl.addWidget(self.scroll, 1)
+
+        self.preview = PreviewPane()
+        self.preview.setFixedWidth(self.PREVIEW_W)
+        self.preview.open_clicked.connect(self._open_selected)
+        self.preview.folder_clicked.connect(self._open_selected_folder)
+        self.preview.copy_clicked.connect(self._copy_selected_path)
+        cl.addWidget(self.preview)
+        self.stack.addWidget(content)
+
+        # page 1: empty state
+        self.empty = EmptyState()
+        self.stack.addWidget(self.empty)
+        bl.addWidget(self.stack)
+        pl.addWidget(self.body)
+
+        # Footer: IndexStatus · privacy line · actions
+        footer = QFrame()
+        footer.setObjectName("Footer")
+        fl = QHBoxLayout(footer)
+        fl.setContentsMargins(12, 8, 12, 8)
+        fl.setSpacing(theme.SPACE["space-3"])
+        self.pill = StatusPill()
+        self.progress = progress_bar()
+        self.progress.hide()
+        privacy = text_label("Everything stays on this laptop.", "meta", muted=True)
+        self.add_btn = Button("Add folder", "secondary")
+        self.add_btn.setEnabled(False)
+        self.add_btn.clicked.connect(self._add_folder)
+        quit_btn = Button("Quit", "ghost")
+        quit_btn.clicked.connect(QApplication.quit)
+        fl.addWidget(self.pill)
+        fl.addWidget(self.progress, 0, Qt.AlignVCenter)
+        fl.addStretch(1)
+        fl.addWidget(privacy)
+        fl.addWidget(self.add_btn)
+        fl.addWidget(quit_btn)
+        pl.addWidget(footer)
+
+        root.addWidget(self.panel)
+        self.body.hide()
+
+    # ── Theme ────────────────────────────────────────────────────
+
+    @staticmethod
+    def detect_theme() -> str:
+        forced = os.environ.get("ODF_THEME", "").lower()
+        if forced in ("light", "dark"):
+            return forced
+        hints = QGuiApplication.styleHints()
+        if hasattr(hints, "colorScheme") and hints.colorScheme() == Qt.ColorScheme.Dark:
+            return "dark"
+        return "light"   # light is the system's default
+
+    def apply_theme(self):
+        self.theme = self.detect_theme()
+        self.colors = theme.colors(self.theme)
+        app = QApplication.instance()
+        app.setPalette(theme.palette(self.theme))
+        app.setStyleSheet(theme.stylesheet(self.theme))
+        blur, dy, col = theme.shadow(self.theme)
+        self.shadow.setBlurRadius(blur)
+        self.shadow.setOffset(0, dy)
+        self.shadow.setColor(col)
+        self.bar.icon.color = QColor(self.colors["ink-muted"])
+        self.bar.icon.update()
+        self.pill.set_colors(self.colors)
+        if self.results_shown:           # highlights are inline colours
+            self._render(keep_selection=True)
+        log.info("Theme: %s", self.theme)
 
     # ── Window lifecycle ─────────────────────────────────────────
 
-    def toggle_window(self):
-        if not self.root:
-            self._build()
-        elif self.root.state() == "withdrawn":
-            self._reveal()
-        else:
-            self.root.withdraw()
-
     def show_window(self):
-        if not self.root:
-            self._build()
+        if not self.isVisible():
+            self._center()
+        self.showNormal()
+        self.raise_()
+        self.activateWindow()
+        self.input.setFocus()
+        self.input.selectAll()
+
+    def toggle(self):
+        # Wayland never lets an app raise itself, so "visible but behind
+        # another window" can't be fixed by showing again: hide instead.
+        wayland = QGuiApplication.platformName().startswith("wayland")
+        log.info("toggle: visible=%s active=%s", self.isVisible(), self.isActiveWindow())
+        if self.isVisible() and not self.isMinimized() and (self.isActiveWindow() or wayland):
+            self.hide()
         else:
-            self._reveal()
-
-    def _reveal(self):
-        self.root.deiconify()
-        self.root.lift()
-        self.root.focus_force()
-        self.search_entry.focus_set()
-        if self._ready:
-            self.root.after(350, self._check_empty_db)
-
-    def _build(self):
-        self.root = ctk.CTk()
-        self.root.overrideredirect(True)
-        self.root.attributes("-topmost", True)
-        self.root.attributes("-alpha", 0.96)
-        self.root.configure(fg_color=BG)
-        self._center()
-
-        # Single outer frame — gives us the rounded border
-        self.shell = ctk.CTkFrame(
-            self.root,
-            fg_color=BG,
-            corner_radius=14,
-            border_width=1,
-            border_color=SEPARATOR,
-        )
-        self.shell.pack(fill="both", expand=True)
-        self.shell.pack_propagate(False)   # window size controlled by geometry only
-
-        self._make_search_bar()
-        self._make_footer()          # packed to bottom; always visible
-        self._make_body()            # packed in middle; hidden until results
-
-        self._bind_keys()
-        self._bind_drag()
-        self.root.after(50, self._start_backend_init)
+            self.show_window()
 
     def _center(self):
-        sw = self.root.winfo_screenwidth()
-        sh = self.root.winfo_screenheight()
-        x  = (sw - self.WIDTH) // 2
-        y  = int(sh * 0.20)
-        self._win_h = self.IDLE_H
-        self.root.geometry(f"{self.WIDTH}x{self._win_h}+{x}+{y}")
-
-    # ── Search bar ───────────────────────────────────────────────
-
-    def _make_search_bar(self):
-        bar = ctk.CTkFrame(self.shell, fg_color="transparent", height=self.BAR_H)
-        bar.pack(fill="x", padx=14, pady=0)
-        bar.pack_propagate(False)
-
-        # Search glyph
-        ctk.CTkLabel(
-            bar, text="⌕",
-            font=("Segoe UI", 26),
-            text_color=TEXT_2,
-            width=34,
-        ).pack(side="left", padx=(4, 8))
-
-        # Text input
-        self.query = tk.StringVar()
-        self.query.trace_add("write", self._on_type)
-        self.search_entry = ctk.CTkEntry(
-            bar,
-            textvariable=self.query,
-            font=("Segoe UI", 20),
-            fg_color="transparent",
-            border_width=0,
-            text_color=TEXT_1,
-            placeholder_text="Search documents…",
-            placeholder_text_color=TEXT_2,
-        )
-        self.search_entry.pack(side="left", fill="both", expand=True, ipady=4)
-        self.search_entry.focus()
-
-        # ESC pill
-        esc = ctk.CTkLabel(
-            bar, text="esc",
-            font=("Segoe UI", 10),
-            text_color=TEXT_2,
-            fg_color=HOVER,
-            corner_radius=4,
-            width=30, height=18,
-        )
-        esc.pack(side="right", padx=(0, 4))
-        esc.bind("<Button-1>", lambda e: self.root.withdraw())
-
-    # ── Footer (always visible) ───────────────────────────────────
-
-    def _make_footer(self):
-        foot = ctk.CTkFrame(self.shell, fg_color="transparent", height=self.FOOTER_H)
-        foot.pack(side="bottom", fill="x", padx=14, pady=(0, 6))
-        foot.pack_propagate(False)
-
-        self.status_lbl = ctk.CTkLabel(
-            foot, text="",
-            font=("Segoe UI", 11),
-            text_color=TEXT_2,
-        )
-        self.status_lbl.pack(side="left", padx=2)
-
-        self.progress = ctk.CTkProgressBar(
-            foot, width=120, height=3,
-            progress_color=ACCENT,
-        )
-        self.progress.set(0)
-
-        self.index_btn = ctk.CTkButton(
-            foot,
-            text="＋  Index Folder",
-            font=("Segoe UI", 11),
-            fg_color=HOVER,
-            hover_color="#4a4a4c",
-            text_color=TEXT_1,
-            corner_radius=6,
-            height=26, width=130,
-            state="disabled",
-            command=self._browse_folder,
-        )
-        self.index_btn.pack(side="right")
-
-    # ── Body: divider + list + detail ────────────────────────────
-
-    def _make_body(self):
-        self.divider = ctk.CTkFrame(self.shell, fg_color=SEPARATOR, height=1)
-
-        self.body = ctk.CTkFrame(self.shell, fg_color="transparent")
-
-        # ── Left: scrollable result rows ──
-        self.list_frame = ctk.CTkScrollableFrame(
-            self.body,
-            fg_color="transparent",
-            scrollbar_button_color=SEPARATOR,
-            scrollbar_button_hover_color=HOVER,
-            width=self.LIST_W,
-            height=self.ROW_H,   # will be resized dynamically in _render
-        )
-        self.list_frame.pack(side="left", fill="y", padx=(4, 0), pady=4)
-
-        # ── Vertical separator ──
-        self.vsep = ctk.CTkFrame(self.body, fg_color=SEPARATOR, width=1)
-        self.vsep.pack(side="left", fill="y", pady=8)
-
-        # ── Right: detail panel ──
-        self.detail = ctk.CTkFrame(
-            self.body,
-            fg_color=BG_PANEL,
-            corner_radius=0,
-            width=self.DETAIL_W,
-            height=self.ROW_H,   # will be resized dynamically in _render
-        )
-        self.detail.pack(side="right", fill="y", padx=0, pady=0)
-        self.detail.pack_propagate(False)
-        self._detail_placeholder()
-
-    def _show_body(self):
-        self.divider.pack(fill="x")
-        self.body.pack(fill="x")
-
-    def _hide_body(self):
-        self.body.pack_forget()
-        self.divider.pack_forget()
-        self.list_frame.configure(height=self.ROW_H)
-        self.detail.configure(height=self.ROW_H)
-        self._animate(self.IDLE_H)
-        self._detail_placeholder()
-
-    # ── Detail panel ─────────────────────────────────────────────
-
-    def _detail_placeholder(self):
-        for w in self.detail.winfo_children():
-            w.destroy()
-        ctk.CTkLabel(
-            self.detail,
-            text="←  select a result",
-            font=("Segoe UI", 12),
-            text_color=TEXT_2,
-            justify="center",
-        ).place(relx=0.5, rely=0.44, anchor="center")
-
-    def _detail_fill(self, res):
-        for w in self.detail.winfo_children():
-            w.destroy()
-
-        ext   = os.path.splitext(res.get("filename", ""))[1].lower()
-        icons = {".pdf": "📕", ".docx": "📘", ".txt": "📄"}
-        icon  = icons.get(ext, "📄")
-
-        pad = ctk.CTkFrame(self.detail, fg_color="transparent")
-        pad.pack(fill="both", expand=True, padx=16, pady=16)
-
-        # Big file icon
-        ctk.CTkLabel(pad, text=icon, font=("Segoe UI", 40)).pack(anchor="w")
-
-        # Filename
-        ctk.CTkLabel(
-            pad,
-            text=res.get("filename", "Unknown"),
-            font=("Segoe UI", 13, "bold"),
-            text_color=TEXT_1,
-            wraplength=self.DETAIL_W - 36,
-            justify="left",
-            anchor="w",
-        ).pack(fill="x", pady=(6, 10))
-
-        # Metadata rows
-        meta      = res.get("metadata", {})
-        size_b    = meta.get("size", 0)
-        size_str  = (f"{size_b/1024:.1f} KB" if size_b < 1_048_576
-                     else f"{size_b/1_048_576:.1f} MB")
-        mtime     = meta.get("modified", 0)
-        date_str  = (datetime.datetime.fromtimestamp(mtime).strftime("%d %b %Y")
-                     if mtime else "—")
-        score_str = f"{int(res.get('similarity', 0) * 100)}%"
-
-        for label, value in [
-            ("Type",     ext.upper().lstrip(".") or "—"),
-            ("Size",     size_str),
-            ("Modified", date_str),
-            ("Match",    score_str),
-        ]:
-            r = ctk.CTkFrame(pad, fg_color="transparent")
-            r.pack(fill="x", pady=2)
-            ctk.CTkLabel(r, text=label,  font=("Segoe UI", 11),
-                         text_color=TEXT_2, width=60, anchor="w").pack(side="left")
-            ctk.CTkLabel(r, text=value,  font=("Segoe UI", 11),
-                         text_color=TEXT_1, anchor="w").pack(side="left")
-
-        # Thin rule
-        ctk.CTkFrame(pad, fg_color=SEPARATOR, height=1).pack(fill="x", pady=(10, 8))
-
-        # Content preview
-        ctk.CTkLabel(pad, text="Preview",
-                     font=("Segoe UI", 11), text_color=TEXT_2, anchor="w").pack(fill="x")
-
-        raw     = res.get("content", "").strip()
-        preview = (raw[:200] + "…") if len(raw) > 200 else raw or "No preview available."
-        ctk.CTkLabel(
-            pad,
-            text=preview,
-            font=("Segoe UI", 10),
-            text_color=TEXT_2,
-            wraplength=self.DETAIL_W - 36,
-            justify="left",
-            anchor="nw",
-        ).pack(fill="x", pady=(4, 0))
-
-        # Open button pinned to bottom
-        ctk.CTkButton(
-            pad,
-            text="Open File  →",
-            font=("Segoe UI", 12, "bold"),
-            fg_color=ACCENT,
-            hover_color="#0066cc",
-            corner_radius=8,
-            height=32,
-            command=lambda: open_file(res.get("file_path", "")),
-        ).pack(fill="x", side="bottom", pady=(8, 0))
-
-    # ── Typing / debounce ────────────────────────────────────────
-
-    def _on_type(self, *_):
-        if not self._ready:
+        screen = QGuiApplication.primaryScreen()
+        if not screen:
             return
-        q = self.query.get().strip()
-        if self.search_timer:
-            self.root.after_cancel(self.search_timer)
-            self.search_timer = None
-        if len(q) >= 2:
-            self.search_timer = self.root.after(280, lambda: self._do_search(q))
-        else:
-            self._hide_body()
-            self.status_lbl.configure(text="")
+        g = screen.availableGeometry()
+        self.adjustSize()
+        self.move(g.x() + (g.width() - self.width()) // 2, g.y() + int(g.height() * 0.18))
 
-    def _do_search(self, q):
-        def run():
-            res = self.vector_search.search(q, top_k=8)
-            self.root.after(0, lambda: self._render(res))
-        threading.Thread(target=run, daemon=True).start()
+    def changeEvent(self, e):
+        # whenever the window becomes active, typing goes to the search bar
+        if e.type() == e.Type.ActivationChange and self.isActiveWindow():
+            self.input.setFocus()
+        super().changeEvent(e)
 
-    # ── Render results ───────────────────────────────────────────
+    def mousePressEvent(self, e):
+        # drag the window from any empty area (works on Wayland too)
+        if e.button() == Qt.LeftButton and self.windowHandle():
+            self.windowHandle().startSystemMove()
 
-    def _render(self, results):
-        for w in self.list_frame.winfo_children():
-            w.destroy()
+    # ── Keyboard ─────────────────────────────────────────────────
 
-        self.results     = results
-        self.selected_idx = -1
+    def eventFilter(self, obj, ev):
+        if obj is self.input and ev.type() == ev.Type.KeyPress:
+            key, mods = ev.key(), ev.modifiers()
+            if key == Qt.Key_Down:
+                self._select(self.selected + 1)
+                return True
+            if key == Qt.Key_Up:
+                self._select(self.selected - 1)
+                return True
+            if key in (Qt.Key_Return, Qt.Key_Enter):
+                if mods & Qt.ControlModifier:
+                    self._open_selected_folder()
+                else:
+                    self._open_selected()
+                return True
+            if key == Qt.Key_Escape:
+                if self.input.text():
+                    self.input.clear()
+                elif self.hotkey_label:
+                    self.hide()
+                else:
+                    self.showMinimized()   # no hotkey to bring it back
+                return True
+        return super().eventFilter(obj, ev)
 
-        if not results:
-            self._hide_body()
-            self.status_lbl.configure(text="No results")
-            return
+    # ── Backend ──────────────────────────────────────────────────
 
-        self._show_body()
-        self.status_lbl.configure(
-            text=f"{len(results)} result{'s' if len(results) > 1 else ''}"
-        )
-
-        for i, r in enumerate(results):
-            self._make_row(i, r)
-
-        self._select(0)
-
-        rows      = min(len(results), self.MAX_ROWS)
-        content_h = rows * self.ROW_H + 8   # 8 = pady top+bottom on list_frame
-        self.list_frame.configure(height=content_h)
-        self.detail.configure(height=content_h)
-
-        target = self.BAR_H + 1 + content_h + self.FOOTER_H
-        self._animate(min(target, self.MAX_H))
-
-    def _make_row(self, idx, res):
-        ext   = os.path.splitext(res.get("filename", ""))[1].lower()
-        icons = {".pdf": "📕", ".docx": "📘", ".txt": "📄"}
-        icon  = icons.get(ext, "📄")
-        score = int(res.get("similarity", 0) * 100)
-
-        row = ctk.CTkFrame(
-            self.list_frame,
-            fg_color="transparent",
-            corner_radius=8,
-            height=self.ROW_H,
-        )
-        row.pack(fill="x", padx=4, pady=2)
-        row.pack_propagate(False)
-
-        # Icon
-        ctk.CTkLabel(row, text=icon, font=("Segoe UI", 22), width=38).pack(
-            side="left", padx=(6, 2)
-        )
-
-        # Text
-        txt = ctk.CTkFrame(row, fg_color="transparent")
-        txt.pack(side="left", fill="both", expand=True, pady=8)
-
-        name = ctk.CTkLabel(
-            txt,
-            text=res.get("filename", "Unknown"),
-            font=("Segoe UI", 13, "bold"),
-            text_color=TEXT_1,
-            anchor="w",
-        )
-        name.pack(fill="x")
-
-        path     = res.get("file_path", "")
-        short_p  = ("…" + path[-40:]) if len(path) > 43 else path
-        path_lbl = ctk.CTkLabel(
-            txt,
-            text=short_p,
-            font=("Segoe UI", 10),
-            text_color=TEXT_2,
-            anchor="w",
-        )
-        path_lbl.pack(fill="x")
-
-        # Score
-        score_lbl = ctk.CTkLabel(
-            row,
-            text=f"{score}%",
-            font=("Segoe UI", 11, "bold"),
-            text_color=TEXT_2,
-            width=38,
-            anchor="e",
-        )
-        score_lbl.pack(side="right", padx=(0, 10))
-
-        # Events — bind to all children so the whole row is clickable
-        for w in (row, txt, name, path_lbl, score_lbl):
-            w.bind("<Enter>",    lambda e, i=idx: self._hover(i))
-            w.bind("<Button-1>", lambda e, i=idx: self._click(i))
-
-        # Stash child refs so we can recolour on selection
-        row._name_lbl  = name
-        row._path_lbl  = path_lbl
-        row._score_lbl = score_lbl
-
-    # ── Selection logic ──────────────────────────────────────────
-
-    def _hover(self, idx):
-        if idx != self.selected_idx:
-            self._select(idx)
-
-    def _click(self, idx):
-        self._select(idx)
-        self._open_selected()
-
-    def _select(self, idx):
-        rows = self.list_frame.winfo_children()
-
-        # De-highlight old row
-        if 0 <= self.selected_idx < len(rows):
-            old = rows[self.selected_idx]
-            old.configure(fg_color="transparent")
-            old._name_lbl.configure(text_color=TEXT_1)
-            old._path_lbl.configure(text_color=TEXT_2)
-            old._score_lbl.configure(text_color=TEXT_2)
-
-        self.selected_idx = idx
-
-        # Highlight new row
-        if 0 <= idx < len(rows):
-            new = rows[idx]
-            new.configure(fg_color=SELECTED)
-            new._name_lbl.configure(text_color=TEXT_1)
-            new._path_lbl.configure(text_color="#d0e8ff")
-            new._score_lbl.configure(text_color=TEXT_1)
-            if idx < len(self.results):
-                self._detail_fill(self.results[idx])
-
-    # ── Keyboard navigation ──────────────────────────────────────
-
-    def _bind_keys(self):
-        self.root.bind("<Escape>", lambda e: self.root.withdraw())
-        self.root.bind("<Down>",   lambda e: self._move(+1))
-        self.root.bind("<Up>",     lambda e: self._move(-1))
-        self.root.bind("<Return>", lambda e: self._open_selected())
-
-    def _move(self, delta):
-        new = max(0, min(self.selected_idx + delta, len(self.results) - 1))
-        self._select(new)
-
-    def _open_selected(self):
-        if 0 <= self.selected_idx < len(self.results):
-            open_file(self.results[self.selected_idx]["file_path"])
-
-    # ── Drag to move window ──────────────────────────────────────
-
-    def _bind_drag(self):
-        self.shell.bind("<Button-1>",  self._drag_start)
-        self.shell.bind("<B1-Motion>", self._drag_move)
-
-    def _drag_start(self, e):
-        self._dx, self._dy = e.x, e.y
-
-    def _drag_move(self, e):
-        x = self.root.winfo_x() + e.x - self._dx
-        y = self.root.winfo_y() + e.y - self._dy
-        self.root.geometry(f"+{x}+{y}")
-
-    # ── Smooth height animation ───────────────────────────────────
-
-    def _animate(self, target):
-        if self._win_h == target:
-            return
-
-        def tick():
-            diff = target - self._win_h
-            if abs(diff) <= 3:
-                self._win_h = target
-                self.root.geometry(f"{self.WIDTH}x{target}")
-                return
-            step = max(4, abs(diff) // 4)
-            self._win_h += step if diff > 0 else -step
-            self.root.geometry(f"{self.WIDTH}x{self._win_h}")
-            self.root.after(8, tick)
-
-        tick()
-
-    # ── Indexing ─────────────────────────────────────────────────
-
-    def _browse_folder(self):
-        if not self._ready:
-            return
-        folder = filedialog.askdirectory()
-        if not folder:
-            return
-
-        # Warn if user selected a root drive (D:\, C:\, etc.)
-        norm = os.path.normpath(folder)
-        drive, tail = os.path.splitdrive(norm)
-        if drive and tail in ("\\", "/", ""):
-            proceed = messagebox.askyesno(
-                "Large Folder Warning",
-                f"You selected an entire drive ({drive}\\).\n\n"
-                "Indexing a whole drive can take a very long time and may slow your PC.\n\n"
-                "Recommended: select a specific folder (e.g. Documents, Desktop).\n\n"
-                "Continue anyway?",
-            )
-            if not proceed:
-                return
-
-        self.progress.pack(side="left", padx=(8, 0))
-        threading.Thread(target=self._index_thread, args=(folder,), daemon=True).start()
-
-    def _index_thread(self, folder):
+    def _start_backend(self):
+        from utils.platform_paths import model_cache_dir
         try:
-            removed = self.vector_search.cleanup_deleted_files()
-            if removed > 0:
-                self.root.after(
-                    0, lambda r=removed: self.status_lbl.configure(
-                        text=f"Removed {r} deleted file{'s' if r > 1 else ''} from index"
-                    )
-                )
-
-            files = self.file_indexer.scan_directory(folder)
-            if not files:
-                self.root.after(
-                    0, lambda: messagebox.showinfo(
-                        "No Files", "No PDF or DOCX files found in that folder."
-                    )
-                )
-                self.root.after(0, lambda: self.progress.pack_forget())
-                return
-
-            total    = len(files)
-            existing = self.vector_search.get_all_ids()
-
-            # Throttle UI updates — only refresh every 5 files to avoid flooding
-            # the event queue and freezing the window
-            def on_progress(i, name):
-                if total > 0 and (i % 5 == 0 or i == total):
-                    pct = i / total
-                    self.root.after(0, lambda p=pct: self.progress.set(p))
-                    self.root.after(
-                        0, lambda n=i: self.status_lbl.configure(
-                            text=f"Indexing  {n} / {total}"
-                        )
-                    )
-
-            gen = self.file_indexer.process_files(files, existing_ids=existing)
-            self.vector_search.add_documents(gen, progress_callback=on_progress)
-
-            self.root.after(
-                0, lambda: messagebox.showinfo(
-                    "Done ✓", f"Indexed {total} file{'s' if total > 1 else ''} successfully."
-                )
-            )
-            self.root.after(
-                0, lambda: self.status_lbl.configure(text=f"{total} files indexed")
-            )
-
-        except Exception as ex:
-            self.root.after(0, lambda: messagebox.showerror("Error", str(ex)))
-        finally:
-            self.root.after(0, lambda: self.progress.pack_forget())
-
-    def _check_empty_db(self):
-        if not self._ready:
-            return
-        try:
-            if self.vector_search.get_stats()["count"] == 0:
-                if messagebox.askyesno(
-                    "Welcome to ODF",
-                    "No documents indexed yet.\nWould you like to index a folder now?",
-                ):
-                    self._browse_folder()
-        except Exception:
-            pass
-
-    # ── Backend lazy init ─────────────────────────────────────────
-
-    def _start_backend_init(self):
-        import sys, os
-        if getattr(sys, 'frozen', False):
-            model_dir = os.path.join(os.environ.get('APPDATA', ''), 'ODF', 'models')
-        else:
-            model_dir = os.path.join(os.path.dirname(__file__), '..', 'models')
-        # If model cache is empty this is a first-run download (~130 MB, one time only)
-        has_model = os.path.isdir(model_dir) and any(os.scandir(model_dir))
-        msg = "Loading AI model…" if has_model else "Downloading AI model (~130 MB, one-time)…"
-        self.status_lbl.configure(text=msg)
+            mdir = model_cache_dir()
+            has_model = any(os.scandir(mdir))
+        except OSError:
+            has_model = False
+        self.pill.set_state("accent", "Getting ready" if has_model
+                            else "Downloading the search model · 130 MB, one time")
         threading.Thread(target=self._init_backend, daemon=True).start()
 
     def _init_backend(self):
         try:
-            vs = VectorSearch()
-            fi = FileIndexer()
-            self.vector_search = vs
-            self.file_indexer  = fi
-            self._ready        = True
-            self.root.after(0, self._on_backend_ready)
+            self.vector_search = VectorSearch()
+            self.file_indexer = FileIndexer()
+            self.bridge.ready.emit(len(self.vector_search.get_all_source_paths()))
         except Exception as exc:
-            import logging
-            logging.exception("Backend init failed")
-            self.root.after(0, lambda e=str(exc): self._on_backend_error(e))
+            log.exception("Backend init failed")
+            self.bridge.failed.emit(str(exc))
 
-    def _on_backend_ready(self):
-        self.index_btn.configure(state="normal")
-        n = self.vector_search.get_stats()["count"]
-        self.status_lbl.configure(
-            text=f"{n} chunks indexed" if n else "Ready  ·  index a folder to start"
-        )
-        self._check_empty_db()
+    def _on_ready(self, files):
+        self.backend = "ready"
+        self.files_in_index = files
+        self.add_btn.setEnabled(True)
+        self._update_pill()
+        if len(self.input.text().strip()) >= MIN_QUERY:
+            self._search_now()
+        self._refresh_body()
 
-    def _on_backend_error(self, msg):
-        log_path = os.path.join(os.environ.get('APPDATA', '%APPDATA%'), 'ODF', 'odf.log')
-        self.status_lbl.configure(text="⚠  Model failed to load")
-        messagebox.showerror(
-            "Startup Error",
-            f"Could not load the AI model:\n\n{msg}\n\nLog: {log_path}",
-        )
+    def _on_failed(self, msg):
+        self.backend = "failed"
+        self.pill.set_state("danger", "Search model failed to load")
+        QMessageBox.critical(self, "ODF",
+                             f"The search model could not load.\n\n{msg}\n\n"
+                             "Details are in odf.log.")
+
+    def _update_pill(self):
+        if self.index_pct is not None:
+            self.pill.set_state("accent", f"Reading files · {self.index_pct}%")
+        elif self.backend == "ready" and self.files_in_index:
+            n = self.files_in_index
+            self.pill.set_state("success", f"Up to date · {n} file{'s' if n != 1 else ''}")
+        elif self.backend == "ready":
+            self.pill.set_state("success", "Ready")
+
+    # ── Search ───────────────────────────────────────────────────
+
+    def _on_type(self, *_):
+        self.timer.start()
+        if len(self.input.text().strip()) < MIN_QUERY:
+            self.timer.stop()
+            self._seq += 1               # drop any in-flight result
+            self.results_all = []
+            self.chips.reset()
+            self._refresh_body()
+
+    def _search_now(self):
+        q = self.input.text().strip()
+        if len(q) < MIN_QUERY or self.backend != "ready":
+            return
+        self._seq += 1
+        seq = self._seq
+        threading.Thread(target=self._search_thread, args=(seq, q), daemon=True).start()
+
+    def _search_thread(self, seq, q):
+        try:
+            raw = self.vector_search.search(q, top_k=MAX_FILES * 3)
+        except Exception:
+            log.exception("Search failed")
+            raw = []
+        # search() returns chunks; keep the best chunk per file
+        seen, files = set(), []
+        ql = q.lower()
+        for r in raw:
+            path = r.get("file_path")
+            if not path or path in seen:
+                continue
+            seen.add(path)
+            name = (r.get("filename") or "").lower()
+            if ql in name:
+                r["reason"] = "Matched by name"
+            elif ql in (r.get("content") or "").lower():
+                r["reason"] = "Matched by words"
+            else:
+                r["reason"] = "Matched by meaning"
+            files.append(r)
+            if len(files) >= MAX_FILES:
+                break
+        self.bridge.results.emit(seq, q, files)
+
+    def _on_results(self, seq, q, files):
+        if seq != self._seq:
+            return                       # a newer query is on its way
+        self._last_query = q
+        self.results_all = files
+        self._render(keep_selection=False)
+
+    # ── Rendering ────────────────────────────────────────────────
+
+    def _show_page(self, page):
+        """0 = results + preview (tall), 1 = empty state (compact)."""
+        self.stack.setCurrentIndex(page)
+        self.stack.setFixedHeight(self.CONTENT_H if page == 0 else self.EMPTY_H)
+
+    def _refresh_body(self):
+        """Decide what the panel shows for the current state."""
+        q = self.input.text().strip()
+        searching = len(q) >= MIN_QUERY
+        if not searching:
+            if self.backend == "ready" and not self.files_in_index:
+                self.top.hide()
+                if self.index_pct is not None:
+                    self.empty.show_message("Reading your files",
+                                            f"Still reading {self.index_pct}% of your files. "
+                                            "Results will improve.")
+                else:
+                    self.empty.show_message("No folders added yet",
+                                            "Add a folder and ODF will read the PDF and Word "
+                                            "files inside it. Then describe what a file is about.")
+                self._show_page(1)
+                self.body.show()
+            else:
+                self.body.hide()
+            return
+        self.top.show()
+        self.body.show()
+
+    def _render(self, keep_selection=False):
+        prev_path = None
+        if keep_selection and 0 <= self.selected < len(self.results_shown):
+            prev_path = self.results_shown[self.selected].get("file_path")
+
+        self.chips.update_counts(self.results_all)
+        self.results_shown = [r for r in self.results_all if self.chips.keep(r)]
+        n = len(self.results_shown)
+        self.count_lbl.setText(f"{n} file{'s' if n != 1 else ''}" if self.results_all else "")
+
+        for row in self.rows:
+            # take it out of the layout now; deleteLater alone leaves it there
+            # until the next event-loop pass, pushing new rows down
+            self.list_lay.removeWidget(row)
+            row.hide()
+            row.deleteLater()
+        self.rows = []
+        self.selected = -1
+
+        q = self.input.text().strip()
+        if len(q) < MIN_QUERY:
+            self._refresh_body()
+            return
+
+        if not self.results_shown:
+            if self.results_all:
+                self.empty.show_message("Nothing matches these filters",
+                                        f"Clear a filter to see all {len(self.results_all)} files.")
+            elif self.index_pct is not None:
+                self.empty.show_message("Nothing matches yet",
+                                        f"Still reading {self.index_pct}% of your files. "
+                                        "Results will improve.")
+            else:
+                self.empty.show_message("Nothing matches yet",
+                                        "Describe what is inside the file, not its name.")
+            self._show_page(1)
+            self._refresh_body()
+            return
+
+        terms = query_terms(q)
+        for i, res in enumerate(self.results_shown):
+            row = ResultRow(i, res, terms, self.colors)
+            row.clicked.connect(self._on_row_click)
+            row.activated.connect(lambda i: (self._select(i), self._open_selected()))
+            self.list_lay.insertWidget(self.list_lay.count() - 1, row)
+            self.rows.append(row)
+        self._show_page(0)
+        self._refresh_body()
+        self.scroll.verticalScrollBar().setValue(0)
+
+        idx = 0
+        if prev_path:
+            idx = next((i for i, r in enumerate(self.results_shown)
+                        if r.get("file_path") == prev_path), 0)
+        self._select(idx)
+
+    def _on_row_click(self, idx):
+        self._select(idx)
+        self.input.setFocus()
+
+    def _select(self, idx):
+        if not self.rows:
+            return
+        idx = max(0, min(idx, len(self.rows) - 1))
+        if 0 <= self.selected < len(self.rows):
+            self.rows[self.selected].set_selected(False)
+        self.selected = idx
+        row = self.rows[idx]
+        row.set_selected(True)
+        # rows may not be laid out yet right after a render
+        QTimer.singleShot(0, lambda r=row: r in self.rows and
+                          self.scroll.ensureWidgetVisible(r, 0, 8))
+        self.preview.show_result(self.results_shown[idx],
+                                 query_terms(self.input.text()), self.colors)
+
+    # ── Actions ──────────────────────────────────────────────────
+
+    def _selected_path(self):
+        if 0 <= self.selected < len(self.results_shown):
+            return self.results_shown[self.selected].get("file_path")
+        return None
+
+    def _open_selected(self):
+        path = self._selected_path()
+        if path:
+            open_file(path)
+
+    def _open_selected_folder(self):
+        path = self._selected_path()
+        if path:
+            open_folder(os.path.dirname(path))
+
+    def _copy_selected_path(self):
+        path = self._selected_path()
+        if path:
+            QApplication.clipboard().setText(path)
+            self.preview.copy_btn.setText("Copied")
+            QTimer.singleShot(1500, lambda: self.preview.copy_btn.setText("Copy path"))
+
+    # ── Indexing ─────────────────────────────────────────────────
+
+    def _add_folder(self):
+        if self.backend != "ready" or self.index_pct is not None:
+            return
+        folder = QFileDialog.getExistingDirectory(self, "Add folder")
+        self.input.setFocus()
+        if not folder:
+            return
+        norm = os.path.normpath(folder)
+        drive, tail = os.path.splitdrive(norm)
+        if norm == os.sep or (drive and tail in ("\\", "/", "")):
+            answer = QMessageBox.question(
+                self, "ODF",
+                f"{norm} is a whole drive. Reading all of it can take a long time "
+                "and slow this laptop down.\n\nA folder such as Documents is faster. "
+                "Add the whole drive anyway?")
+            if answer != QMessageBox.Yes:
+                return
+        self.index_pct = 0
+        self.add_btn.setEnabled(False)
+        self.progress.setValue(0)
+        self.progress.show()
+        self._update_pill()
+        self._refresh_body()
+        threading.Thread(target=self._index_thread, args=(folder,), daemon=True).start()
+
+    def _index_thread(self, folder):
+        try:
+            vs, fi = self.vector_search, self.file_indexer
+            vs.cleanup_deleted_files()
+            files = fi.scan_directory(folder)
+            if not files:
+                self.bridge.index_empty.emit()
+                return
+            existing = vs.get_all_ids()
+
+            def is_new(f):
+                try:
+                    mt = os.stat(f).st_mtime
+                except OSError:
+                    return False
+                return hashlib.md5(f"{f}_{mt}".encode()).hexdigest() not in existing
+
+            total = sum(1 for f in files if is_new(f))
+            if total:
+                def on_progress(i, _name):
+                    if i % 3 == 0 or i == total:
+                        self.bridge.progress.emit(i, total)
+                vs.add_documents(fi.process_files(files, existing_ids=existing),
+                                 progress_callback=on_progress)
+            self.bridge.indexed.emit(len(vs.get_all_source_paths()))
+        except Exception as exc:
+            log.exception("Indexing failed")
+            self.bridge.index_failed.emit(str(exc))
+
+    def _on_progress(self, done, total):
+        pct = int(done * 100 / max(1, total))
+        self.index_pct = min(pct, 99)
+        self.progress.setValue(int(done * 1000 / max(1, total)))
+        self._update_pill()
+        if not self.files_in_index:
+            self._refresh_body()
+
+    def _end_indexing(self):
+        self.index_pct = None
+        self.progress.hide()
+        self.add_btn.setEnabled(True)
+
+    def _on_indexed(self, files):
+        self._end_indexing()
+        self.files_in_index = files
+        self._update_pill()
+        self._refresh_body()
+        if len(self.input.text().strip()) >= MIN_QUERY:
+            self._search_now()
+
+    def _on_index_empty(self):
+        self._end_indexing()
+        self._update_pill()
+        self._refresh_body()
+        QMessageBox.information(self, "ODF", "That folder has no PDF or Word files.")
+
+    def _on_index_failed(self, msg):
+        self._end_indexing()
+        self.pill.set_state("danger", "Could not read that folder")
+        QMessageBox.warning(self, "ODF", f"Could not read that folder.\n\n{msg}")

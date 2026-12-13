@@ -57,7 +57,7 @@ Everything — text extraction, embedding, storage, retrieval — runs **on your
 
 - **Semantic search** — natural-language queries over document *content*, powered by the `BAAI/bge-small-en-v1.5` embedding model (384-dim, ONNX, CPU-only).
 - **Exact-match boosting** — results whose filename or text literally contain the query are boosted above pure-semantic matches, so ID-style lookups (`INV-2024-001`) still rank first.
-- **Spotlight-style overlay UI** — a borderless, always-on-top search bar (CustomTkinter) summoned from anywhere with a global **Ctrl+K** hotkey.
+- **Spotlight-style overlay UI** — a borderless, always-on-top search bar (PySide6 / Qt, styled by the ODF design system in `ui/design/`) summoned from anywhere with a global hotkey (**Ctrl+K** on Windows, **Super+K** on Linux/GNOME).
 - **Incremental indexing** — files are fingerprinted with `MD5(path + mtime)`; unchanged files are skipped on re-index, and entries for deleted files are cleaned up automatically.
 - **Parallel ingestion** — text extraction runs on up to 8 worker threads; the UI never blocks (search, indexing, and model loading all run off the main thread).
 - **Persistent local index** — ChromaDB with HNSW (cosine) storage on disk; index once, search forever.
@@ -83,8 +83,8 @@ ODF is a three-layer desktop application. The UI layer never talks to storage di
 }}%%
 flowchart TB
     subgraph UI["&nbsp;🖥️ Presentation Layer · ui/&nbsp;"]
-        HK(["⌨️ Global Hotkey<br/>Ctrl+K · keyboard lib"])
-        SW("🔍 SearchWindow<br/>CustomTkinter overlay")
+        HK(["⌨️ Global Hotkey<br/>Ctrl+K · Super+K on GNOME"])
+        SW("🔍 SearchWindow<br/>PySide6 overlay")
     end
 
     subgraph ENGINE["&nbsp;⚙️ Engine Layer · search_engine/&nbsp;"]
@@ -227,8 +227,8 @@ flowchart LR
 | Vector store | [ChromaDB](https://www.trychroma.com/) (embedded, persistent) | HNSW ANN search, zero-config local persistence, no server process |
 | PDF extraction | `pdfminer.six` | Pure-Python, permissive license, reliable text-layer extraction |
 | DOCX extraction | `python-docx` | Paragraphs + tables |
-| UI | [CustomTkinter](https://customtkinter.tomschimansky.com/) | Modern dark UI on top of stdlib Tkinter — tiny footprint vs Electron/Qt |
-| Global hotkey | `keyboard` | OS-level Ctrl+K registration |
+| UI | [PySide6](https://doc.qt.io/qtforpython-6/) (Qt 6) | Native widgets, rich-text highlights, light/dark themes driven by design tokens (`ui/design/tokens.json`) |
+| Global hotkey | `keyboard` (Windows) · GNOME shortcut + `QLocalServer` (Linux) | Ctrl+K hook on Windows; on Linux a desktop shortcut runs `main.py --toggle`, which signals the single running instance |
 | Packaging | PyInstaller (`build_exe.py`) + GitHub Actions | One-file Windows EXE, built automatically on version tags |
 
 ## Getting Started
@@ -267,17 +267,30 @@ CI builds the same artifact on every `v*` tag and attaches it to the GitHub Rele
 
 | Action | How |
 |---|---|
-| Show / hide overlay | **Ctrl+K** (global, works from any app) |
-| Index documents | Click **＋ Index Folder**, pick a directory |
-| Search | Just type (min 2 characters) |
-| Navigate results | **↑ / ↓** |
-| Open selected file | **Enter** or click **Open File →** |
-| Hide window | **Esc** |
-| Move window | Drag anywhere on the frame |
+| Show / hide | **Ctrl+K** on Windows · **Super+K** on Linux (GNOME), after `--install-shortcut` |
+| Add documents | Click **Add folder**, pick a directory |
+| Search | Describe the file (min 2 characters) |
+| Navigate results | **↑ / ↓** — the preview on the right follows |
+| Open file / its folder | **Enter** / **Ctrl+Enter**, or the preview's **Open** / **Show in folder** |
+| Filter | **PDF**, **Word** and date chips above the results |
+| Clear / hide | **Esc** clears the query; Esc on an empty query hides the window |
+| Move window | Drag any empty area |
 
-**Typical workflow:** launch → Ctrl+K → index your `Documents` folder once → search naturally from then on. Re-index the same folder anytime to pick up new files; unchanged files are skipped automatically.
+**Typical workflow:** launch → add your `Documents` folder once → press the hotkey and search naturally from then on. Add the same folder again anytime to pick up new files; unchanged files are skipped and deleted ones are dropped.
 
-> **Hotkey permissions:** the global hotkey may require running as Administrator on some Windows setups, and Accessibility/input permissions on macOS/Linux (a limitation of OS-level key hooks).
+### Global hotkey on Linux
+
+Wayland does not let apps listen to keys typed into other apps, so on Linux the desktop owns the shortcut. ODF runs as a single instance; a GNOME custom shortcut runs `main.py --toggle`, which tells the running window to show or hide.
+
+```bash
+python main.py --install-shortcut                 # Super+K
+python main.py --install-shortcut "<Ctrl><Alt>k"  # or any other binding
+python main.py --remove-shortcut
+```
+
+Launching ODF while it is already running just brings the window back. On other desktops, bind any key to `python /path/to/main.py --toggle` in your system keyboard settings.
+
+> **Windows:** Ctrl+K is registered with the `keyboard` library and may need Administrator rights on some setups.
 
 ## Data Storage & Privacy
 
@@ -334,7 +347,10 @@ ODF/
 ├── build_exe.py                # PyInstaller build script → dist/ODF.exe
 ├── requirements.txt
 ├── ui/
-│   └── search_window.py        # Spotlight-style overlay (CustomTkinter)
+│   ├── search_window.py        # Spotlight-style overlay (PySide6)
+│   ├── components.py           # Design-system components (ResultRow, PreviewPane, …)
+│   ├── theme.py                # tokens.json → Qt stylesheet, palette, fonts
+│   └── design/                 # ODF design system tokens + guidelines
 ├── search_engine/
 │   ├── embedder.py             # FastEmbed wrapper (bge-small-en-v1.5, ONNX)
 │   ├── file_indexer.py         # Folder scan, text extraction, fingerprinting
