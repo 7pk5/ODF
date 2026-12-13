@@ -241,7 +241,11 @@ class SearchWindow(QWidget):
         self.input.selectAll()
 
     def toggle(self):
-        if self.isVisible() and self.isActiveWindow():
+        # Wayland never lets an app raise itself, so "visible but behind
+        # another window" can't be fixed by showing again: hide instead.
+        wayland = QGuiApplication.platformName().startswith("wayland")
+        log.info("toggle: visible=%s active=%s", self.isVisible(), self.isActiveWindow())
+        if self.isVisible() and not self.isMinimized() and (self.isActiveWindow() or wayland):
             self.hide()
         else:
             self.show_window()

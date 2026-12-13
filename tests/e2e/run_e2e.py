@@ -15,6 +15,7 @@ Covers:
   7. Re-index        unchanged files are skipped (no new chunks)
   8. Deleted file    removing a file from disk drops it from the index
   9. Themes          screenshots in light and dark
+ 10. Hotkey          single instance: `--toggle` shows/hides the running window
 
 Run (from the project root):
     venv/bin/python tests/e2e/run_e2e.py            # headless
@@ -272,6 +273,28 @@ def main():
     w.input.clear()
     pause(0.3)
     shot(w, "07_collapsed_dark")
+
+    print("\n10. Hotkey / single instance")
+    from utils import linux_shortcut, single_instance
+    single_instance.server_name = lambda: "odf-e2e-test"   # don't touch a real ODF
+    server = single_instance.InstanceServer()
+    server.command.connect(lambda c: w.toggle() if c == "toggle" else w.show_window())
+    w.activateWindow()
+    pause(0.2)
+    was_visible = w.isVisible()
+    check("a second launch finds the running one", single_instance.send_to_running("toggle"))
+    wait_until(lambda: w.isVisible() != was_visible, 5, "toggle")
+    check("--toggle flips the window", w.isVisible() != was_visible)
+    single_instance.send_to_running("toggle")
+    wait_until(lambda: w.isVisible() == was_visible, 5, "toggle back")
+    check("--toggle again flips it back", w.isVisible() == was_visible)
+    w.hide()
+    single_instance.send_to_running("show")
+    wait_until(w.isVisible, 5, "show")
+    check("a plain launch shows the hidden window", w.isVisible())
+    check("key cap text from a GNOME binding",
+          linux_shortcut.key_cap("<Super>k") == "Super K"
+          and linux_shortcut.key_cap("<Primary><Alt>k") == "Ctrl Alt K")
 
     passed = sum(ok for _, ok, _ in results)
     print(f"\n{'=' * 60}\n{passed}/{len(results)} checks passed · screenshots in {OUT}")
