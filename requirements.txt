@@ -1,23 +1,19 @@
 # ODF - Offline Document Finder
-# Minimal runtime dependencies (Python 3.8+)
+# Runtime dependencies (Python 3.10+)
 
-# Vector database (local, no server needed)
+# Vector database (embedded, no server)
 chromadb>=0.4.22
 
-# AI embedding engine (ONNX-based, no PyTorch needed)
+# Embedding model runtime (ONNX, CPU only, no PyTorch)
 fastembed>=0.2.0
+numpy>=1.21.0
 
 # Document text extraction
 pdfminer.six>=20220524
 python-docx>=0.8.11
 
-# UI (Qt)
+# UI
 PySide6-Essentials>=6.6
 
-# Global hotkey (Ctrl+K)
+# Global hotkey on Windows (Linux uses a desktop shortcut)
 keyboard
-
-# Core utilities
-numpy>=1.21.0
-tqdm>=4.60.0
-requests>=2.25.0

@@ -30,12 +30,11 @@ sudo apt install git python3-venv libxcb-cursor0
 ```bash
 git clone git@github.com:7pk5/ODF.git
 cd ODF
-git switch pyside6-ui
 ```
 
-You should see: `Switched to branch 'pyside6-ui'`.
+You should see a new `ODF` folder with `main.py`, `README.md` and `SETUP.md` in it.
 
-> Already have the folder? Run `cd ~/ODF && git switch pyside6-ui && git pull` instead.
+> Already have the folder? Run `cd ~/ODF && git switch main && git pull` instead.
 
 ## 2. Create a virtual environment
 
@@ -160,7 +159,7 @@ All inside the `ODF` folder:
 ## Troubleshooting
 
 **`pip install` fails while building numpy (`No module named 'distutils'`).**
-Your `requirements.txt` is old. Run `git pull` on the `pyside6-ui` branch; the current file
+Your `requirements.txt` is old. Run `git pull` on `main`; the current file
 allows numpy 2, which installs without compiling.
 
 **`Could not load the Qt platform plugin "xcb"`.**
@@ -198,7 +197,6 @@ first (step 7).
 ```powershell
 git clone git@github.com:7pk5/ODF.git
 cd ODF
-git switch pyside6-ui
 py -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt

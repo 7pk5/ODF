@@ -41,13 +41,11 @@ SHOW = "--show" in sys.argv
 if not SHOW:
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-import chromadb                                             # noqa: E402
 from PySide6.QtCore import Qt                               # noqa: E402
 from PySide6.QtGui import QKeyEvent                         # noqa: E402
 from PySide6.QtWidgets import QApplication                  # noqa: E402
 
 import ui.search_window as sw                               # noqa: E402
-from search_engine.embedder import Embedder                 # noqa: E402
 from search_engine.vector_search import VectorSearch        # noqa: E402
 from ui import theme                                        # noqa: E402
 
@@ -136,16 +134,7 @@ FOLDER = os.path.join(TMP, "docs")
 shutil.copytree(DOCS, FOLDER)          # a copy, so we can delete a file later
 
 
-class TestVectorSearch(VectorSearch):
-    def __init__(self):
-        self.embedder = Embedder()
-        self.db_path = DB
-        self.client = chromadb.PersistentClient(path=DB)
-        self.collection = self.client.get_or_create_collection(
-            name="documents", metadata={"hnsw:space": "cosine"})
-
-
-sw.VectorSearch = TestVectorSearch
+sw.VectorSearch = lambda: VectorSearch(db_path=DB)
 sw.QFileDialog.getExistingDirectory = staticmethod(lambda *a, **k: FOLDER)
 
 
@@ -207,6 +196,23 @@ def main():
     check("matched words are highlighted", "background-color" in w.preview.passage.text())
     check("count label matches rows", w.count_lbl.text() == f"{len(w.rows)} files")
     shot(w, "03_results_light")
+
+    # Real PDFs often lose spaces ("conferenceonMachineLearning(ICML-13),pp.1139…").
+    # Such a run must wrap inside its row, not widen the list and scroll it sideways.
+    saved = w.results_all
+    long_word = "Proceedingsofthe30thInternationalConferenceonMachineLearning(ICML-13)" * 2
+    fake = dict(w.results_shown[1], content=f"blood {long_word} test results")
+    w.results_all = [w.results_shown[0], fake] + w.results_shown[2:]
+    w._render()
+    w._select(1)
+    pause(0.3)
+    check("a long unbroken word wraps (no sideways scroll)",
+          w.list_host.width() <= w.scroll.viewport().width()
+          and w.scroll.horizontalScrollBar().value() == 0
+          and w.preview.scroll.widget().width() <= w.preview.scroll.viewport().width(),
+          f"list {w.list_host.width()}/{w.scroll.viewport().width()}px")
+    w.results_all = saved
+    w._render()
 
     print("\n5. Filter chips")
     total = len(w.results_shown)

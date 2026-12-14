@@ -1,311 +1,192 @@
 """
-Vector Search Engine
-Handles ChromaDB-based similarity search for document retrieval.
+Vector search over a local ChromaDB collection.
+
+Documents are split into overlapping chunks, embedded, and stored with their
+file metadata. Search embeds the query, fetches the nearest chunks (HNSW,
+cosine), boosts exact filename/content matches, and re-ranks.
 """
 
-import chromadb
-from chromadb.config import Settings
+import logging
 import os
-import uuid
-import time
-from tqdm import tqdm
+
+import chromadb
+
 from search_engine.embedder import Embedder
+from utils.platform_paths import chroma_db_dir
+
+log = logging.getLogger(__name__)
+
+COLLECTION = "documents"
+COLLECTION_META = {"hnsw:space": "cosine"}
+
+CHUNK_SIZE = 1000            # characters per chunk
+CHUNK_OVERLAP = 100          # characters shared by neighbouring chunks
+CANDIDATE_FACTOR = 3         # fetch top_k * 3 chunks before re-ranking
+FILENAME_BOOST = 0.25        # query appears in the file name
+CONTENT_BOOST = 0.15         # query appears verbatim in the chunk
+
 
 class VectorSearch:
-    def __init__(self):
-        """Initialize the vector search engine with ChromaDB."""
+    def __init__(self, db_path=None):
+        """db_path: where the ChromaDB store lives. Defaults to the ODF data
+        directory; tests pass a temporary folder."""
         self.embedder = Embedder()
-        
-        # Initialize ChromaDB persistent client
-        # Persistence Logic:
-        # If frozen (exe), store data next to the executable file.
-        # If script, store in project root.
-        import sys
-        if getattr(sys, 'frozen', False):
-            # EXE: store user data in %APPDATA%/ODF so it always has write permission
-            base_dir = os.path.join(os.environ.get('APPDATA', os.path.expanduser('~')), 'ODF')
-        else:
-            base_dir = os.path.join(os.path.dirname(__file__), '..')
-
-        self.db_path = os.path.join(base_dir, 'data', 'chroma_db')
-            
-        if not os.path.exists(self.db_path):
-            os.makedirs(self.db_path)
-            
+        self.db_path = db_path or chroma_db_dir()
+        os.makedirs(self.db_path, exist_ok=True)
         self.client = chromadb.PersistentClient(path=self.db_path)
-        
-        # Get or create collection
         self.collection = self.client.get_or_create_collection(
-            name="documents",
-            metadata={"hnsw:space": "cosine"} # Use cosine similarity
-        )
-        
-        print(f"VectorSearch initialized with ChromaDB at {self.db_path}")
+            name=COLLECTION, metadata=COLLECTION_META)
+        log.info("Index at %s (%d chunks)", self.db_path, self.collection.count())
 
-    def _recursive_text_split(self, text, chunk_size=1000, chunk_overlap=100):
-        """
-        Split text into chunks recursively (similar to LangChain).
-        Simple implementation: split by paragraphs, then sentences, then chars.
-        """
+    # ── Indexing ─────────────────────────────────────────────────
+
+    @staticmethod
+    def _recursive_text_split(text, chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP):
+        """Split text into ~chunk_size pieces, preferring to break at a
+        paragraph, line, sentence or word boundary in the second half of the
+        window. Consecutive chunks overlap by chunk_overlap characters."""
         if not text:
             return []
-            
-        chunks = []
-        start = 0
-        text_len = len(text)
-        
-        while start < text_len:
+        chunks, start, n = [], 0, len(text)
+        while start < n:
             end = start + chunk_size
-            if end >= text_len:
+            if end >= n:
                 chunks.append(text[start:])
                 break
-                
-            # Try to find a good breaking point (newline, period, space)
-            # Look back from 'end' to find a separator
-            break_point = -1
-            for sep in ['\n\n', '\n', '. ', ' ']:
+            cut = -1
+            for sep in ("\n\n", "\n", ". ", " "):
                 idx = text.rfind(sep, start, end)
-                if idx != -1 and idx > start + (chunk_size // 2): # Ensure we don't split too early
-                    break_point = idx + len(sep)
+                if idx != -1 and idx > start + chunk_size // 2:
+                    cut = idx + len(sep)
                     break
-            
-            if break_point != -1:
-                chunks.append(text[start:break_point])
-                start = break_point - chunk_overlap # Overlap
-            else:
-                # Force split
-                chunks.append(text[start:end])
-                start = end - chunk_overlap
-                
+            if cut == -1:
+                cut = end                       # no boundary: hard split
+            chunks.append(text[start:cut])
+            start = cut - chunk_overlap
         return chunks
-    
-    def add_documents(self, documents_generator, batch_size=100, progress_callback=None):
+
+    def add_documents(self, documents, batch_size=100, progress_callback=None):
+        """Chunk, embed and upsert documents ({id, content, metadata} dicts).
+
+        progress_callback(count, filename) is called after each document.
         """
-        Add documents to the ChromaDB collection in batches.
-        
-        Args:
-            documents_generator: Generator yielding dictionaries with 'content', 'metadata', 'id'
-            batch_size (int): Number of documents to add at once
-            progress_callback (func): Optional callback(count, current_doc_name)
-        """
-        batch_ids = []
-        batch_documents = []
-        batch_metadatas = []
-        batch_embeddings = []
-        
+        ids, texts, metas = [], [], []
         count = 0
-        
-        for doc in documents_generator:
-            content = doc['content']
-            base_id = doc['id']
-            metadata = doc['metadata']
-            
-            # Split content into chunks
-            chunks = self._recursive_text_split(content)
-            
-            for i, chunk in enumerate(chunks):
-                chunk_id = f"{base_id}_chunk_{i}"
-                batch_ids.append(chunk_id)
-                batch_documents.append(chunk)
-                # Helper: Add chunk index to metadata for debugging/ordering
-                chunk_meta = metadata.copy()
-                chunk_meta['chunk_index'] = i
-                batch_metadatas.append(chunk_meta)
-            
-            # Check batch size based on *chunks*, not files
-            if len(batch_ids) >= batch_size:
-                self._process_batch(batch_ids, batch_documents, batch_metadatas)
-                batch_ids, batch_documents, batch_metadatas = [], [], []
-            
+        for doc in documents:
+            for i, chunk in enumerate(self._recursive_text_split(doc["content"])):
+                ids.append(f"{doc['id']}_chunk_{i}")
+                texts.append(chunk)
+                metas.append({**doc["metadata"], "chunk_index": i})
+            if len(ids) >= batch_size:
+                self._upsert(ids, texts, metas)
+                ids, texts, metas = [], [], []
             count += 1
             if progress_callback:
-                progress_callback(count, doc.get('metadata', {}).get('filename', ''))
-            elif count % 100 == 0:
-                print(f"Processed {count} documents...")
+                progress_callback(count, doc["metadata"].get("filename", ""))
+        if ids:
+            self._upsert(ids, texts, metas)
+        log.info("Indexed %d documents", count)
 
-        # Process remaining
-        if batch_ids:
-            self._process_batch(batch_ids, batch_documents, batch_metadatas)
-            
-        print(f"Finished adding {count} documents to index.")
-
-    def _process_batch(self, ids, documents, metadatas):
-        """Helper to embedding and upsert a batch."""
+    def _upsert(self, ids, texts, metas):
         try:
-            # Check which documents already exist to avoid re-work (Naïve check, Chroma handles upsert but we can save embedding time)
-            # For now, we trust upsert. To optimize, we could check existence first.
-            
-            # Generate embeddings using FastEmbed
-            embeddings = self.embedder.embed_texts(documents)
-            
-            # Upsert to Chroma
-            self.collection.upsert(
-                ids=ids,
-                documents=documents,
-                metadatas=metadatas,
-                embeddings=embeddings.tolist()
-            )
-        except Exception as e:
-            print(f"Error processing batch: {e}")
+            vectors = self.embedder.embed_texts(texts)
+            self.collection.upsert(ids=ids, documents=texts, metadatas=metas,
+                                   embeddings=vectors.tolist())
+        except Exception:
+            log.exception("Failed to store a batch of %d chunks", len(ids))
+
+    # ── Search ───────────────────────────────────────────────────
 
     def search(self, query, top_k=10, filter_metadata=None):
-        """
-        Search for documents similar to the query.
-        Implements Hybrid Search: Semantic Vector Search + Exact Keyword Boosting.
+        """Hybrid search: semantic similarity plus exact-match boosts.
+
+        Returns up to top_k chunk results sorted by score, each with
+        similarity, content, metadata, file_path and filename.
         """
         try:
             if self.collection.count() == 0:
                 return []
-                
-            query_embedding = self.embedder.embed_text(query)
-            
-            # Hybrid Search Strategy:
-            # 1. Fetch more candidates (3x) from vector search to cast a wider net
-            # 2. Check for exact keyword matches in these candidates
-            # 3. Apply boosting for exact matches
-            # 4. Re-rank and return top_k
-            
-            candidate_k = top_k * 3
-            
-            results = self.collection.query(
-                query_embeddings=[query_embedding.tolist()],
-                n_results=candidate_k,
-                where=filter_metadata
-            )
-            
-            if not results['ids']:
+            vector = self.embedder.embed_text(query)
+            res = self.collection.query(query_embeddings=[vector.tolist()],
+                                        n_results=top_k * CANDIDATE_FACTOR,
+                                        where=filter_metadata)
+            if not res["ids"]:
                 return []
-                
-            # Unpack results
-            ids = results['ids'][0]
-            distances = results['distances'][0]
-            metadatas = results['metadatas'][0]
-            documents = results['documents'][0]
-            
-            candidates = []
-            query_lower = query.lower().strip()
-            
-            for i in range(len(ids)):
-                # Base Semantic Score
-                # Cosine distance is 0 to 2. Similarity = 1 - (distance / 2) roughly
-                base_score = 1 - (distances[i])
-                final_score = base_score
-                
-                content_text = documents[i] or ""
-                metadata = metadatas[i] or {}
-                filename = metadata.get('filename', '').lower()
-                
-                # --- HYBRID BOOSTING LOGIC ---
-                boost_applied = False
-                
-                # 1. Title Match Boost (Very High)
-                if query_lower in filename:
-                    final_score += 0.25
-                    boost_applied = True
-                    
-                # 2. Exact Content Match Boost (Moderate)
-                if query_lower in content_text.lower():
-                    final_score += 0.15
-                    boost_applied = True
-                
-                # Ensure we don't exceed 1.0 (optional, but good for consistent UI%)
-                final_score = min(1.0, final_score)
-                
-                candidates.append({
-                    'id': ids[i],
-                    'similarity': max(0.0, float(final_score)),
-                    'base_score': base_score, # Debugging
-                    'boosted': boost_applied,
-                    'content': content_text,
-                    'metadata': metadata,
-                    'file_path': metadata.get('source'),
-                    'filename': metadata.get('filename', 'Unknown'),
+
+            q = query.lower().strip()
+            results = []
+            for cid, dist, meta, text in zip(res["ids"][0], res["distances"][0],
+                                             res["metadatas"][0], res["documents"][0]):
+                meta, text = meta or {}, text or ""
+                base = 1 - dist          # cosine distance → cosine similarity
+                score = base
+                in_name = q in meta.get("filename", "").lower()
+                in_text = q in text.lower()
+                if in_name:
+                    score += FILENAME_BOOST
+                if in_text:
+                    score += CONTENT_BOOST
+                results.append({
+                    "id": cid,
+                    "similarity": max(0.0, min(1.0, float(score))),
+                    "base_score": base,
+                    "boosted": in_name or in_text,
+                    "content": text,
+                    "metadata": meta,
+                    "file_path": meta.get("source"),
+                    "filename": meta.get("filename", "Unknown"),
                 })
-                
-            # Re-rank based on final_score
-            candidates.sort(key=lambda x: x['similarity'], reverse=True)
-            
-            # Return top_k
-            return candidates[:top_k]
-            
-        except Exception as e:
-            print(f"Search error: {e}")
+            results.sort(key=lambda r: r["similarity"], reverse=True)
+            return results[:top_k]
+        except Exception:
+            log.exception("Search failed for %r", query)
             return []
-            
+
+    # ── Maintenance ──────────────────────────────────────────────
+
     def get_stats(self):
-        """Get database statistics."""
-        return {
-            "count": self.collection.count(),
-            "path": self.db_path
-        }
-    
+        return {"count": self.collection.count(), "path": self.db_path}
+
     def get_all_ids(self):
-        """Get set of all document IDs currently in the index."""
+        """Fingerprints of every indexed file version (chunk suffix removed)."""
         try:
-            if self.collection.count() == 0:
-                return set()
-            
-            # ChromaDB get() without args returns all info. We just need IDs.
-            # Depending on DB size, this might be heavy, but IDs are small (MD5).
-            result = self.collection.get(include=[]) # Don't fetch embeddings or documents
-            all_server_ids = result['ids']
-            
-            # Convert server IDs (file_hash_chunk_X) back to file IDs (file_hash)
-            # We just split by '_chunk_' and take the first part
-            file_ids = set()
-            for sid in all_server_ids:
-                if '_chunk_' in sid:
-                    file_ids.add(sid.split('_chunk_')[0])
-                else:
-                    file_ids.add(sid) # Backwards compatibility
-            
-            return file_ids
-        except Exception as e:
-            print(f"Error getting IDs: {e}")
+            ids = self.collection.get(include=[])["ids"]
+            return {cid.split("_chunk_")[0] for cid in ids}
+        except Exception:
+            log.exception("Could not read index ids")
             return set()
 
     def get_all_source_paths(self):
-        """Return set of all unique file paths currently stored in the index."""
+        """Every file path that has at least one chunk in the index."""
         try:
-            if self.collection.count() == 0:
-                return set()
-            result = self.collection.get(include=["metadatas"])
-            return {m["source"] for m in result["metadatas"] if m and "source" in m}
-        except Exception as e:
-            print(f"Error getting source paths: {e}")
+            metas = self.collection.get(include=["metadatas"])["metadatas"]
+            return {m["source"] for m in metas if m and "source" in m}
+        except Exception:
+            log.exception("Could not read index paths")
             return set()
 
     def delete_by_source(self, file_path):
-        """Delete all chunks belonging to a specific file path."""
+        """Delete all chunks of one file. Returns how many were removed."""
         try:
-            result = self.collection.get(where={"source": {"$eq": file_path}}, include=[])
-            if result["ids"]:
-                self.collection.delete(ids=result["ids"])
-                return len(result["ids"])
-            return 0
-        except Exception as e:
-            print(f"Error deleting chunks for {file_path}: {e}")
+            ids = self.collection.get(where={"source": {"$eq": file_path}}, include=[])["ids"]
+            if ids:
+                self.collection.delete(ids=ids)
+            return len(ids)
+        except Exception:
+            log.exception("Could not delete chunks for %s", file_path)
             return 0
 
     def cleanup_deleted_files(self):
-        """Remove index entries for files that no longer exist on disk. Returns count of removed files."""
-        try:
-            sources = self.get_all_source_paths()
-            missing = [p for p in sources if not os.path.exists(p)]
-            for path in missing:
-                self.delete_by_source(path)
-            if missing:
-                print(f"Cleaned up {len(missing)} deleted file(s) from index.")
-            return len(missing)
-        except Exception as e:
-            print(f"Error during cleanup: {e}")
-            return 0
+        """Drop index entries for files that no longer exist. Returns the count."""
+        missing = [p for p in self.get_all_source_paths() if not os.path.exists(p)]
+        for path in missing:
+            self.delete_by_source(path)
+        if missing:
+            log.info("Removed %d deleted files from the index", len(missing))
+        return len(missing)
 
     def clear(self):
-        """Delete all documents in collection."""
-        try:
-            self.client.delete_collection("documents")
-            self.collection = self.client.get_or_create_collection(name="documents")
-            print("Index cleared.")
-        except Exception as e:
-            print(f"Error clearing index: {e}")
+        """Delete everything in the index."""
+        self.client.delete_collection(COLLECTION)
+        self.collection = self.client.get_or_create_collection(
+            name=COLLECTION, metadata=COLLECTION_META)

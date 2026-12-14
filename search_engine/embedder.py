@@ -1,110 +1,47 @@
 """
-Document and Query Embedder
-Handles text embedding using FastEmbed for high-performance semantic search.
+Text embedder.
+
+Wraps FastEmbed (ONNX Runtime, CPU only) to turn text into 384-dimensional
+vectors with BAAI/bge-small-en-v1.5. The model (~130 MB) downloads once into
+the ODF data directory and is reused offline after that.
 """
 
-from fastembed import TextEmbedding
+import logging
+from typing import List
+
 import numpy as np
-from typing import List, Union
+from fastembed import TextEmbedding
+
+from utils.platform_paths import model_cache_dir
+
+log = logging.getLogger(__name__)
+
+DEFAULT_MODEL = "BAAI/bge-small-en-v1.5"
+
 
 class Embedder:
-    def __init__(self, model_name='BAAI/bge-small-en-v1.5'):
-        """
-        Initialize the embedder with FastEmbed.
-        
-        Args:
-            model_name (str): Name of the model to use. 
-                            Default 'BAAI/bge-small-en-v1.5' is very fast and accurate.
-        """
+    def __init__(self, model_name: str = DEFAULT_MODEL):
         self.model_name = model_name
+        log.info("Loading embedding model %s", model_name)
         try:
-            print(f"Loading embedding model: {model_name}")
-
-            import sys
-            import os
-
-            # Always cache the model in %APPDATA%/ODF/models (EXE) or project/models (script).
-            # This means the model is downloaded once on first launch and reused forever —
-            # it does NOT need to be bundled inside the EXE, keeping distribution small.
-            if getattr(sys, 'frozen', False):
-                model_cache_dir = os.path.join(
-                    os.environ.get('APPDATA', os.path.expanduser('~')), 'ODF', 'models'
-                )
-            else:
-                model_cache_dir = os.path.join(os.path.dirname(__file__), '..', 'models')
-
-            os.makedirs(model_cache_dir, exist_ok=True)
-
-            self.model = TextEmbedding(
-                model_name=model_name,
-                threads=None,
-                cache_dir=model_cache_dir,
-            )
-            print(f"Model '{model_name}' loaded successfully!")
-        except Exception as e:
-            print(f"Failed to load model '{model_name}': {e}")
-            raise RuntimeError(f"Failed to initialize FastEmbed: {e}")
+            self.model = TextEmbedding(model_name=model_name, cache_dir=model_cache_dir())
+        except Exception as exc:
+            raise RuntimeError(f"Failed to load embedding model '{model_name}': {exc}") from exc
+        log.info("Embedding model ready")
 
     def embed_texts(self, texts: List[str], batch_size: int = 32) -> np.ndarray:
-        """
-        Generate embeddings for multiple texts.
-        
-        Args:
-            texts (list): List of texts to embed
-            batch_size (int): Batch size for processing (handled by FastEmbed internally)
-            
-        Returns:
-            np.ndarray: Array of embedding vectors
-        """
+        """Embed many texts. Returns an (n, 384) array, or an empty array on failure."""
         if not texts:
             return np.array([])
-        
-        # Generator to list conversion as FastEmbed returns a generator
         try:
-            # FastEmbed handles batching internally, but we can pass batch_size hint if needed
-            embeddings_generator = self.model.embed(texts, batch_size=batch_size)
-            embeddings_list = list(embeddings_generator)
-            return np.array(embeddings_list)
-        except Exception as e:
-            print(f"Error embedding texts: {e}")
+            return np.array(list(self.model.embed(texts, batch_size=batch_size)))
+        except Exception:
+            log.exception("Embedding %d texts failed", len(texts))
             return np.array([])
 
     def embed_text(self, text: str) -> np.ndarray:
-        """
-        Generate embedding for a single text.
-        
-        Args:
-            text (str): Text to embed
-            
-        Returns:
-            np.ndarray: Embedding vector
-        """
+        """Embed one text. Returns a (384,) vector, or an empty array."""
         if not text:
             return np.array([])
-        
-        embeddings = self.embed_texts([text])
-        if len(embeddings) > 0:
-            return embeddings[0]
-        return np.array([])
-    
-    def get_embedding_dimension(self) -> int:
-        """
-        Get the dimension of the embedding vectors.
-        """
-        # FastEmbed doesn't expose this directly on the instance easily without embedding,
-        # but BAAI/bge-small-en-v1.5 is 384. 
-        # We can do a dummy embed to check.
-        dummy_emb = self.embed_text("test")
-        if len(dummy_emb) > 0:
-            return len(dummy_emb)
-        return 384 # Default for bge-small
-    
-    def get_model_info(self) -> dict:
-        """
-        Get information about the currently loaded model.
-        """
-        return {
-            "model_name": self.model_name,
-            "embedding_dimension": self.get_embedding_dimension(),
-            "library": "fastembed"
-        }
+        vectors = self.embed_texts([text])
+        return vectors[0] if len(vectors) else np.array([])

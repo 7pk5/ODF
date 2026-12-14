@@ -357,7 +357,10 @@ ODF/
 │   └── vector_search.py        # ChromaDB store, chunking, retrieval + ranking
 ├── utils/
 │   ├── open_file.py            # Cross-platform "open with default app"
-│   └── platform_paths.py       # OS-appropriate data/model/log directories
+│   ├── platform_paths.py       # OS-appropriate data/model/log directories
+│   ├── single_instance.py      # One running ODF; later launches send show/toggle
+│   └── linux_shortcut.py       # GNOME Super+K shortcut (--install-shortcut)
+├── tests/e2e/                  # End-to-end test + 40 sample documents
 ├── data/                       # ChromaDB index (script mode, gitignored)
 ├── models/                     # Embedding model cache (gitignored)
 └── .github/workflows/
