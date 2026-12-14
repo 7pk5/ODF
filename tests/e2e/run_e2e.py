@@ -197,6 +197,23 @@ def main():
     check("count label matches rows", w.count_lbl.text() == f"{len(w.rows)} files")
     shot(w, "03_results_light")
 
+    # Real PDFs often lose spaces ("conferenceonMachineLearning(ICML-13),pp.1139…").
+    # Such a run must wrap inside its row, not widen the list and scroll it sideways.
+    saved = w.results_all
+    long_word = "Proceedingsofthe30thInternationalConferenceonMachineLearning(ICML-13)" * 2
+    fake = dict(w.results_shown[1], content=f"blood {long_word} test results")
+    w.results_all = [w.results_shown[0], fake] + w.results_shown[2:]
+    w._render()
+    w._select(1)
+    pause(0.3)
+    check("a long unbroken word wraps (no sideways scroll)",
+          w.list_host.width() <= w.scroll.viewport().width()
+          and w.scroll.horizontalScrollBar().value() == 0
+          and w.preview.scroll.widget().width() <= w.preview.scroll.viewport().width(),
+          f"list {w.list_host.width()}/{w.scroll.viewport().width()}px")
+    w.results_all = saved
+    w._render()
+
     print("\n5. Filter chips")
     total = len(w.results_shown)
     pdf_chip = w.chips.chips[("type", "pdf")]

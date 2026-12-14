@@ -55,6 +55,19 @@ def highlight_html(text: str, terms, colors: dict) -> str:
     return pattern.sub(lambda m: f'<span style="{style}">{m.group(0)}</span>', safe)
 
 
+_LONG_RUN = re.compile(r"\S{24,}")
+
+
+def soft_wrap(text: str, every: int = 16) -> str:
+    """Let very long unbroken runs wrap. PDFs often lose spaces (references,
+    URLs, "conferenceonMachineLearning(ICML-13),pp.1139"), and a QLabel cannot
+    wrap such a run, so it would widen its row past the list. A zero-width
+    space every few characters gives the text engine a place to break."""
+    return _LONG_RUN.sub(
+        lambda m: "\u200b".join(m.group(0)[i:i + every]
+                                for i in range(0, len(m.group(0)), every)), text)
+
+
 def chunk_text(res: dict) -> str:
     """Chunk text; later chunks start inside the previous chunk's overlap,
     often mid-word, so drop that partial word."""
@@ -303,7 +316,9 @@ class ResultRow(QFrame):
         snippet.setTextFormat(Qt.RichText)
         snippet.setWordWrap(True)
         snippet.setMaximumHeight(QFontMetrics(snippet.font()).lineSpacing() * 2 + 4)
-        snippet.setText(highlight_html(make_snippet(chunk_text(res), terms), terms, colors))
+        snippet.setText(highlight_html(soft_wrap(make_snippet(chunk_text(res), terms)),
+                                       terms, colors))
+        snippet.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)  # never widen the row
         snippet.setAttribute(Qt.WA_TransparentForMouseEvents)
         col.addWidget(snippet)
 
@@ -569,6 +584,7 @@ class PreviewPane(QFrame):
         self.passage = QLabel()
         self.passage.setFont(theme.font("body"))
         self.passage.setWordWrap(True)
+        self.passage.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.passage.setTextFormat(Qt.RichText)
         self.passage.setAlignment(Qt.AlignTop | Qt.AlignLeft)
         self.passage.setTextInteractionFlags(Qt.TextSelectableByMouse)
@@ -608,7 +624,7 @@ class PreviewPane(QFrame):
         self.path.setFullText(display_folder(res.get("file_path", "")))
         part = meta.get("chunk_index")
         self.where.setText(f"PASSAGE {int(part) + 1}" if part is not None else "PASSAGE")
-        self.passage.setText(highlight_html(chunk_text(res), terms, colors))
+        self.passage.setText(highlight_html(soft_wrap(chunk_text(res)), terms, colors))
         facts = [badge_label(res.get("filename", "")), short_size(meta.get("size")),
                  short_date(meta.get("modified"))]
         self.facts.setText(" · ".join(f for f in facts if f))

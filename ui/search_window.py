@@ -16,7 +16,7 @@ from PySide6.QtCore import QObject, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QGuiApplication
 from PySide6.QtWidgets import (
     QApplication, QFileDialog, QFrame, QGraphicsDropShadowEffect, QHBoxLayout,
-    QMessageBox, QScrollArea, QStackedWidget, QVBoxLayout, QWidget,
+    QMessageBox, QScrollArea, QSizePolicy, QStackedWidget, QVBoxLayout, QWidget,
 )
 
 from search_engine.file_indexer import FileIndexer
@@ -152,6 +152,7 @@ class SearchWindow(QWidget):
         self.scroll.setWidgetResizable(True)
         self.scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.list_host = QWidget()
+        self.list_host.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.list_host.setObjectName("ResultsHost")
         self.list_lay = QVBoxLayout(self.list_host)
         self.list_lay.setContentsMargins(0, 0, 4, 0)
