@@ -41,13 +41,11 @@ SHOW = "--show" in sys.argv
 if not SHOW:
     os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
-import chromadb                                             # noqa: E402
 from PySide6.QtCore import Qt                               # noqa: E402
 from PySide6.QtGui import QKeyEvent                         # noqa: E402
 from PySide6.QtWidgets import QApplication                  # noqa: E402
 
 import ui.search_window as sw                               # noqa: E402
-from search_engine.embedder import Embedder                 # noqa: E402
 from search_engine.vector_search import VectorSearch        # noqa: E402
 from ui import theme                                        # noqa: E402
 
@@ -136,16 +134,7 @@ FOLDER = os.path.join(TMP, "docs")
 shutil.copytree(DOCS, FOLDER)          # a copy, so we can delete a file later
 
 
-class TestVectorSearch(VectorSearch):
-    def __init__(self):
-        self.embedder = Embedder()
-        self.db_path = DB
-        self.client = chromadb.PersistentClient(path=DB)
-        self.collection = self.client.get_or_create_collection(
-            name="documents", metadata={"hnsw:space": "cosine"})
-
-
-sw.VectorSearch = TestVectorSearch
+sw.VectorSearch = lambda: VectorSearch(db_path=DB)
 sw.QFileDialog.getExistingDirectory = staticmethod(lambda *a, **k: FOLDER)
 
 
