@@ -26,7 +26,7 @@ from ui.components import (
     Button, EmptyState, FilterChips, PreviewPane, ResultRow, SearchBar,
     StatusPill, hairline, progress_bar, query_terms, text_label,
 )
-from utils.open_file import open_file, open_folder
+from platforms import model_cache_dir, open_file, open_folder
 
 log = logging.getLogger(__name__)
 
@@ -232,6 +232,14 @@ class SearchWindow(QWidget):
 
     # ── Window lifecycle ─────────────────────────────────────────
 
+    def set_hotkey_label(self, label: str):
+        """Show the global shortcut (e.g. "Super K") as a key cap in the search
+        bar. An empty label means there is no hotkey, so Esc on an empty search
+        minimises instead of hiding (nothing could bring the window back)."""
+        self.hotkey_label = label
+        self.bar.hotkey_label = label
+        self.bar._update_kbd(self.input.text())
+
     def show_window(self):
         if not self.isVisible():
             self._center()
@@ -300,7 +308,6 @@ class SearchWindow(QWidget):
     # ── Backend ──────────────────────────────────────────────────
 
     def _start_backend(self):
-        from utils.platform_paths import model_cache_dir
         try:
             mdir = model_cache_dir()
             has_model = any(os.scandir(mdir))

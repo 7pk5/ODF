@@ -281,7 +281,8 @@ def main():
     shot(w, "07_collapsed_dark")
 
     print("\n10. Hotkey / single instance")
-    from utils import linux_shortcut, single_instance
+    from platforms import linux
+    from ui import single_instance
     single_instance.server_name = lambda: "odf-e2e-test"   # don't touch a real ODF
     server = single_instance.InstanceServer()
     server.command.connect(lambda c: w.toggle() if c == "toggle" else w.show_window())
@@ -299,8 +300,8 @@ def main():
     wait_until(w.isVisible, 5, "show")
     check("a plain launch shows the hidden window", w.isVisible())
     check("key cap text from a GNOME binding",
-          linux_shortcut.key_cap("<Super>k") == "Super K"
-          and linux_shortcut.key_cap("<Primary><Alt>k") == "Ctrl Alt K")
+          linux.key_cap("<Super>k") == "Super K"
+          and linux.key_cap("<Primary><Alt>k") == "Ctrl Alt K")
 
     passed = sum(ok for _, ok, _ in results)
     print(f"\n{'=' * 60}\n{passed}/{len(results)} checks passed · screenshots in {OUT}")
