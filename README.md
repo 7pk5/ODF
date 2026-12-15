@@ -5,7 +5,7 @@
 [![Build Windows EXE](https://github.com/7pk5/ODF/actions/workflows/build-windows.yml/badge.svg)](https://github.com/7pk5/ODF/actions/workflows/build-windows.yml)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)]()
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey.svg)]()
 [![Runs Offline](https://img.shields.io/badge/inference-100%25%20local%20CPU-orange.svg)]()
 
 <!-- TODO: replace with an actual screenshot/GIF of the search overlay -->
@@ -240,7 +240,7 @@ flowchart LR
 
 > **Note:** PyInstaller binaries occasionally trigger antivirus false positives. The build is reproducible from source via `build_exe.py` or the CI workflow.
 
-### Option B — Run from source (Windows / macOS / Linux)
+### Option B — Run from source (Windows / Linux)
 
 ```bash
 git clone https://github.com/7pk5/ODF.git
@@ -325,7 +325,7 @@ Measured characteristics on a typical 4-core laptop CPU (no GPU):
 | **Content cap** | Extraction is capped at 100,000 characters per file (~50–70 pages). |
 | **Protected files** | Password-protected PDFs and encrypted DOCX cannot be read. |
 | **Filters** | No date/type/folder filtering in search yet — all indexed content is searched together. |
-| **EXE platform** | The packaged binary targets Windows; macOS/Linux users run from source. |
+| **Platforms** | Windows and Linux are supported. The packaged binary targets Windows; Linux users run from source. |
 
 ## Roadmap
 
@@ -343,23 +343,23 @@ Planned retrieval-quality improvements, in priority order:
 
 ```
 ODF/
-├── main.py                     # Entry point: logging, hotkey, crash handling
+├── main.py                     # Entry point: logging, startup check, single instance, crash safety net
 ├── build_exe.py                # PyInstaller build script → dist/ODF.exe
 ├── requirements.txt
-├── ui/
-│   ├── search_window.py        # Spotlight-style overlay (PySide6)
-│   ├── components.py           # Design-system components (ResultRow, PreviewPane, …)
-│   ├── theme.py                # tokens.json → Qt stylesheet, palette, fonts
-│   └── design/                 # ODF design system tokens + guidelines
-├── search_engine/
+├── search_engine/              # SHARED CORE — identical on every OS
 │   ├── embedder.py             # FastEmbed wrapper (bge-small-en-v1.5, ONNX)
 │   ├── file_indexer.py         # Folder scan, text extraction, fingerprinting
 │   └── vector_search.py        # ChromaDB store, chunking, retrieval + ranking
-├── utils/
-│   ├── open_file.py            # Cross-platform "open with default app"
-│   ├── platform_paths.py       # OS-appropriate data/model/log directories
+├── ui/                         # SHARED UI — identical on every OS
+│   ├── search_window.py        # Spotlight-style overlay (PySide6)
+│   ├── components.py           # Design-system components (ResultRow, PreviewPane, …)
+│   ├── theme.py                # tokens.json → Qt stylesheet, palette, fonts
 │   ├── single_instance.py      # One running ODF; later launches send show/toggle
-│   └── linux_shortcut.py       # GNOME Super+K shortcut (--install-shortcut)
+│   └── design/                 # ODF design system tokens + guidelines
+├── platforms/                  # The ONLY code that knows the OS
+│   ├── __init__.py             # Picks windows.py or linux.py; shared paths
+│   ├── windows.py              # AppData, os.startfile, Ctrl+K hook, VC++ runtime check
+│   └── linux.py                # ~/.local/share, xdg-open, Super+K GNOME shortcut
 ├── tests/e2e/                  # End-to-end test + 40 sample documents
 ├── data/                       # ChromaDB index (script mode, gitignored)
 ├── models/                     # Embedding model cache (gitignored)

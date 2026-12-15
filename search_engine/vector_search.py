@@ -12,7 +12,7 @@ import os
 import chromadb
 
 from search_engine.embedder import Embedder
-from utils.platform_paths import chroma_db_dir
+from platforms import chroma_db_dir
 
 log = logging.getLogger(__name__)
 

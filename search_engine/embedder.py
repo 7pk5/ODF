@@ -2,7 +2,7 @@
 Text embedder.
 
 Wraps FastEmbed (ONNX Runtime, CPU only) to turn text into 384-dimensional
-vectors with BAAI/bge-small-en-v1.5. The model (~130 MB) downloads once into
+vectors with BAAI/bge-small-en-v1.5. The model (~67 MB) downloads once into
 the ODF data directory and is reused offline after that.
 """
 
@@ -12,7 +12,7 @@ from typing import List
 import numpy as np
 from fastembed import TextEmbedding
 
-from utils.platform_paths import model_cache_dir
+from platforms import model_cache_dir
 
 log = logging.getLogger(__name__)
 
