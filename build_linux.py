@@ -82,6 +82,7 @@ def build_appimage(installer_only=False):
         "--collect-all", "watchdog",
         "--collect-all", "platformdirs",
 
+        "--hidden-import", "PIL._tkinter_finder",
         "--hidden-import", "fastembed",
         "--hidden-import", "fastembed.common",
         "--hidden-import", "fastembed.text",

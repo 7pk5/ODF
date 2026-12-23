@@ -32,14 +32,14 @@ jobs:
         run: |
           python build_linux.py --deb --installer
           dpkg-deb -x dist/odf-amd64.deb "$RUNNER_TEMP/deb"
-          "$RUNNER_TEMP/deb/usr/bin/odf" --check-install
+          xvfb-run -a "$RUNNER_TEMP/deb/usr/bin/odf" --check-install --check-ui
           ODF_PREFIX="$RUNNER_TEMP/odf" XDG_DATA_HOME="$RUNNER_TEMP/odf/share" bash dist/ODF-linux-x86_64.run
       - name: Build and check Windows executable
         if: runner.os == 'Windows'
         run: |
           python build_exe.py
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          $app = Start-Process -FilePath dist/ODF/ODF.exe -ArgumentList '--check-install' -Wait -PassThru
+          $app = Start-Process -FilePath dist/ODF/ODF.exe -ArgumentList '--check-install','--check-ui' -Wait -PassThru
           if ($app.ExitCode) { exit $app.ExitCode }
       - uses: actions/upload-artifact@v4
         with:

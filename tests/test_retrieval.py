@@ -22,7 +22,7 @@ class RetrievalTests(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        root = Path(directory.name)
+        root = Path(directory.name).resolve()
         self.docs = root / "docs"
         self.docs.mkdir()
         self.engine = VectorSearch.__new__(VectorSearch)

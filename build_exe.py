@@ -91,6 +91,7 @@ def build_exe():
         "--collect-all", "platformdirs",
 
         # Hidden imports that PyInstaller may miss
+        "--hidden-import", "PIL._tkinter_finder",
         "--hidden-import", "fastembed",
         "--hidden-import", "fastembed.common",
         "--hidden-import", "fastembed.text",

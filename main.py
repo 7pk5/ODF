@@ -371,6 +371,18 @@ def main():
         import tkinter
         from search_engine.embedder import Embedder
         print(f"ODF {APP_VERSION} | Tk {tkinter.TkVersion}")
+        if "--check-ui" in sys.argv:
+            root = ttk.Window(title="ODF")
+            root.withdraw()
+            try:
+                wizard = WizardDialog(root)
+                wizard.update_idletasks()
+                wizard.destroy()
+                window = SearchWindow(None)
+                window._build(root)
+                root.update_idletasks()
+            finally:
+                root.destroy()
         if "--check-model" in sys.argv:
             assert Embedder().embed_text("offline search").size == 384
         return
