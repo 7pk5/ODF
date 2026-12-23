@@ -10,15 +10,25 @@
 
 ## Install ODF on Ubuntu 24.04 (amd64)
 
-[Download odf-amd64.deb](https://github.com/7pk5/ODF/releases/download/linux-v1.0.0-rc.1/odf-amd64.deb) · [Linux prerelease](https://github.com/7pk5/ODF/releases/tag/linux-v1.0.0-rc.1)
+### Download and install in one command
 
-Double-click the downloaded package or open a terminal in its folder and run
+Run this from any directory in a terminal with `curl` installed.
+
+```bash
+pkg=$(mktemp /tmp/odf-XXXXXXXX.deb) && curl -fL https://github.com/7pk5/ODF/releases/download/linux-v1.0.0-rc.1/odf-amd64.deb -o "$pkg" && chmod 644 "$pkg" && sudo apt install "$pkg" && rm -f "$pkg"
+```
+
+### Manual download
+
+[Download odf-amd64.deb](https://github.com/7pk5/ODF/releases/download/linux-v1.0.0-rc.1/odf-amd64.deb). Double-click the downloaded package or open a terminal **in the folder containing the file** and run
 
 ```bash
 sudo apt install ./odf-amd64.deb
 ```
 
-Launch ODF from Applications or run
+### Launch ODF
+
+Open ODF from Applications or run
 
 ```bash
 odf
@@ -26,7 +36,7 @@ odf
 
 The first launch needs internet access to download the embedding model if it is missing. After that, document indexing and search run locally.
 
-To uninstall the application, run
+### Uninstall ODF
 
 ```bash
 sudo apt remove odf
