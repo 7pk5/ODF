@@ -1,0 +1,144 @@
+<div id="odf-map">
+<style>
+#odf-map{--ink:var(--foreground,CanvasText);--paper:var(--background,Canvas);--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--a:var(--viz-series-1,#487ccb);--b:var(--viz-series-2,#15927f);color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif;max-width:1050px;margin:auto;padding:12px;container-type:inline-size}
+#odf-map h2,#odf-map h3{margin:0;font-weight:600}
+#odf-map h2{font-size:21px;letter-spacing:-.5px}
+#odf-map h3{font-size:14px;margin:14px 0 8px;display:flex;align-items:center;gap:10px}
+#odf-map h3:after{content:"";height:1px;flex:1;background:var(--edge)}
+#odf-map .lane{display:grid;grid-template-columns:1fr 36px 1fr 36px 1fr;align-items:center}
+#odf-map .part{display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;border:1px solid transparent;background:transparent;color:inherit;font:inherit;text-align:center;border-radius:12px;padding:8px;min-width:0}
+#odf-map .part:hover,#odf-map .part[aria-expanded=true]{background:color-mix(in srgb,var(--tone) 8%,var(--paper));border-color:var(--tone)}
+#odf-map .part strong{font-weight:600;font-size:14px}
+#odf-map .part strong:after{content:" ＋";color:var(--tone)}
+#odf-map [aria-expanded=true] strong:after{content:" −"}
+#odf-map small{font-size:12px;color:color-mix(in srgb,var(--ink) 75%,var(--paper))}
+#odf-map svg{color:var(--tone);display:block}
+#odf-map .symbol{width:90px;height:56px}
+#odf-map .arrow{width:100%;height:20px}
+#odf-map .inside{margin:10px 0;padding:14px 16px;background:color-mix(in srgb,var(--tone) 6%,var(--paper));border-left:3px solid var(--tone);overflow-wrap:anywhere}
+#odf-map .inside summary,#odf-map>details>summary{font-weight:500;padding:9px 0}
+#odf-map .inside details+details{border-top:1px solid var(--edge)}
+#odf-map .inside p{margin:0 0 10px;font-size:14px}
+#odf-map code{font-size:12px;overflow-wrap:anywhere}
+#odf-map>details{margin-top:12px;border-top:1px solid var(--edge)}
+@container (max-width:585px){
+#odf-map .lane{grid-template-columns:1fr}
+#odf-map .part{display:grid;grid-template-columns:90px 1fr;text-align:left;column-gap:12px;justify-items:start}
+#odf-map .symbol{grid-row:span 2}
+#odf-map .arrow{width:28px;transform:rotate(90deg);margin-left:40px}
+}
+</style>
+<h2>ODF · Local search architecture</h2>
+<div id="odf-live"></div>
+<details><summary class="cursor-interaction">Linux installation and startup</summary><div id="odf-linux"></div></details>
+<details><summary class="cursor-interaction">ODF 2.0 roadmap · Proposed components</summary><div id="odf-future"></div></details>
+<script>
+(()=>{
+const root=document.getElementById('odf-map');
+const drawings={
+folder:'M10 46V10H36L43 17H79V46Z M10 46L18 23H86L79 46Z M24 17V6H64V17',
+sheet:'M25 6H59L69 16V49H25Z M59 6V16H69 M32 22H61M32 28H56M32 34H61M32 40H49 M20 11V45H15V15',
+chip:'M24 9H66V47H24Z M33 17H57V39H33Z M15 17H24M15 28H24M15 39H24M66 17H75M66 28H75M66 39H75 M34 3V9M45 3V9M56 3V9M34 47V53M45 47V53M56 47V53 M38 32L44 24L49 29L53 21',
+db:'M19 13C19 1 71 1 71 13V43C71 54 19 54 19 43Z M19 13C19 24 71 24 71 13M19 23C19 34 71 34 71 23M19 33C19 44 71 44 71 33',
+grid:'M13 8H77V48H13Z M13 18H77M13 28H77M13 38H77 M30 18V48M59 18V48 M18 23L21 25L25 21M18 33L21 35L25 31',
+text:'M12 9H78V47H12Z M20 18H48M20 25H69M20 32H40M20 39H68 M46 29H68V35H46Z',
+query:'M9 12H81V40H9Z M31 25A7 7 0 1 0 17 25A7 7 0 1 0 31 25M29 30L35 36 M42 26H68M70 19V33',
+merge:'M10 8H31L43 26H75 M10 46H31L43 26 M65 16L76 26L65 36 M10 27H33',
+result:'M10 6H80V50H10Z M10 16H80M44 16V50 M16 23H38M16 30H33M16 37H38M51 23H71M51 29H68M51 35H72M51 41H62',
+box:'M15 16L45 4L75 16V40L45 52L15 40Z M15 16L45 28L75 16 M45 28V52 M30 10L60 22V31'
+};
+const flows=[
+['odf-live','Indexing · Files to passages','a',[
+['folder','Folder monitoring','Scan + Watchdog','folder_registry.py · file_watcher.py · event_processor.py',
+['Discover changes','A scan compares file size and modification time with the SQLite manifest. Watchdog also records creates, edits, moves and deletes for enabled folders.'],
+['Recover missed events','SQLite stores the latest token per folder and path before the debounce timer starts. A move queues both paths. Startup resumes pending work and the watcher schedules reconciliation every 15 minutes.']],
+['sheet','Text extraction','PDF · DOCX · TXT','file_indexer.py',
+['Read documents','PDFMiner reads PDF text. Python-docx collects paragraphs and table cells. Text files use a sequence of decoding attempts. Image-only scans need the proposed OCR path.'],
+['Bound the work','Up to eight workers extract files. Each window holds at most twice the worker count. ODF checks size and modification time before and after reading, then limits cleaned text to 100,000 characters.']],
+['chip','Chunking and vectors','BGE small · 384 dimensions','incremental_indexer.py · vector_search.py · embedder.py',
+['Split text','ODF looks for paragraph, line, sentence or space boundaries within 1,000 characters and overlaps adjacent passages by 100 characters.'],
+['Encode locally','FastEmbed runs BGE-small-en-v1.5 through ONNX with up to four threads. Each chunk carries a path, folder ID and position. The indexer stages embeddings in batches of up to 64.']]]],
+['odf-live','Local storage · Shared by indexing and search','a',[
+['db','Vector index','ChromaDB · cosine','vector_search.py',
+['Store vectors','Chroma stores embeddings with their source text and metadata in the documents collection. A chunk ID combines the document revision with its position.'],
+['Find neighbors','A single query vector retrieves passages by cosine distance. Exact filename and text matches add 0.25 and 0.15 respectively before the score is capped at 1.']],
+['grid','Revision manifest','SQLite · file_manifest.db','file_manifest.py · incremental_indexer.py',
+['Publish a revision','The indexer derives a SHA-256 revision from path and extracted text. After vector writes succeed, one SQLite transaction updates the active file record and lexical passages. Older vectors are removed afterward.'],
+['Handle interruptions','Search checks managed chunks against the published revision and enabled folders. A partial vector write can leave hidden rows until a later successful update or deletion.']],
+['text','Full-text index','SQLite FTS5 · BM25','file_manifest.py',
+['Index words','Each passage has a matching FTS row for filename and body. BM25 gives filename terms five times the body weight.'],
+['Find exact terms','Up to 24 query terms are quoted and joined with AND. Matching chunk IDs can bring files into results even when vector retrieval missed them. SQLite builds without FTS5 use semantic search.']]]],
+['odf-live','Search · Query to ranked files','b',[
+['query','Desktop query','Tk · background thread','ui/search_window.py',
+['Wait for input','Search starts after at least two characters and a 280 ms pause. A background thread requests eight file results.'],
+['Guard the display','The UI compares the submitted text with the current query before drawing the list. This prevents a slower earlier query from replacing a newer one.']],
+['merge','Hybrid retrieval','Adaptive search + rank fusion','vector_search.py',
+['Expand crowded results','For eight slots the first request asks for up to 24 chunks. When too few distinct files appear in a full batch, the next request excludes seen sources and reuses the embedding. The loop is bounded by the requested file count.'],
+['Combine rankings','Each file gets at most one vote per channel. ODF adds 1 / (60 + rank) from each list, then sorts by the sum. A file ranked first in both channels scores 2 / 61.']],
+['result','File results','Preview + open','ui/components.py · utils/open_file.py',
+['Choose a passage','Each path gets one row. The best semantic passage supplies the preview unless a lexical passage adds an exact match the first passage lacks.'],
+['Open the original','Selecting a row shows the matching text and metadata. Opening it sends the original file path to the operating system.']]]],
+['odf-linux','Per-user installation','b',[
+['box','Linux bundle','PyInstaller','build_linux.py · package_linux.sh',['Build','The installer packages the Python runtime, application, dependencies, license and icon into a compressed archive with a SHA-256 checksum.']],
+['folder','Desktop integration','User applications','install_linux.sh',['Install','The installer verifies the archive and smoke-tests the executable. A current symlink selects the installed version under ~/.local/lib/odf. The launcher is ~/.local/bin/odf.']],
+['chip','Model cache','FastEmbed','main.py · search_engine/embedder.py',['Start','The Linux bundle uses the XDG cache directory for ODF/models. FastEmbed can download missing model files on first use. The document index lives separately under the user data directory.']]]],
+['odf-future','Proposed processing sequence','b',[
+['chip','Hardware modes','Lite · Balanced · Performance','Plan sections 3–4',['Choose compatible models','Profile memory, CPU features, GPU support and storage. Validate compatible model packages and isolate indexes by checkpoint and preprocessing identity.']],
+['sheet','Mixed documents','OCR · code · images','Plan sections 14–18',['Route regions','Retain native text and send selected image regions to OCR. Add code symbols, page coordinates and optional image embeddings once evaluated.']],
+['merge','Model evaluation','Multilingual · SSM','Plan sections 19–20, 25',['Validate before adoption','Compare English, Hindi, Marathi and cross-language queries on matched hardware. Experimental long-document models need quality, latency, resource and packaging checks.']]]]
+];
+const parts=[];
+function expand(index,save){
+ parts.forEach(({button,panel},i)=>{
+   const active=index===i;
+   button.setAttribute('aria-expanded',String(active));
+   panel.hidden=!active;
+   if(!active) panel.querySelectorAll('details').forEach(d=>d.open=false);
+ });
+ if(save)window.openai?.setWidgetState?.({modelContent:{component:parts[index]?.title||null},privateContent:{index}})?.catch(()=>{});
+}
+for(const [target,title,tone,nodes] of flows){
+ const group=document.createElement('section');
+ group.style.setProperty('--tone','var(--'+tone+')');
+ group.innerHTML='<h3>'+title+'</h3><div class="lane"></div>';
+ root.querySelector('#'+target).append(group);
+ const lane=group.querySelector('.lane');
+ nodes.forEach(([icon,label,caption,source,...steps],pos)=>{
+   if(pos && !title.startsWith('Local storage')) lane.insertAdjacentHTML('beforeend','<svg class="arrow" aria-hidden="true" viewBox="0 0 36 20"><path d="M2 10H33L26 3M33 10L26 17" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>');
+   else if(pos)lane.insertAdjacentHTML('beforeend','<span aria-hidden="true"></span>');
+   const button=document.createElement('button');
+   button.className='part cursor-interaction';
+   button.type='button';
+   const index=parts.length;
+   const panel=document.createElement('div');
+   panel.id='odf-part-'+index;
+   panel.className='inside';
+   panel.hidden=true;
+   button.setAttribute('aria-controls',panel.id);
+   button.innerHTML='<svg class="symbol" aria-hidden="true" viewBox="0 0 90 56"><path stroke="currentColor" fill="color-mix(in srgb,currentColor 9%,var(--paper))" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="'+drawings[icon]+'"/></svg><strong>'+label+'</strong><small>'+caption+'</small>';
+   panel.innerHTML='<code>'+source+'</code>'+steps.map(([name,description],i)=>'<details '+(i?'':'open')+'><summary class="cursor-interaction">'+name+'</summary><p>'+description+'</p></details>').join('');
+   parts.push({button,panel,title:label});
+   button.onclick=()=>{
+     const selected=panel.hidden;
+     expand(selected?index:-1,true);
+     if(selected)panel.querySelector('details').open=true;
+   };
+   lane.append(button);
+   group.append(panel);
+ });
+}
+function restore(state){
+ const index=state?.privateContent?.index;
+ expand(Number.isInteger(index)?index:-1,false);
+ const part=parts[index];
+ if(part){
+   part.panel.querySelector('details').open=true;
+   const parent=part.button.closest('details');
+   if(parent)parent.open=true;
+ }
+}
+restore(window.openai?.widgetState);
+window.addEventListener('openai:set_globals',event=>restore(event.detail.globals.widgetState));
+})();
+</script>
+</div>

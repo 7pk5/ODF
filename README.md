@@ -2,16 +2,35 @@
 
 > **Search like you think.** A local-first, AI-powered semantic search engine for your documents — fully offline, no cloud, no telemetry.
 
-[![Build Windows EXE](https://github.com/7pk5/ODF/actions/workflows/build-windows.yml/badge.svg)](https://github.com/7pk5/ODF/actions/workflows/build-windows.yml)
+[![Linux and Windows builds](https://github.com/7pk5/ODF/actions/workflows/release.yml/badge.svg?branch=linux-release)](https://github.com/7pk5/ODF/actions/workflows/release.yml)
 [![Python](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)]()
 [![Runs Offline](https://img.shields.io/badge/inference-100%25%20local%20CPU-orange.svg)]()
 
-<!-- TODO: replace with an actual screenshot/GIF of the search overlay -->
-<!-- ![ODF Search Overlay](docs/screenshot.png) -->
+## Install ODF on Ubuntu 24.04 (amd64)
 
----
+[Download odf-amd64.deb](https://github.com/7pk5/ODF/releases/download/linux-v1.0.0-rc.1/odf-amd64.deb) · [Linux prerelease](https://github.com/7pk5/ODF/releases/tag/linux-v1.0.0-rc.1)
+
+Double-click the downloaded package or open a terminal in its folder and run
+
+```bash
+sudo apt install ./odf-amd64.deb
+```
+
+Launch ODF from Applications or run
+
+```bash
+odf
+```
+
+The first launch needs internet access to download the embedding model if it is missing. After that, document indexing and search run locally.
+
+To uninstall the application, run
+
+```bash
+sudo apt remove odf
+```
 
 ## Table of Contents
 
@@ -61,7 +80,7 @@ Everything — text extraction, embedding, storage, retrieval — runs **on your
 - **Incremental indexing** — files are fingerprinted with `MD5(path + mtime)`; unchanged files are skipped on re-index, and entries for deleted files are cleaned up automatically.
 - **Parallel ingestion** — text extraction runs on up to 8 worker threads; the UI never blocks (search, indexing, and model loading all run off the main thread).
 - **Persistent local index** — ChromaDB with HNSW (cosine) storage on disk; index once, search forever.
-- **Single-file Windows EXE** — built with PyInstaller via `build_exe.py`, or automatically by CI on every version tag.
+- **Windows executable and bundled dependencies** — built with PyInstaller via `build_exe.py`, or automatically by CI on every version tag.
 
 ## Architecture
 
@@ -229,9 +248,19 @@ flowchart LR
 | DOCX extraction | `python-docx` | Paragraphs + tables |
 | UI | [CustomTkinter](https://customtkinter.tomschimansky.com/) | Modern dark UI on top of stdlib Tkinter — tiny footprint vs Electron/Qt |
 | Global hotkey | `keyboard` | OS-level Ctrl+K registration |
-| Packaging | PyInstaller (`build_exe.py`) + GitHub Actions | One-file Windows EXE, built automatically on version tags |
+| Packaging | PyInstaller (`build_exe.py`) + GitHub Actions | Windows ZIP, Linux .deb and .run packages |
 
 ## Getting Started
+
+### Building the Linux package
+
+With the project dependencies, Pillow, PyInstaller and dpkg installed, run `python build_linux.py --deb` on Ubuntu 24.04 amd64.
+The package is written to `dist/odf-amd64.deb`. Increase the version in main.py before building each new release.
+
+For binary distribution, use a separate public GitHub repository initialized with a README and keep the development repository private.
+From an authenticated GitHub CLI, run `bash release_deb.sh OWNER/RELEASE-REPO` to publish the package.
+Release source archives reflect the contents of that distribution repository.
+PyInstaller bundles Python bytecode, which can be inspected.
 
 ### Option A — Download the EXE (Windows, no Python required)
 
@@ -243,7 +272,7 @@ flowchart LR
 ### Option B — Run from source (Windows / macOS / Linux)
 
 ```bash
-git clone https://github.com/7pk5/ODF.git
+git clone --branch linux-release https://github.com/7pk5/ODF.git
 cd ODF
 
 python -m venv venv
@@ -261,7 +290,9 @@ Requires Python 3.8+. The embedding model is downloaded to `./models/` on first 
 python build_exe.py             # produces dist/ODF.exe
 ```
 
-CI builds the same artifact on every `v*` tag and attaches it to the GitHub Release.
+On `linux-release`, each push runs tests and builds Ubuntu and Windows packages as workflow artifacts.
+To publish a separate prerelease after both builds pass, push a unique tag such as `linux-v1.0.0-rc.1` at a commit on this branch.
+The workflow marks the prerelease as ineligible for Latest. Tags and releases are shared across the repository.
 
 ## Usage
 
@@ -312,7 +343,7 @@ Measured characteristics on a typical 4-core laptop CPU (no GPU):
 | **Content cap** | Extraction is capped at 100,000 characters per file (~50–70 pages). |
 | **Protected files** | Password-protected PDFs and encrypted DOCX cannot be read. |
 | **Filters** | No date/type/folder filtering in search yet — all indexed content is searched together. |
-| **EXE platform** | The packaged binary targets Windows; macOS/Linux users run from source. |
+| **EXE platform** | The packaged binary targets Windows; Linux supports a Debian package. macOS users run from source. |
 
 ## Roadmap
 
@@ -341,11 +372,11 @@ ODF/
 │   └── vector_search.py        # ChromaDB store, chunking, retrieval + ranking
 ├── utils/
 │   ├── open_file.py            # Cross-platform "open with default app"
-│   └── platform_paths.py       # OS-appropriate data/model/log directories
+│   └── paths.py                # OS-appropriate data/model/log directories
 ├── data/                       # ChromaDB index (script mode, gitignored)
 ├── models/                     # Embedding model cache (gitignored)
 └── .github/workflows/
-    └── build-windows.yml       # CI: build + release EXE on version tags
+    └── release.yml             # Branch builds and linux-v* prereleases
 ```
 
 ## Contributing

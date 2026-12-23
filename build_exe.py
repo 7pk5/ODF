@@ -11,12 +11,13 @@ import os
 import subprocess
 import sys
 import shutil
+import hashlib
 
 
 def build_exe():
     print("=" * 60)
     print("  ODF - Build Script")
-    print("  Output: dist/ODF.exe  (single file, share and run)")
+    print("  Output: dist/ODF/ODF.exe + dist/ODF-win64.zip")
     print("=" * 60)
 
     # ── 0. Clean previous builds ─────────────────────────────────
@@ -36,13 +37,14 @@ def build_exe():
         print("Installing PyInstaller...")
         subprocess.check_call([sys.executable, "-m", "pip", "install", "pyinstaller"])
 
-    # ── 2. Ensure FastEmbed is installed ─────────────────────────
-    try:
-        import fastembed
-        print("FastEmbed found.")
-    except ImportError:
-        print("Installing FastEmbed...")
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "fastembed"])
+    # ── 2. Ensure dependencies are installed ─────────────────────
+    for pkg in ["fastembed", "ttkbootstrap", "watchdog", "platformdirs"]:
+        try:
+            __import__(pkg)
+            print(f"{pkg} found.")
+        except ImportError:
+            print(f"Installing {pkg}...")
+            subprocess.check_call([sys.executable, "-m", "pip", "install", pkg])
 
     # ── 3. (Model is downloaded on first launch by the end user) ──
     #       The AI model is NOT bundled in the EXE — this keeps the
@@ -66,7 +68,10 @@ def build_exe():
 
     # ── 5. PyInstaller command ────────────────────────────────────
     cmd = [
-        "pyinstaller",
+        sys.executable, "-m", "PyInstaller",
+        "--add-data", "docs/TERMS.md:docs",
+        "--add-data", "docs/PRIVACY.md:docs",
+        "--hidden-import", "pystray._win32",
         "--noconfirm",
         "--onedir",            # Folder distribution — no extraction on every launch
         "--windowed",          # No console window
@@ -81,6 +86,9 @@ def build_exe():
         "--collect-all", "huggingface_hub",
         "--collect-all", "customtkinter",
         "--collect-all", "pdfminer",
+        "--collect-all", "ttkbootstrap",
+        "--collect-all", "watchdog",
+        "--collect-all", "platformdirs",
 
         # Hidden imports that PyInstaller may miss
         "--hidden-import", "fastembed",
@@ -93,6 +101,9 @@ def build_exe():
         "--hidden-import", "keyboard",
         "--hidden-import", "chromadb.migrations",
         "--hidden-import", "sqlite3",
+        "--hidden-import", "ttkbootstrap",
+        "--hidden-import", "watchdog",
+        "--hidden-import", "platformdirs",
 
         # Exclude heavy packages that are not used
         "--exclude-module", "matplotlib",
@@ -103,7 +114,6 @@ def build_exe():
         "--exclude-module", "IPython",
         "--exclude-module", "notebook",
         "--exclude-module", "pytest",
-        "--exclude-module", "unittest",
 
         # Entry point
         "main.py",
@@ -114,26 +124,61 @@ def build_exe():
     print()
     subprocess.check_call(cmd)
 
-    # ── 6. Done ───────────────────────────────────────────────────
-    exe_path = os.path.join("dist", "ODF", "ODF.exe")
+    # ── 6. Create ZIP distribution ───────────────────────────────
+    print("\nCreating distribution ZIP...")
+    import zipfile
+    zip_path = "dist/ODF-win64.zip"
     folder_path = os.path.join("dist", "ODF")
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        for root, dirs, files in os.walk(folder_path):
+            for file in files:
+                filepath = os.path.join(root, file)
+                arcname = os.path.relpath(filepath, "dist")
+                zf.write(filepath, arcname)
+
+        # Add uninstall.bat
+        if os.path.exists("uninstall.bat"):
+            zf.write("uninstall.bat", "uninstall.bat")
+
+        # Add LICENSE
+        if os.path.exists("LICENSE"):
+            zf.write("LICENSE", "LICENSE")
+
+        # Add README
+        if os.path.exists("README.md"):
+            zf.write("README.md", "README.md")
+
+    # ── 7. Generate SHA256SUMS ──────────────────────────────────
+    print("Generating checksums...")
+    sums_path = "dist/SHA256SUMS.txt"
+    with open(sums_path, "w") as f:
+        for filename in ["ODF-win64.zip"]:
+            filepath = os.path.join("dist", filename)
+            if os.path.exists(filepath):
+                with open(filepath, "rb") as bf:
+                    sha256 = hashlib.sha256(bf.read()).hexdigest()
+                f.write(f"{sha256}  {filename}\n")
+
+    # ── 8. Done ───────────────────────────────────────────────────
+    exe_path = os.path.join("dist", "ODF", "ODF.exe")
     if os.path.exists(exe_path):
         folder_mb = sum(
             os.path.getsize(os.path.join(dp, f))
             for dp, _, filenames in os.walk(folder_path)
             for f in filenames
         ) / (1024 * 1024)
+        zip_mb = os.path.getsize(zip_path) / (1024 * 1024)
         print(f"\n{'=' * 60}")
         print(f"  BUILD SUCCESSFUL")
-        print(f"  Folder : dist/ODF/")
+        print(f"  Folder : dist/ODF/ ({folder_mb:.1f} MB)")
         print(f"  EXE    : dist/ODF/ODF.exe")
-        print(f"  Size   : {folder_mb:.1f} MB (total folder)")
+        print(f"  ZIP    : dist/ODF-win64.zip ({zip_mb:.1f} MB)")
+        print(f"  Checksums: dist/SHA256SUMS.txt")
         print(f"{'=' * 60}")
-        print("\nHow to share:")
-        print("  1. Zip the entire 'dist/ODF/' folder")
-        print("  2. Send the zip — recipients unzip and double-click ODF.exe")
-        print("  3. First launch downloads the AI model once (~130 MB).")
-        print("     Every launch after that is instant, no internet needed.")
+        print("\nDistribution files ready in dist/:")
+        print("  1. ODF-win64.zip - Contains ODF.exe folder + uninstall.bat + LICENSE + README")
+        print("  2. SHA256SUMS.txt - Checksums for verification")
+        print("\nUpload both to GitHub Releases.")
     else:
         print("\nBuild may have failed — check output above.")
 

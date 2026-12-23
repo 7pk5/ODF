@@ -260,12 +260,7 @@ RUN_INSTRUCTIONS.md
 
 RESUME_CONTENT.md
 
-# graphify internal files (keep only graph.html, graph.json, GRAPH_REPORT.md)
-graphify-out/.graphify_python
-graphify-out/cache/
-graphify-out/cost.json
-graphify-out/manifest.json
-graphify-out/.graphify_*.json
-graphify-out/.graphify_*.txt
-graphify-out/.needs_update
-graphify-out/.graphify_old.json
+# Generated Linux packaging and analysis files
+/AppDir/
+/appimagetool.AppImage
+/graphify-out/
