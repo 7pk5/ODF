@@ -2,6 +2,7 @@ import tempfile
 import unittest
 import uuid
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -197,7 +198,7 @@ class RetrievalTests(unittest.TestCase):
         self.manifest.upsert(path, self.folder, "first", 1, 20, 2, 1,
                              ["mixture experts memory", "different devices"])
         self.assertEqual(self.manifest.overview_ranks("memory devices"), [path])
-        with sqlite3.connect(self.manifest.db_path) as conn:
+        with closing(sqlite3.connect(self.manifest.db_path)) as conn, conn:
             conn.execute("DROP TABLE overview")
         upgraded = FileManifest(self.manifest.db_path)
         self.assertEqual(upgraded.overview_ranks("memory devices"), [path])
@@ -295,7 +296,7 @@ class RetrievalTests(unittest.TestCase):
         document = self.docs / "notes.txt"
         document.write_text("ordinary note")
         self.indexer.index_folder(self.folder)
-        with sqlite3.connect(self.manifest.db_path) as conn:
+        with closing(sqlite3.connect(self.manifest.db_path)) as conn, conn:
             conn.execute("UPDATE files SET index_version=1")
         report = self.indexer.index_folder(self.folder)
         self.assertEqual(report["modified"], 1)
@@ -309,7 +310,7 @@ class RetrievalTests(unittest.TestCase):
         self.indexer.index_folder(self.folder)
         before = self.engine.collection.count()
         self.assertGreater(before, 1)
-        with sqlite3.connect(self.manifest.db_path) as conn:
+        with closing(sqlite3.connect(self.manifest.db_path)) as conn, conn:
             conn.execute("UPDATE files SET index_version=1")
         with patch.object(self.indexer.file_indexer, "code_symbol_summary", return_value=""):
             self.indexer.index_folder(self.folder)
@@ -319,7 +320,7 @@ class RetrievalTests(unittest.TestCase):
 
     def test_legacy_manifest_schema_migrates(self):
         old_db = self.docs.parent / "old_manifest.db"
-        with sqlite3.connect(old_db) as conn:
+        with closing(sqlite3.connect(old_db)) as conn, conn:
             conn.execute("CREATE TABLE files (file_path TEXT PRIMARY KEY, folder_id INTEGER NOT NULL, "
                          "doc_id TEXT NOT NULL, mtime REAL NOT NULL, size INTEGER NOT NULL, "
                          "chunks_count INTEGER NOT NULL DEFAULT 0, indexed_at REAL NOT NULL)")
