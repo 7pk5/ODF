@@ -1,0 +1,2013 @@
+{
+  "summary": {
+    "files": 100,
+    "languages": 20,
+    "total_source_mb": 4.32,
+    "indexed_chunks": 4954,
+    "indexing_s": 806.9,
+    "all_targets_extracted": 100,
+    "tail_targets_extracted": 20,
+    "semantic": {
+      "total": 100,
+      "top1": 20,
+      "top3": 22,
+      "top10": 22
+    },
+    "semantic_by_zone": {
+      "opening": {
+        "total": 20,
+        "top1": 5,
+        "top3": 5,
+        "top10": 5
+      },
+      "middle": {
+        "total": 60,
+        "top1": 13,
+        "top3": 15,
+        "top10": 15
+      },
+      "after_100k": {
+        "total": 20,
+        "top1": 2,
+        "top3": 2,
+        "top10": 2
+      }
+    },
+    "identifier": {
+      "total": 20,
+      "top1": 17,
+      "top3": 20,
+      "top10": 20
+    },
+    "negative": {
+      "total": 20,
+      "returned": 0
+    },
+    "median_query_ms": 22.6,
+    "p95_query_ms": 59.1
+  },
+  "indexing": {
+    "new": 100,
+    "modified": 0,
+    "deleted": 0,
+    "unchanged": 0,
+    "errors": 0,
+    "processed": 100,
+    "indexed_files": 100,
+    "indexed_chunks": 4954
+  },
+  "extraction": [
+    {
+      "file": "case_001.py",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 21674
+    },
+    {
+      "file": "case_002.py",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 21676
+    },
+    {
+      "file": "case_003.py",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 21670
+    },
+    {
+      "file": "case_004.py",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 21670
+    },
+    {
+      "file": "case_005.py",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 107908
+    },
+    {
+      "file": "case_006.js",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 25041
+    },
+    {
+      "file": "case_007.js",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 25043
+    },
+    {
+      "file": "case_008.js",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 25037
+    },
+    {
+      "file": "case_009.js",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 25037
+    },
+    {
+      "file": "case_010.js",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 115838
+    },
+    {
+      "file": "case_011.ts",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 32745
+    },
+    {
+      "file": "case_012.ts",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 32747
+    },
+    {
+      "file": "case_013.ts",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 32741
+    },
+    {
+      "file": "case_014.ts",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 32741
+    },
+    {
+      "file": "case_015.ts",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 119025
+    },
+    {
+      "file": "case_016.go",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 26500
+    },
+    {
+      "file": "case_017.go",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 26502
+    },
+    {
+      "file": "case_018.go",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 26496
+    },
+    {
+      "file": "case_019.go",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 26496
+    },
+    {
+      "file": "case_020.go",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 116418
+    },
+    {
+      "file": "case_021.rs",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 24075
+    },
+    {
+      "file": "case_022.rs",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 24077
+    },
+    {
+      "file": "case_023.rs",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 24071
+    },
+    {
+      "file": "case_024.rs",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 24071
+    },
+    {
+      "file": "case_025.rs",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 115404
+    },
+    {
+      "file": "case_026.java",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 37446
+    },
+    {
+      "file": "case_027.java",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 37448
+    },
+    {
+      "file": "case_028.java",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 37442
+    },
+    {
+      "file": "case_029.java",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 37442
+    },
+    {
+      "file": "case_030.java",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 121284
+    },
+    {
+      "file": "case_031.c",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 24564
+    },
+    {
+      "file": "case_032.c",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 24566
+    },
+    {
+      "file": "case_033.c",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 24560
+    },
+    {
+      "file": "case_034.c",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 24560
+    },
+    {
+      "file": "case_035.c",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 115614
+    },
+    {
+      "file": "case_036.cpp",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 24560
+    },
+    {
+      "file": "case_037.cpp",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 24562
+    },
+    {
+      "file": "case_038.cpp",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 24556
+    },
+    {
+      "file": "case_039.cpp",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 24556
+    },
+    {
+      "file": "case_040.cpp",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 115610
+    },
+    {
+      "file": "case_041.cs",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 40805
+    },
+    {
+      "file": "case_042.cs",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 40807
+    },
+    {
+      "file": "case_043.cs",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 40801
+    },
+    {
+      "file": "case_044.cs",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 40801
+    },
+    {
+      "file": "case_045.cs",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 122674
+    },
+    {
+      "file": "case_046.rb",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 19256
+    },
+    {
+      "file": "case_047.rb",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 19258
+    },
+    {
+      "file": "case_048.rb",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 19252
+    },
+    {
+      "file": "case_049.rb",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 19252
+    },
+    {
+      "file": "case_050.rb",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 110861
+    },
+    {
+      "file": "case_051.kt",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 22626
+    },
+    {
+      "file": "case_052.kt",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 22628
+    },
+    {
+      "file": "case_053.kt",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 22622
+    },
+    {
+      "file": "case_054.kt",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 22622
+    },
+    {
+      "file": "case_055.kt",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 114792
+    },
+    {
+      "file": "case_056.swift",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 26003
+    },
+    {
+      "file": "case_057.swift",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 26005
+    },
+    {
+      "file": "case_058.swift",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 25999
+    },
+    {
+      "file": "case_059.swift",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 25999
+    },
+    {
+      "file": "case_060.swift",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 116231
+    },
+    {
+      "file": "case_061.php",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 26013
+    },
+    {
+      "file": "case_062.php",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 26015
+    },
+    {
+      "file": "case_063.php",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 26009
+    },
+    {
+      "file": "case_064.php",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 26009
+    },
+    {
+      "file": "case_065.php",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 116241
+    },
+    {
+      "file": "case_066.scala",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 32628
+    },
+    {
+      "file": "case_067.scala",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 32630
+    },
+    {
+      "file": "case_068.scala",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 32624
+    },
+    {
+      "file": "case_069.scala",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 32624
+    },
+    {
+      "file": "case_070.scala",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 119226
+    },
+    {
+      "file": "case_071.sh",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 19276
+    },
+    {
+      "file": "case_072.sh",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 19278
+    },
+    {
+      "file": "case_073.sh",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 19272
+    },
+    {
+      "file": "case_074.sh",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 19272
+    },
+    {
+      "file": "case_075.sh",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 113423
+    },
+    {
+      "file": "case_076.sql",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 13018
+    },
+    {
+      "file": "case_077.sql",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 13020
+    },
+    {
+      "file": "case_078.sql",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 13014
+    },
+    {
+      "file": "case_079.sql",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 13014
+    },
+    {
+      "file": "case_080.sql",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 110776
+    },
+    {
+      "file": "case_081.r",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 20715
+    },
+    {
+      "file": "case_082.r",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 20717
+    },
+    {
+      "file": "case_083.r",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 20711
+    },
+    {
+      "file": "case_084.r",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 20711
+    },
+    {
+      "file": "case_085.r",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 114001
+    },
+    {
+      "file": "case_086.lua",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 24564
+    },
+    {
+      "file": "case_087.lua",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 24566
+    },
+    {
+      "file": "case_088.lua",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 24560
+    },
+    {
+      "file": "case_089.lua",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 24560
+    },
+    {
+      "file": "case_090.lua",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 115614
+    },
+    {
+      "file": "case_091.jl",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 15895
+    },
+    {
+      "file": "case_092.jl",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 15897
+    },
+    {
+      "file": "case_093.jl",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 15891
+    },
+    {
+      "file": "case_094.jl",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 15891
+    },
+    {
+      "file": "case_095.jl",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 111967
+    },
+    {
+      "file": "case_096.dart",
+      "zone": "opening",
+      "target_present": true,
+      "extracted_chars": 20720
+    },
+    {
+      "file": "case_097.dart",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 20722
+    },
+    {
+      "file": "case_098.dart",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 20716
+    },
+    {
+      "file": "case_099.dart",
+      "zone": "middle",
+      "target_present": true,
+      "extracted_chars": 20716
+    },
+    {
+      "file": "case_100.dart",
+      "zone": "after_100k",
+      "target_present": true,
+      "extracted_chars": 114006
+    }
+  ],
+  "queries": [
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for train bookings?",
+      "target": "case_001.py",
+      "zone": "opening",
+      "language": "Python",
+      "results": [
+        "case_001.py",
+        "case_005.py"
+      ],
+      "elapsed_ms": 24.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for train bookings?",
+      "target": "case_002.py",
+      "zone": "middle",
+      "language": "Python",
+      "results": [
+        "case_002.py",
+        "case_003.py",
+        "case_001.py"
+      ],
+      "elapsed_ms": 22.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for train bookings?",
+      "target": "case_003.py",
+      "zone": "middle",
+      "language": "Python",
+      "results": [
+        "case_003.py"
+      ],
+      "elapsed_ms": 21.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for train bookings?",
+      "target": "case_004.py",
+      "zone": "middle",
+      "language": "Python",
+      "results": [
+        "case_004.py"
+      ],
+      "elapsed_ms": 22.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for train bookings?",
+      "target": "case_005.py",
+      "zone": "after_100k",
+      "language": "Python",
+      "results": [
+        "case_005.py"
+      ],
+      "elapsed_ms": 23.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for emergency patient queue?",
+      "target": "case_006.js",
+      "zone": "opening",
+      "language": "JavaScript",
+      "results": [],
+      "elapsed_ms": 22.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for emergency patient queue?",
+      "target": "case_007.js",
+      "zone": "middle",
+      "language": "JavaScript",
+      "results": [],
+      "elapsed_ms": 22.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for emergency patient queue?",
+      "target": "case_008.js",
+      "zone": "middle",
+      "language": "JavaScript",
+      "results": [],
+      "elapsed_ms": 20.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for emergency patient queue?",
+      "target": "case_009.js",
+      "zone": "middle",
+      "language": "JavaScript",
+      "results": [],
+      "elapsed_ms": 60.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for emergency patient queue?",
+      "target": "case_010.js",
+      "zone": "after_100k",
+      "language": "JavaScript",
+      "results": [
+        "case_010.js"
+      ],
+      "elapsed_ms": 25.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for stockroom items?",
+      "target": "case_011.ts",
+      "zone": "opening",
+      "language": "TypeScript",
+      "results": [],
+      "elapsed_ms": 21.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for stockroom items?",
+      "target": "case_012.ts",
+      "zone": "middle",
+      "language": "TypeScript",
+      "results": [],
+      "elapsed_ms": 21.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for stockroom items?",
+      "target": "case_013.ts",
+      "zone": "middle",
+      "language": "TypeScript",
+      "results": [
+        "case_078.sql"
+      ],
+      "elapsed_ms": 22.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for stockroom items?",
+      "target": "case_014.ts",
+      "zone": "middle",
+      "language": "TypeScript",
+      "results": [],
+      "elapsed_ms": 21.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for stockroom items?",
+      "target": "case_015.ts",
+      "zone": "after_100k",
+      "language": "TypeScript",
+      "results": [],
+      "elapsed_ms": 20.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for climate sensor readings?",
+      "target": "case_016.go",
+      "zone": "opening",
+      "language": "Go",
+      "results": [],
+      "elapsed_ms": 24.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for climate sensor readings?",
+      "target": "case_017.go",
+      "zone": "middle",
+      "language": "Go",
+      "results": [],
+      "elapsed_ms": 21.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for climate sensor readings?",
+      "target": "case_018.go",
+      "zone": "middle",
+      "language": "Go",
+      "results": [
+        "case_018.go"
+      ],
+      "elapsed_ms": 20.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for climate sensor readings?",
+      "target": "case_019.go",
+      "zone": "middle",
+      "language": "Go",
+      "results": [],
+      "elapsed_ms": 21.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for climate sensor readings?",
+      "target": "case_020.go",
+      "zone": "after_100k",
+      "language": "Go",
+      "results": [],
+      "elapsed_ms": 21.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for money movements?",
+      "target": "case_021.rs",
+      "zone": "opening",
+      "language": "Rust",
+      "results": [
+        "case_021.rs"
+      ],
+      "elapsed_ms": 56.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for money movements?",
+      "target": "case_022.rs",
+      "zone": "middle",
+      "language": "Rust",
+      "results": [],
+      "elapsed_ms": 20.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for money movements?",
+      "target": "case_023.rs",
+      "zone": "middle",
+      "language": "Rust",
+      "results": [
+        "case_023.rs",
+        "case_003.py"
+      ],
+      "elapsed_ms": 20.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for money movements?",
+      "target": "case_024.rs",
+      "zone": "middle",
+      "language": "Rust",
+      "results": [],
+      "elapsed_ms": 22.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for money movements?",
+      "target": "case_025.rs",
+      "zone": "after_100k",
+      "language": "Rust",
+      "results": [],
+      "elapsed_ms": 54.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for spacecraft signals?",
+      "target": "case_026.java",
+      "zone": "opening",
+      "language": "Java",
+      "results": [],
+      "elapsed_ms": 23.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for spacecraft signals?",
+      "target": "case_027.java",
+      "zone": "middle",
+      "language": "Java",
+      "results": [],
+      "elapsed_ms": 21.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for spacecraft signals?",
+      "target": "case_028.java",
+      "zone": "middle",
+      "language": "Java",
+      "results": [],
+      "elapsed_ms": 20.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for spacecraft signals?",
+      "target": "case_029.java",
+      "zone": "middle",
+      "language": "Java",
+      "results": [],
+      "elapsed_ms": 20.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for spacecraft signals?",
+      "target": "case_030.java",
+      "zone": "after_100k",
+      "language": "Java",
+      "results": [],
+      "elapsed_ms": 19.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for student registration?",
+      "target": "case_031.c",
+      "zone": "opening",
+      "language": "C",
+      "results": [],
+      "elapsed_ms": 54.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for student registration?",
+      "target": "case_032.c",
+      "zone": "middle",
+      "language": "C",
+      "results": [],
+      "elapsed_ms": 25.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for student registration?",
+      "target": "case_033.c",
+      "zone": "middle",
+      "language": "C",
+      "results": [],
+      "elapsed_ms": 23.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for student registration?",
+      "target": "case_034.c",
+      "zone": "middle",
+      "language": "C",
+      "results": [],
+      "elapsed_ms": 59.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for student registration?",
+      "target": "case_035.c",
+      "zone": "after_100k",
+      "language": "C",
+      "results": [],
+      "elapsed_ms": 22.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for online playback?",
+      "target": "case_036.cpp",
+      "zone": "opening",
+      "language": "C++",
+      "results": [],
+      "elapsed_ms": 21.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for online playback?",
+      "target": "case_037.cpp",
+      "zone": "middle",
+      "language": "C++",
+      "results": [],
+      "elapsed_ms": 22.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for online playback?",
+      "target": "case_038.cpp",
+      "zone": "middle",
+      "language": "C++",
+      "results": [],
+      "elapsed_ms": 20.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for online playback?",
+      "target": "case_039.cpp",
+      "zone": "middle",
+      "language": "C++",
+      "results": [],
+      "elapsed_ms": 20.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for online playback?",
+      "target": "case_040.cpp",
+      "zone": "after_100k",
+      "language": "C++",
+      "results": [],
+      "elapsed_ms": 20.5
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for crop watering?",
+      "target": "case_041.cs",
+      "zone": "opening",
+      "language": "C#",
+      "results": [
+        "case_045.cs"
+      ],
+      "elapsed_ms": 19.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for crop watering?",
+      "target": "case_042.cs",
+      "zone": "middle",
+      "language": "C#",
+      "results": [
+        "case_043.cs"
+      ],
+      "elapsed_ms": 21.5
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for crop watering?",
+      "target": "case_043.cs",
+      "zone": "middle",
+      "language": "C#",
+      "results": [
+        "case_043.cs"
+      ],
+      "elapsed_ms": 20.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for crop watering?",
+      "target": "case_044.cs",
+      "zone": "middle",
+      "language": "C#",
+      "results": [],
+      "elapsed_ms": 21.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for crop watering?",
+      "target": "case_045.cs",
+      "zone": "after_100k",
+      "language": "C#",
+      "results": [],
+      "elapsed_ms": 20.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for flight freight?",
+      "target": "case_046.rb",
+      "zone": "opening",
+      "language": "Ruby",
+      "results": [],
+      "elapsed_ms": 19.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for flight freight?",
+      "target": "case_047.rb",
+      "zone": "middle",
+      "language": "Ruby",
+      "results": [],
+      "elapsed_ms": 21.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for flight freight?",
+      "target": "case_048.rb",
+      "zone": "middle",
+      "language": "Ruby",
+      "results": [],
+      "elapsed_ms": 21.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for flight freight?",
+      "target": "case_049.rb",
+      "zone": "middle",
+      "language": "Ruby",
+      "results": [],
+      "elapsed_ms": 22.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for flight freight?",
+      "target": "case_050.rb",
+      "zone": "after_100k",
+      "language": "Ruby",
+      "results": [],
+      "elapsed_ms": 20.5
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for electric network?",
+      "target": "case_051.kt",
+      "zone": "opening",
+      "language": "Kotlin",
+      "results": [],
+      "elapsed_ms": 20.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for electric network?",
+      "target": "case_052.kt",
+      "zone": "middle",
+      "language": "Kotlin",
+      "results": [],
+      "elapsed_ms": 23.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for electric network?",
+      "target": "case_053.kt",
+      "zone": "middle",
+      "language": "Kotlin",
+      "results": [],
+      "elapsed_ms": 22.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for electric network?",
+      "target": "case_054.kt",
+      "zone": "middle",
+      "language": "Kotlin",
+      "results": [],
+      "elapsed_ms": 22.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for electric network?",
+      "target": "case_055.kt",
+      "zone": "after_100k",
+      "language": "Kotlin",
+      "results": [],
+      "elapsed_ms": 21.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for book loans?",
+      "target": "case_056.swift",
+      "zone": "opening",
+      "language": "Swift",
+      "results": [],
+      "elapsed_ms": 20.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for book loans?",
+      "target": "case_057.swift",
+      "zone": "middle",
+      "language": "Swift",
+      "results": [],
+      "elapsed_ms": 22.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for book loans?",
+      "target": "case_058.swift",
+      "zone": "middle",
+      "language": "Swift",
+      "results": [],
+      "elapsed_ms": 23.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for book loans?",
+      "target": "case_059.swift",
+      "zone": "middle",
+      "language": "Swift",
+      "results": [],
+      "elapsed_ms": 21.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for book loans?",
+      "target": "case_060.swift",
+      "zone": "after_100k",
+      "language": "Swift",
+      "results": [],
+      "elapsed_ms": 57.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for animal location records?",
+      "target": "case_061.php",
+      "zone": "opening",
+      "language": "PHP",
+      "results": [
+        "case_061.php"
+      ],
+      "elapsed_ms": 24.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for animal location records?",
+      "target": "case_062.php",
+      "zone": "middle",
+      "language": "PHP",
+      "results": [
+        "case_061.php",
+        "case_062.php",
+        "case_064.php",
+        "case_063.php"
+      ],
+      "elapsed_ms": 23.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for animal location records?",
+      "target": "case_063.php",
+      "zone": "middle",
+      "language": "PHP",
+      "results": [
+        "case_063.php"
+      ],
+      "elapsed_ms": 23.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for animal location records?",
+      "target": "case_064.php",
+      "zone": "middle",
+      "language": "PHP",
+      "results": [
+        "case_064.php"
+      ],
+      "elapsed_ms": 23.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for animal location records?",
+      "target": "case_065.php",
+      "zone": "after_100k",
+      "language": "PHP",
+      "results": [],
+      "elapsed_ms": 22.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for voting records?",
+      "target": "case_066.scala",
+      "zone": "opening",
+      "language": "Scala",
+      "results": [],
+      "elapsed_ms": 54.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for voting records?",
+      "target": "case_067.scala",
+      "zone": "middle",
+      "language": "Scala",
+      "results": [],
+      "elapsed_ms": 25.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for voting records?",
+      "target": "case_068.scala",
+      "zone": "middle",
+      "language": "Scala",
+      "results": [
+        "case_078.sql"
+      ],
+      "elapsed_ms": 23.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for voting records?",
+      "target": "case_069.scala",
+      "zone": "middle",
+      "language": "Scala",
+      "results": [],
+      "elapsed_ms": 57.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for voting records?",
+      "target": "case_070.scala",
+      "zone": "after_100k",
+      "language": "Scala",
+      "results": [],
+      "elapsed_ms": 59.5
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for food purchases?",
+      "target": "case_071.sh",
+      "zone": "opening",
+      "language": "Bash",
+      "results": [
+        "case_071.sh"
+      ],
+      "elapsed_ms": 21.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for food purchases?",
+      "target": "case_072.sh",
+      "zone": "middle",
+      "language": "Bash",
+      "results": [
+        "case_072.sh",
+        "case_073.sh"
+      ],
+      "elapsed_ms": 25.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for food purchases?",
+      "target": "case_073.sh",
+      "zone": "middle",
+      "language": "Bash",
+      "results": [
+        "case_073.sh"
+      ],
+      "elapsed_ms": 23.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for food purchases?",
+      "target": "case_074.sh",
+      "zone": "middle",
+      "language": "Bash",
+      "results": [
+        "case_074.sh"
+      ],
+      "elapsed_ms": 22.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for food purchases?",
+      "target": "case_075.sh",
+      "zone": "after_100k",
+      "language": "Bash",
+      "results": [],
+      "elapsed_ms": 23.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for assembly machine events?",
+      "target": "case_076.sql",
+      "zone": "opening",
+      "language": "SQL",
+      "results": [
+        "case_076.sql"
+      ],
+      "elapsed_ms": 21.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for assembly machine events?",
+      "target": "case_077.sql",
+      "zone": "middle",
+      "language": "SQL",
+      "results": [],
+      "elapsed_ms": 24.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for assembly machine events?",
+      "target": "case_078.sql",
+      "zone": "middle",
+      "language": "SQL",
+      "results": [],
+      "elapsed_ms": 23.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for assembly machine events?",
+      "target": "case_079.sql",
+      "zone": "middle",
+      "language": "SQL",
+      "results": [],
+      "elapsed_ms": 22.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for assembly machine events?",
+      "target": "case_080.sql",
+      "zone": "after_100k",
+      "language": "SQL",
+      "results": [],
+      "elapsed_ms": 23.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for ship route data?",
+      "target": "case_081.r",
+      "zone": "opening",
+      "language": "R",
+      "results": [],
+      "elapsed_ms": 24.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for ship route data?",
+      "target": "case_082.r",
+      "zone": "middle",
+      "language": "R",
+      "results": [],
+      "elapsed_ms": 23.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for ship route data?",
+      "target": "case_083.r",
+      "zone": "middle",
+      "language": "R",
+      "results": [
+        "case_083.r"
+      ],
+      "elapsed_ms": 22.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for ship route data?",
+      "target": "case_084.r",
+      "zone": "middle",
+      "language": "R",
+      "results": [],
+      "elapsed_ms": 22.5
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for ship route data?",
+      "target": "case_085.r",
+      "zone": "after_100k",
+      "language": "R",
+      "results": [],
+      "elapsed_ms": 21.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for artifact catalog?",
+      "target": "case_086.lua",
+      "zone": "opening",
+      "language": "Lua",
+      "results": [],
+      "elapsed_ms": 22.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for artifact catalog?",
+      "target": "case_087.lua",
+      "zone": "middle",
+      "language": "Lua",
+      "results": [],
+      "elapsed_ms": 23.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for artifact catalog?",
+      "target": "case_088.lua",
+      "zone": "middle",
+      "language": "Lua",
+      "results": [],
+      "elapsed_ms": 57.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for artifact catalog?",
+      "target": "case_089.lua",
+      "zone": "middle",
+      "language": "Lua",
+      "results": [],
+      "elapsed_ms": 24.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for artifact catalog?",
+      "target": "case_090.lua",
+      "zone": "after_100k",
+      "language": "Lua",
+      "results": [],
+      "elapsed_ms": 22.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for vehicle spaces?",
+      "target": "case_091.jl",
+      "zone": "opening",
+      "language": "Julia",
+      "results": [
+        "case_076.sql"
+      ],
+      "elapsed_ms": 20.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for vehicle spaces?",
+      "target": "case_092.jl",
+      "zone": "middle",
+      "language": "Julia",
+      "results": [
+        "case_077.sql",
+        "case_092.jl"
+      ],
+      "elapsed_ms": 26.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for vehicle spaces?",
+      "target": "case_093.jl",
+      "zone": "middle",
+      "language": "Julia",
+      "results": [
+        "case_093.jl",
+        "case_078.sql"
+      ],
+      "elapsed_ms": 22.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for vehicle spaces?",
+      "target": "case_094.jl",
+      "zone": "middle",
+      "language": "Julia",
+      "results": [],
+      "elapsed_ms": 21.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for vehicle spaces?",
+      "target": "case_095.jl",
+      "zone": "after_100k",
+      "language": "Julia",
+      "results": [],
+      "elapsed_ms": 22.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for medicine distribution?",
+      "target": "case_096.dart",
+      "zone": "opening",
+      "language": "Dart",
+      "results": [],
+      "elapsed_ms": 21.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for medicine distribution?",
+      "target": "case_097.dart",
+      "zone": "middle",
+      "language": "Dart",
+      "results": [],
+      "elapsed_ms": 22.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for medicine distribution?",
+      "target": "case_098.dart",
+      "zone": "middle",
+      "language": "Dart",
+      "results": [],
+      "elapsed_ms": 21.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for medicine distribution?",
+      "target": "case_099.dart",
+      "zone": "middle",
+      "language": "Dart",
+      "results": [],
+      "elapsed_ms": 21.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for medicine distribution?",
+      "target": "case_100.dart",
+      "zone": "after_100k",
+      "language": "Dart",
+      "results": [],
+      "elapsed_ms": 53.6
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_rail_reservation",
+      "target": "case_005.py",
+      "zone": "after_100k",
+      "language": "Python",
+      "results": [
+        "case_005.py"
+      ],
+      "elapsed_ms": 54.3
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_hospital_triage",
+      "target": "case_010.js",
+      "zone": "after_100k",
+      "language": "JavaScript",
+      "results": [
+        "case_010.js"
+      ],
+      "elapsed_ms": 56.3
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_warehouse_inventory",
+      "target": "case_015.ts",
+      "zone": "after_100k",
+      "language": "TypeScript",
+      "results": [
+        "case_075.sh",
+        "case_015.ts",
+        "case_080.sql"
+      ],
+      "elapsed_ms": 24.4
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_weather_station",
+      "target": "case_020.go",
+      "zone": "after_100k",
+      "language": "Go",
+      "results": [
+        "case_020.go",
+        "case_080.sql",
+        "case_075.sh",
+        "case_010.js",
+        "case_085.r"
+      ],
+      "elapsed_ms": 21.3
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_bank_transfer",
+      "target": "case_025.rs",
+      "zone": "after_100k",
+      "language": "Rust",
+      "results": [
+        "case_025.rs",
+        "case_075.sh"
+      ],
+      "elapsed_ms": 55.5
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_satellite_telemetry",
+      "target": "case_030.java",
+      "zone": "after_100k",
+      "language": "Java",
+      "results": [
+        "case_030.java"
+      ],
+      "elapsed_ms": 21.3
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_school_enrollment",
+      "target": "case_035.c",
+      "zone": "after_100k",
+      "language": "C",
+      "results": [
+        "case_035.c",
+        "case_030.java",
+        "case_045.cs"
+      ],
+      "elapsed_ms": 25.7
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_video_streaming",
+      "target": "case_040.cpp",
+      "zone": "after_100k",
+      "language": "C++",
+      "results": [
+        "case_040.cpp",
+        "case_075.sh"
+      ],
+      "elapsed_ms": 23.6
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_farm_irrigation",
+      "target": "case_045.cs",
+      "zone": "after_100k",
+      "language": "C#",
+      "results": [
+        "case_045.cs"
+      ],
+      "elapsed_ms": 21.9
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_air_cargo",
+      "target": "case_050.rb",
+      "zone": "after_100k",
+      "language": "Ruby",
+      "results": [
+        "case_050.rb",
+        "case_080.sql",
+        "case_075.sh",
+        "case_005.py"
+      ],
+      "elapsed_ms": 54.6
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_power_grid",
+      "target": "case_055.kt",
+      "zone": "after_100k",
+      "language": "Kotlin",
+      "results": [
+        "case_055.kt",
+        "case_080.sql"
+      ],
+      "elapsed_ms": 58.6
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_library_lending",
+      "target": "case_060.swift",
+      "zone": "after_100k",
+      "language": "Swift",
+      "results": [
+        "case_060.swift",
+        "case_075.sh",
+        "case_025.rs",
+        "case_080.sql"
+      ],
+      "elapsed_ms": 54.8
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_wildlife_tracking",
+      "target": "case_065.php",
+      "zone": "after_100k",
+      "language": "PHP",
+      "results": [
+        "case_061.php",
+        "case_065.php",
+        "case_063.php",
+        "case_075.sh",
+        "case_080.sql",
+        "case_064.php"
+      ],
+      "elapsed_ms": 20.5
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_election_ballot",
+      "target": "case_070.scala",
+      "zone": "after_100k",
+      "language": "Scala",
+      "results": [
+        "case_070.scala"
+      ],
+      "elapsed_ms": 53.0
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_restaurant_ordering",
+      "target": "case_075.sh",
+      "zone": "after_100k",
+      "language": "Bash",
+      "results": [
+        "case_075.sh"
+      ],
+      "elapsed_ms": 21.4
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_factory_robotics",
+      "target": "case_080.sql",
+      "zone": "after_100k",
+      "language": "SQL",
+      "results": [
+        "case_080.sql"
+      ],
+      "elapsed_ms": 19.0
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_marine_navigation",
+      "target": "case_085.r",
+      "zone": "after_100k",
+      "language": "R",
+      "results": [
+        "case_081.r",
+        "case_085.r"
+      ],
+      "elapsed_ms": 21.4
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_museum_collection",
+      "target": "case_090.lua",
+      "zone": "after_100k",
+      "language": "Lua",
+      "results": [
+        "case_090.lua",
+        "case_080.sql",
+        "case_075.sh"
+      ],
+      "elapsed_ms": 20.7
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_city_parking",
+      "target": "case_095.jl",
+      "zone": "after_100k",
+      "language": "Julia",
+      "results": [
+        "case_095.jl"
+      ],
+      "elapsed_ms": 21.2
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_pharmacy_dispensing",
+      "target": "case_100.dart",
+      "zone": "after_100k",
+      "language": "Dart",
+      "results": [
+        "case_100.dart",
+        "case_075.sh"
+      ],
+      "elapsed_ms": 51.9
+    },
+    {
+      "kind": "negative",
+      "query": "qzxv blorpt krindal",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 91.5
+    },
+    {
+      "kind": "negative",
+      "query": "nqjhvhh",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 86.6
+    },
+    {
+      "kind": "negative",
+      "query": "zzxxyy nonesuch token",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 20.7
+    },
+    {
+      "kind": "negative",
+      "query": "plinxor wamble nexth",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 18.9
+    },
+    {
+      "kind": "negative",
+      "query": "quorble snix variate",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 17.7
+    },
+    {
+      "kind": "negative",
+      "query": "glarbifizant cluster",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 118.9
+    },
+    {
+      "kind": "negative",
+      "query": "xqzq wumbulance",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 86.0
+    },
+    {
+      "kind": "negative",
+      "query": "frabnix jollo rec",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 51.1
+    },
+    {
+      "kind": "negative",
+      "query": "purple marmalade jellyfish orbit",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 52.2
+    },
+    {
+      "kind": "negative",
+      "query": "aqua elephant cardamom trumpet",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 51.7
+    },
+    {
+      "kind": "negative",
+      "query": "find the cathedral organ pipe tuning schedule",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 20.4
+    },
+    {
+      "kind": "negative",
+      "query": "search for lunar cheese recipes",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 50.6
+    },
+    {
+      "kind": "negative",
+      "query": "where is the glacier expedition passport list",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 82.9
+    },
+    {
+      "kind": "negative",
+      "query": "locate the circus acrobat costume budget",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 22.1
+    },
+    {
+      "kind": "negative",
+      "query": "which file computes asteroid mining royalties",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 19.6
+    },
+    {
+      "kind": "negative",
+      "query": "show the medieval castle moat census",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 17.5
+    },
+    {
+      "kind": "negative",
+      "query": "find the dinosaur fossil paint inventory",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 49.8
+    },
+    {
+      "kind": "negative",
+      "query": "who handles spaceship karaoke tickets",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 57.4
+    },
+    {
+      "kind": "negative",
+      "query": "where are the bakery croissant oven logs",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 54.9
+    },
+    {
+      "kind": "negative",
+      "query": "find the underwater orchestra seating chart",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 21.9
+    }
+  ]
+}

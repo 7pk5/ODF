@@ -1,0 +1,607 @@
+{
+  "workers": 4,
+  "wall_s": 421.140730872,
+  "files": [
+    {
+      "arxiv_id": "2612.37744v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 180.5875921730003
+    },
+    {
+      "arxiv_id": "2612.37718v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 72.85793833599746
+    },
+    {
+      "arxiv_id": "2612.37709v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 18.942653733000043
+    },
+    {
+      "arxiv_id": "2612.37697v1",
+      "characters": 86332,
+      "at_100k_cap": false,
+      "extraction_s": 12.557946711000113
+    },
+    {
+      "arxiv_id": "2612.37681v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 26.128709798998898
+    },
+    {
+      "arxiv_id": "2612.37678v1",
+      "characters": 52027,
+      "at_100k_cap": false,
+      "extraction_s": 13.347308941996744
+    },
+    {
+      "arxiv_id": "2612.37670v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 29.139316668999527
+    },
+    {
+      "arxiv_id": "2612.37705v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 15.116761671000859
+    },
+    {
+      "arxiv_id": "2612.37491v1",
+      "characters": 23289,
+      "at_100k_cap": false,
+      "extraction_s": 5.54400114800228
+    },
+    {
+      "arxiv_id": "2612.37445v1",
+      "characters": 66097,
+      "at_100k_cap": false,
+      "extraction_s": 8.60194217499884
+    },
+    {
+      "arxiv_id": "2612.37367v1",
+      "characters": 29627,
+      "at_100k_cap": false,
+      "extraction_s": 11.44509318999917
+    },
+    {
+      "arxiv_id": "2612.37256v1",
+      "characters": 25869,
+      "at_100k_cap": false,
+      "extraction_s": 1.2857214750000026
+    },
+    {
+      "arxiv_id": "2612.37751v1",
+      "characters": 28741,
+      "at_100k_cap": false,
+      "extraction_s": 1.3579434050000145
+    },
+    {
+      "arxiv_id": "2612.37695v1",
+      "characters": 41232,
+      "at_100k_cap": false,
+      "extraction_s": 1.5914384360000042
+    },
+    {
+      "arxiv_id": "2612.37662v1",
+      "characters": 91074,
+      "at_100k_cap": false,
+      "extraction_s": 2.7851275639999926
+    },
+    {
+      "arxiv_id": "2612.37733v1",
+      "characters": 73246,
+      "at_100k_cap": false,
+      "extraction_s": 6.717531145999999
+    },
+    {
+      "arxiv_id": "2612.37353v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 8.315383492000024
+    },
+    {
+      "arxiv_id": "2612.37699v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 15.097194951999995
+    },
+    {
+      "arxiv_id": "2612.37650v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 17.130630378000006
+    },
+    {
+      "arxiv_id": "2612.37210v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 15.556686259999992
+    },
+    {
+      "arxiv_id": "2612.37747v1",
+      "characters": 80659,
+      "at_100k_cap": false,
+      "extraction_s": 10.646589617999979
+    },
+    {
+      "arxiv_id": "2612.37498v1",
+      "characters": 50942,
+      "at_100k_cap": false,
+      "extraction_s": 2.7519906139999932
+    },
+    {
+      "arxiv_id": "2612.37576v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 5.8731554449999805
+    },
+    {
+      "arxiv_id": "2612.37614v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 9.658802079999987
+    },
+    {
+      "arxiv_id": "2612.37475v1",
+      "characters": 84264,
+      "at_100k_cap": false,
+      "extraction_s": 5.339592733999979
+    },
+    {
+      "arxiv_id": "2612.37287v1",
+      "characters": 59440,
+      "at_100k_cap": false,
+      "extraction_s": 1.903632200000004
+    },
+    {
+      "arxiv_id": "2612.37625v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 4.237029487000001
+    },
+    {
+      "arxiv_id": "2612.37450v1",
+      "characters": 39885,
+      "at_100k_cap": false,
+      "extraction_s": 5.200444616999988
+    },
+    {
+      "arxiv_id": "2612.37301v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 14.512011999999999
+    },
+    {
+      "arxiv_id": "2612.37350v1",
+      "characters": 74968,
+      "at_100k_cap": false,
+      "extraction_s": 3.4583267769999964
+    },
+    {
+      "arxiv_id": "2612.37401v1",
+      "characters": 31306,
+      "at_100k_cap": false,
+      "extraction_s": 5.401397050000014
+    },
+    {
+      "arxiv_id": "2612.37495v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 14.246389846
+    },
+    {
+      "arxiv_id": "2612.37469v1",
+      "characters": 58239,
+      "at_100k_cap": false,
+      "extraction_s": 3.3819164270000215
+    },
+    {
+      "arxiv_id": "2612.37147v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 10.185356051000014
+    },
+    {
+      "arxiv_id": "2612.37340v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 8.065421857000018
+    },
+    {
+      "arxiv_id": "2612.37159v1",
+      "characters": 70286,
+      "at_100k_cap": false,
+      "extraction_s": 3.0990058639999916
+    },
+    {
+      "arxiv_id": "2612.37138v1",
+      "characters": 35940,
+      "at_100k_cap": false,
+      "extraction_s": 2.381778708000013
+    },
+    {
+      "arxiv_id": "2612.37116v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 15.619809064000009
+    },
+    {
+      "arxiv_id": "2612.37134v1",
+      "characters": 94836,
+      "at_100k_cap": false,
+      "extraction_s": 3.51328393
+    },
+    {
+      "arxiv_id": "2612.37721v1",
+      "characters": 28980,
+      "at_100k_cap": false,
+      "extraction_s": 0.7396318240000141
+    },
+    {
+      "arxiv_id": "2612.37034v1",
+      "characters": 32288,
+      "at_100k_cap": false,
+      "extraction_s": 1.5455404790000102
+    },
+    {
+      "arxiv_id": "2612.37132v1",
+      "characters": 37945,
+      "at_100k_cap": false,
+      "extraction_s": 2.567812097000001
+    },
+    {
+      "arxiv_id": "2612.37702v1",
+      "characters": 52768,
+      "at_100k_cap": false,
+      "extraction_s": 1.3697268089999852
+    },
+    {
+      "arxiv_id": "2612.36520v1",
+      "characters": 58756,
+      "at_100k_cap": false,
+      "extraction_s": 2.063038541999987
+    },
+    {
+      "arxiv_id": "2612.37565v1",
+      "characters": 80392,
+      "at_100k_cap": false,
+      "extraction_s": 4.430824954999991
+    },
+    {
+      "arxiv_id": "2612.36212v1",
+      "characters": 81388,
+      "at_100k_cap": false,
+      "extraction_s": 2.094175696999997
+    },
+    {
+      "arxiv_id": "2612.36164v1",
+      "characters": 36542,
+      "at_100k_cap": false,
+      "extraction_s": 4.189706982999979
+    },
+    {
+      "arxiv_id": "2612.37608v1",
+      "characters": 71954,
+      "at_100k_cap": false,
+      "extraction_s": 2.5128774619999774
+    },
+    {
+      "arxiv_id": "2612.37466v1",
+      "characters": 89098,
+      "at_100k_cap": false,
+      "extraction_s": 3.1118383090000066
+    },
+    {
+      "arxiv_id": "2612.37413v1",
+      "characters": 34687,
+      "at_100k_cap": false,
+      "extraction_s": 4.1744245270000135
+    },
+    {
+      "arxiv_id": "2612.37634v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 13.458261086000022
+    },
+    {
+      "arxiv_id": "2612.37392v1",
+      "characters": 61933,
+      "at_100k_cap": false,
+      "extraction_s": 2.435850778999992
+    },
+    {
+      "arxiv_id": "2612.37204v1",
+      "characters": 24124,
+      "at_100k_cap": false,
+      "extraction_s": 3.3005985499999895
+    },
+    {
+      "arxiv_id": "2612.37596v1",
+      "characters": 73262,
+      "at_100k_cap": false,
+      "extraction_s": 2.3725405209999906
+    },
+    {
+      "arxiv_id": "2612.37104v1",
+      "characters": 22135,
+      "at_100k_cap": false,
+      "extraction_s": 1.4571196820000125
+    },
+    {
+      "arxiv_id": "2612.37197v1",
+      "characters": 63009,
+      "at_100k_cap": false,
+      "extraction_s": 26.123262882999995
+    },
+    {
+      "arxiv_id": "2612.36894v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 5.58561167900001
+    },
+    {
+      "arxiv_id": "2612.34596v1",
+      "characters": 31492,
+      "at_100k_cap": false,
+      "extraction_s": 0.8214627710000002
+    },
+    {
+      "arxiv_id": "2612.34395v1",
+      "characters": 30319,
+      "at_100k_cap": false,
+      "extraction_s": 1.1147261560000175
+    },
+    {
+      "arxiv_id": "2612.33813v1",
+      "characters": 59879,
+      "at_100k_cap": false,
+      "extraction_s": 3.193115759999955
+    },
+    {
+      "arxiv_id": "2612.35282v1",
+      "characters": 72581,
+      "at_100k_cap": false,
+      "extraction_s": 9.04647299100003
+    },
+    {
+      "arxiv_id": "2612.37703v1",
+      "characters": 40805,
+      "at_100k_cap": false,
+      "extraction_s": 4.690777553999965
+    },
+    {
+      "arxiv_id": "2612.35821v1",
+      "characters": 40125,
+      "at_100k_cap": false,
+      "extraction_s": 12.734983235999977
+    },
+    {
+      "arxiv_id": "2612.37047v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 4.934022640999956
+    },
+    {
+      "arxiv_id": "2612.37226v1",
+      "characters": 88371,
+      "at_100k_cap": false,
+      "extraction_s": 6.436451785000031
+    },
+    {
+      "arxiv_id": "2612.36854v1",
+      "characters": 65108,
+      "at_100k_cap": false,
+      "extraction_s": 4.62616318900001
+    },
+    {
+      "arxiv_id": "2612.36891v1",
+      "characters": 81544,
+      "at_100k_cap": false,
+      "extraction_s": 8.14241100299995
+    },
+    {
+      "arxiv_id": "2612.36831v1",
+      "characters": 91180,
+      "at_100k_cap": false,
+      "extraction_s": 3.5487630160000094
+    },
+    {
+      "arxiv_id": "2612.37668v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 5.4774112239999795
+    },
+    {
+      "arxiv_id": "2612.37459v1",
+      "characters": 88149,
+      "at_100k_cap": false,
+      "extraction_s": 3.934660549
+    },
+    {
+      "arxiv_id": "2612.36853v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 14.078620950000015
+    },
+    {
+      "arxiv_id": "2612.37371v1",
+      "characters": 94844,
+      "at_100k_cap": false,
+      "extraction_s": 4.227968481999994
+    },
+    {
+      "arxiv_id": "2612.36675v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 9.848726048999993
+    },
+    {
+      "arxiv_id": "2612.37567v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 5.2246878779999975
+    },
+    {
+      "arxiv_id": "2612.37550v1",
+      "characters": 70066,
+      "at_100k_cap": false,
+      "extraction_s": 6.5230559510000035
+    },
+    {
+      "arxiv_id": "2612.36968v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 35.30801505599999
+    },
+    {
+      "arxiv_id": "2612.37441v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 15.835281070000008
+    },
+    {
+      "arxiv_id": "2612.34878v1",
+      "characters": 65622,
+      "at_100k_cap": false,
+      "extraction_s": 5.144452713000021
+    },
+    {
+      "arxiv_id": "2612.37523v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 156.001226075
+    },
+    {
+      "arxiv_id": "2612.31948v1",
+      "characters": 44437,
+      "at_100k_cap": false,
+      "extraction_s": 1.635763087999976
+    },
+    {
+      "arxiv_id": "2612.31908v1",
+      "characters": 58725,
+      "at_100k_cap": false,
+      "extraction_s": 2.6357114470000056
+    },
+    {
+      "arxiv_id": "2612.35564v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 9.269193525999981
+    },
+    {
+      "arxiv_id": "2612.30728v1",
+      "characters": 50296,
+      "at_100k_cap": false,
+      "extraction_s": 2.6830960330000266
+    },
+    {
+      "arxiv_id": "2612.28446v1",
+      "characters": 80981,
+      "at_100k_cap": false,
+      "extraction_s": 3.3848498020000193
+    },
+    {
+      "arxiv_id": "2612.30892v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 7.195010534000005
+    },
+    {
+      "arxiv_id": "2612.34847v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 16.989388509000037
+    },
+    {
+      "arxiv_id": "2612.36921v1",
+      "characters": 70304,
+      "at_100k_cap": false,
+      "extraction_s": 2.091304820000005
+    },
+    {
+      "arxiv_id": "2612.26674v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 4.9866747990000135
+    },
+    {
+      "arxiv_id": "2612.35446v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 7.8359175680000135
+    },
+    {
+      "arxiv_id": "2612.34406v1",
+      "characters": 94420,
+      "at_100k_cap": false,
+      "extraction_s": 8.432517241000028
+    },
+    {
+      "arxiv_id": "2612.33614v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 4.700300506999952
+    },
+    {
+      "arxiv_id": "2612.36171v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 36.562904032999995
+    },
+    {
+      "arxiv_id": "2612.37480v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 56.941831826
+    },
+    {
+      "arxiv_id": "2612.35451v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 10.680678822000004
+    },
+    {
+      "arxiv_id": "2612.33788v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 15.468285137999999
+    },
+    {
+      "arxiv_id": "2612.32021v1",
+      "characters": 74195,
+      "at_100k_cap": false,
+      "extraction_s": 7.142128224999965
+    },
+    {
+      "arxiv_id": "2612.36822v1",
+      "characters": 85104,
+      "at_100k_cap": false,
+      "extraction_s": 135.33828295899997
+    },
+    {
+      "arxiv_id": "2612.29391v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 23.052065513000002
+    },
+    {
+      "arxiv_id": "2612.37254v1",
+      "characters": 100000,
+      "at_100k_cap": true,
+      "extraction_s": 106.01947596000002
+    },
+    {
+      "arxiv_id": "2612.36967v1",
+      "characters": 87517,
+      "at_100k_cap": false,
+      "extraction_s": 295.87686147399995
+    }
+  ],
+  "implementation": "Frozen ODF FileIndexer._extract_content, unchanged PDFMiner and cleanup"
+}

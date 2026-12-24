@@ -1,0 +1,609 @@
+{
+  "workers": 3,
+  "wall_s": 1246.047259326,
+  "files": [
+    {
+      "arxiv_id": "2612.37718v1",
+      "chunks": 137,
+      "embedding_s": 59.067546697999944,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37744v1",
+      "chunks": 131,
+      "embedding_s": 59.91230739499997,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37709v1",
+      "chunks": 132,
+      "embedding_s": 66.510411896,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37678v1",
+      "chunks": 71,
+      "embedding_s": 23.720298927000044,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37681v1",
+      "chunks": 134,
+      "embedding_s": 50.182869303000075,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37697v1",
+      "chunks": 114,
+      "embedding_s": 57.87623630100006,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37670v1",
+      "chunks": 132,
+      "embedding_s": 52.11618921499996,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37491v1",
+      "chunks": 31,
+      "embedding_s": 14.118956206000007,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37705v1",
+      "chunks": 134,
+      "embedding_s": 55.752158925,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37699v1",
+      "chunks": 137,
+      "embedding_s": 54.28051368799993,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37367v1",
+      "chunks": 38,
+      "embedding_s": 14.143286803000024,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37445v1",
+      "chunks": 88,
+      "embedding_s": 30.988116764999972,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37256v1",
+      "chunks": 33,
+      "embedding_s": 10.074443166000037,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37751v1",
+      "chunks": 39,
+      "embedding_s": 17.54142865999995,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37353v1",
+      "chunks": 128,
+      "embedding_s": 53.07584614699999,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37695v1",
+      "chunks": 54,
+      "embedding_s": 21.62165235000009,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37733v1",
+      "chunks": 97,
+      "embedding_s": 38.32196146199999,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37662v1",
+      "chunks": 120,
+      "embedding_s": 38.82325677699998,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37523v1",
+      "chunks": 126,
+      "embedding_s": 45.497028552000074,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37650v1",
+      "chunks": 133,
+      "embedding_s": 54.18101523100006,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37614v1",
+      "chunks": 119,
+      "embedding_s": 34.114715980999904,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37210v1",
+      "chunks": 131,
+      "embedding_s": 57.217219073000024,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37747v1",
+      "chunks": 109,
+      "embedding_s": 54.84555384700002,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37498v1",
+      "chunks": 61,
+      "embedding_s": 26.610762388000012,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37576v1",
+      "chunks": 118,
+      "embedding_s": 39.04422342099997,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37475v1",
+      "chunks": 100,
+      "embedding_s": 35.32371660900003,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37287v1",
+      "chunks": 77,
+      "embedding_s": 21.624891539000032,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37301v1",
+      "chunks": 132,
+      "embedding_s": 44.91284886300002,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37625v1",
+      "chunks": 121,
+      "embedding_s": 38.284703182000044,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37450v1",
+      "chunks": 51,
+      "embedding_s": 22.345858647,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37401v1",
+      "chunks": 43,
+      "embedding_s": 13.836630157999934,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37495v1",
+      "chunks": 136,
+      "embedding_s": 49.881472059999965,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37350v1",
+      "chunks": 100,
+      "embedding_s": 31.82296128500002,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37147v1",
+      "chunks": 130,
+      "embedding_s": 48.80352077600003,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37469v1",
+      "chunks": 76,
+      "embedding_s": 32.425553734999994,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37116v1",
+      "chunks": 133,
+      "embedding_s": 54.27518576299997,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37138v1",
+      "chunks": 45,
+      "embedding_s": 15.496503713000038,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37340v1",
+      "chunks": 134,
+      "embedding_s": 33.797120075000066,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37159v1",
+      "chunks": 92,
+      "embedding_s": 34.411509368,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37132v1",
+      "chunks": 51,
+      "embedding_s": 14.316781477000063,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37721v1",
+      "chunks": 35,
+      "embedding_s": 12.540570998000021,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37034v1",
+      "chunks": 44,
+      "embedding_s": 14.854165127999977,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37134v1",
+      "chunks": 125,
+      "embedding_s": 37.366647555999975,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37702v1",
+      "chunks": 71,
+      "embedding_s": 29.2008626920001,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37197v1",
+      "chunks": 76,
+      "embedding_s": 27.708489498000063,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37565v1",
+      "chunks": 107,
+      "embedding_s": 43.24383599399994,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.36520v1",
+      "chunks": 77,
+      "embedding_s": 25.689054022999926,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.36164v1",
+      "chunks": 48,
+      "embedding_s": 13.367808092999894,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.36212v1",
+      "chunks": 113,
+      "embedding_s": 35.771564449999914,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37634v1",
+      "chunks": 150,
+      "embedding_s": 34.84330081799999,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37608v1",
+      "chunks": 94,
+      "embedding_s": 32.96080513800007,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37413v1",
+      "chunks": 47,
+      "embedding_s": 10.905718904999958,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37466v1",
+      "chunks": 119,
+      "embedding_s": 31.506619408999995,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37204v1",
+      "chunks": 32,
+      "embedding_s": 10.654235012000072,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37392v1",
+      "chunks": 81,
+      "embedding_s": 30.11988230399993,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37104v1",
+      "chunks": 30,
+      "embedding_s": 9.863500395000074,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37596v1",
+      "chunks": 99,
+      "embedding_s": 26.093356604000064,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.35821v1",
+      "chunks": 53,
+      "embedding_s": 23.458138610999868,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.36894v1",
+      "chunks": 134,
+      "embedding_s": 54.48169010000015,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.34596v1",
+      "chunks": 44,
+      "embedding_s": 11.220865510000067,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.34395v1",
+      "chunks": 40,
+      "embedding_s": 14.254190661999928,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.35282v1",
+      "chunks": 93,
+      "embedding_s": 37.38739508100002,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37703v1",
+      "chunks": 52,
+      "embedding_s": 19.404422380999904,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.33813v1",
+      "chunks": 81,
+      "embedding_s": 33.182161579999956,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37226v1",
+      "chunks": 113,
+      "embedding_s": 51.73011194700007,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.36891v1",
+      "chunks": 110,
+      "embedding_s": 41.33416573999989,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37047v1",
+      "chunks": 128,
+      "embedding_s": 56.31308649300013,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.36854v1",
+      "chunks": 85,
+      "embedding_s": 38.924872581000045,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.36831v1",
+      "chunks": 117,
+      "embedding_s": 54.660487285000045,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.36853v1",
+      "chunks": 135,
+      "embedding_s": 63.921047146999854,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37668v1",
+      "chunks": 129,
+      "embedding_s": 42.321784997999885,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37459v1",
+      "chunks": 113,
+      "embedding_s": 41.225796114000104,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37371v1",
+      "chunks": 126,
+      "embedding_s": 39.08967088500003,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.36968v1",
+      "chunks": 129,
+      "embedding_s": 56.24003237299985,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.36675v1",
+      "chunks": 133,
+      "embedding_s": 50.26434934400004,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37567v1",
+      "chunks": 131,
+      "embedding_s": 32.07409240400011,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.36967v1",
+      "chunks": 116,
+      "embedding_s": 54.081877151999834,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37550v1",
+      "chunks": 92,
+      "embedding_s": 26.59567670199999,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.34878v1",
+      "chunks": 85,
+      "embedding_s": 29.551223713000127,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37441v1",
+      "chunks": 122,
+      "embedding_s": 39.449858163000044,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.31948v1",
+      "chunks": 60,
+      "embedding_s": 15.904978475000007,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.34847v1",
+      "chunks": 118,
+      "embedding_s": 51.01591770999994,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.35564v1",
+      "chunks": 120,
+      "embedding_s": 47.33872660299994,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.31908v1",
+      "chunks": 73,
+      "embedding_s": 29.620515169999862,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.30728v1",
+      "chunks": 66,
+      "embedding_s": 24.341918867999993,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.30892v1",
+      "chunks": 127,
+      "embedding_s": 57.60154973199997,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.28446v1",
+      "chunks": 105,
+      "embedding_s": 48.542075506000174,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.26674v1",
+      "chunks": 130,
+      "embedding_s": 40.479566578000004,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.36921v1",
+      "chunks": 91,
+      "embedding_s": 28.322445401000095,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.36822v1",
+      "chunks": 116,
+      "embedding_s": 39.12565252499985,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.36171v1",
+      "chunks": 142,
+      "embedding_s": 52.61314963199993,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.35446v1",
+      "chunks": 127,
+      "embedding_s": 49.714425379999966,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.34406v1",
+      "chunks": 126,
+      "embedding_s": 41.06022047599981,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.33614v1",
+      "chunks": 119,
+      "embedding_s": 52.432392304999894,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37480v1",
+      "chunks": 132,
+      "embedding_s": 47.904840870000044,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.37254v1",
+      "chunks": 136,
+      "embedding_s": 49.56990132100009,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.35451v1",
+      "chunks": 133,
+      "embedding_s": 50.29485374900014,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.32021v1",
+      "chunks": 101,
+      "embedding_s": 42.60498294800004,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.33788v1",
+      "chunks": 130,
+      "embedding_s": 47.450124624999944,
+      "reused": false
+    },
+    {
+      "arxiv_id": "2612.29391v1",
+      "chunks": 127,
+      "embedding_s": 23.123433230000046,
+      "reused": false
+    }
+  ],
+  "model": "BAAI/bge-small-en-v1.5",
+  "batch_size": 32,
+  "note": "Offline parallel corpus preparation. Query runs use the frozen release retrieval code."
+}

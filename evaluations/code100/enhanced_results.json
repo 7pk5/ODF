@@ -1,0 +1,1673 @@
+{
+  "summary": {
+    "files": 100,
+    "summary_chunks_added": 100,
+    "indexed_chunks": 5054,
+    "cached_vector_update_s": 18.6,
+    "semantic": {
+      "total": 100,
+      "top1": 70,
+      "top3": 85,
+      "top10": 86
+    },
+    "semantic_by_zone": {
+      "opening": {
+        "total": 20,
+        "top1": 10,
+        "top3": 19,
+        "top10": 19
+      },
+      "middle": {
+        "total": 60,
+        "top1": 40,
+        "top3": 46,
+        "top10": 47
+      },
+      "after_100k": {
+        "total": 20,
+        "top1": 20,
+        "top3": 20,
+        "top10": 20
+      }
+    },
+    "identifier": {
+      "total": 20,
+      "top1": 20,
+      "top3": 20,
+      "top10": 20
+    },
+    "negative": {
+      "total": 20,
+      "returned": 0
+    },
+    "median_query_ms": 33.4
+  },
+  "queries": [
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for train bookings?",
+      "target": "case_001.py",
+      "zone": "opening",
+      "language": "Python",
+      "results": [
+        "case_001.py",
+        "case_005.py"
+      ],
+      "elapsed_ms": 39.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for train bookings?",
+      "target": "case_002.py",
+      "zone": "middle",
+      "language": "Python",
+      "results": [
+        "case_003.py",
+        "case_002.py",
+        "case_005.py",
+        "case_001.py"
+      ],
+      "elapsed_ms": 35.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for train bookings?",
+      "target": "case_003.py",
+      "zone": "middle",
+      "language": "Python",
+      "results": [
+        "case_003.py",
+        "case_018.go"
+      ],
+      "elapsed_ms": 36.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for train bookings?",
+      "target": "case_004.py",
+      "zone": "middle",
+      "language": "Python",
+      "results": [
+        "case_004.py"
+      ],
+      "elapsed_ms": 35.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for train bookings?",
+      "target": "case_005.py",
+      "zone": "after_100k",
+      "language": "Python",
+      "results": [
+        "case_005.py"
+      ],
+      "elapsed_ms": 33.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for emergency patient queue?",
+      "target": "case_006.js",
+      "zone": "opening",
+      "language": "JavaScript",
+      "results": [
+        "case_006.js",
+        "case_010.js",
+        "case_008.js"
+      ],
+      "elapsed_ms": 34.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for emergency patient queue?",
+      "target": "case_007.js",
+      "zone": "middle",
+      "language": "JavaScript",
+      "results": [
+        "case_008.js",
+        "case_010.js"
+      ],
+      "elapsed_ms": 42.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for emergency patient queue?",
+      "target": "case_008.js",
+      "zone": "middle",
+      "language": "JavaScript",
+      "results": [
+        "case_008.js"
+      ],
+      "elapsed_ms": 34.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for emergency patient queue?",
+      "target": "case_009.js",
+      "zone": "middle",
+      "language": "JavaScript",
+      "results": [
+        "case_009.js"
+      ],
+      "elapsed_ms": 33.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for emergency patient queue?",
+      "target": "case_010.js",
+      "zone": "after_100k",
+      "language": "JavaScript",
+      "results": [
+        "case_010.js"
+      ],
+      "elapsed_ms": 33.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for stockroom items?",
+      "target": "case_011.ts",
+      "zone": "opening",
+      "language": "TypeScript",
+      "results": [
+        "case_011.ts",
+        "case_015.ts"
+      ],
+      "elapsed_ms": 37.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for stockroom items?",
+      "target": "case_012.ts",
+      "zone": "middle",
+      "language": "TypeScript",
+      "results": [
+        "case_013.ts"
+      ],
+      "elapsed_ms": 36.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for stockroom items?",
+      "target": "case_013.ts",
+      "zone": "middle",
+      "language": "TypeScript",
+      "results": [
+        "case_013.ts",
+        "case_048.rb",
+        "case_073.sh"
+      ],
+      "elapsed_ms": 37.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for stockroom items?",
+      "target": "case_014.ts",
+      "zone": "middle",
+      "language": "TypeScript",
+      "results": [
+        "case_014.ts",
+        "case_049.rb"
+      ],
+      "elapsed_ms": 41.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for stockroom items?",
+      "target": "case_015.ts",
+      "zone": "after_100k",
+      "language": "TypeScript",
+      "results": [
+        "case_015.ts"
+      ],
+      "elapsed_ms": 31.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for climate sensor readings?",
+      "target": "case_016.go",
+      "zone": "opening",
+      "language": "Go",
+      "results": [
+        "case_081.r",
+        "case_016.go",
+        "case_020.go",
+        "case_018.go",
+        "case_061.php",
+        "case_026.java",
+        "case_063.php"
+      ],
+      "elapsed_ms": 30.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for climate sensor readings?",
+      "target": "case_017.go",
+      "zone": "middle",
+      "language": "Go",
+      "results": [
+        "case_018.go",
+        "case_020.go",
+        "case_028.java"
+      ],
+      "elapsed_ms": 30.5
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for climate sensor readings?",
+      "target": "case_018.go",
+      "zone": "middle",
+      "language": "Go",
+      "results": [
+        "case_018.go",
+        "case_028.java"
+      ],
+      "elapsed_ms": 66.5
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for climate sensor readings?",
+      "target": "case_019.go",
+      "zone": "middle",
+      "language": "Go",
+      "results": [
+        "case_019.go"
+      ],
+      "elapsed_ms": 65.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for climate sensor readings?",
+      "target": "case_020.go",
+      "zone": "after_100k",
+      "language": "Go",
+      "results": [
+        "case_020.go",
+        "case_065.php"
+      ],
+      "elapsed_ms": 56.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for money movements?",
+      "target": "case_021.rs",
+      "zone": "opening",
+      "language": "Rust",
+      "results": [
+        "case_025.rs",
+        "case_021.rs",
+        "case_056.swift",
+        "case_001.py",
+        "case_060.swift"
+      ],
+      "elapsed_ms": 42.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for money movements?",
+      "target": "case_022.rs",
+      "zone": "middle",
+      "language": "Rust",
+      "results": [
+        "case_023.rs",
+        "case_025.rs"
+      ],
+      "elapsed_ms": 35.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for money movements?",
+      "target": "case_023.rs",
+      "zone": "middle",
+      "language": "Rust",
+      "results": [
+        "case_023.rs"
+      ],
+      "elapsed_ms": 29.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for money movements?",
+      "target": "case_024.rs",
+      "zone": "middle",
+      "language": "Rust",
+      "results": [
+        "case_024.rs"
+      ],
+      "elapsed_ms": 29.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for money movements?",
+      "target": "case_025.rs",
+      "zone": "after_100k",
+      "language": "Rust",
+      "results": [
+        "case_025.rs"
+      ],
+      "elapsed_ms": 31.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for spacecraft signals?",
+      "target": "case_026.java",
+      "zone": "opening",
+      "language": "Java",
+      "results": [
+        "case_081.r",
+        "case_026.java",
+        "case_030.java",
+        "case_028.java"
+      ],
+      "elapsed_ms": 28.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for spacecraft signals?",
+      "target": "case_027.java",
+      "zone": "middle",
+      "language": "Java",
+      "results": [
+        "case_028.java",
+        "case_026.java",
+        "case_030.java"
+      ],
+      "elapsed_ms": 37.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for spacecraft signals?",
+      "target": "case_028.java",
+      "zone": "middle",
+      "language": "Java",
+      "results": [
+        "case_028.java"
+      ],
+      "elapsed_ms": 31.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for spacecraft signals?",
+      "target": "case_029.java",
+      "zone": "middle",
+      "language": "Java",
+      "results": [
+        "case_029.java"
+      ],
+      "elapsed_ms": 31.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for spacecraft signals?",
+      "target": "case_030.java",
+      "zone": "after_100k",
+      "language": "Java",
+      "results": [
+        "case_030.java",
+        "case_085.r",
+        "case_026.java"
+      ],
+      "elapsed_ms": 37.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for student registration?",
+      "target": "case_031.c",
+      "zone": "opening",
+      "language": "C",
+      "results": [
+        "case_035.c",
+        "case_031.c"
+      ],
+      "elapsed_ms": 30.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for student registration?",
+      "target": "case_032.c",
+      "zone": "middle",
+      "language": "C",
+      "results": [
+        "case_033.c",
+        "case_035.c",
+        "case_032.c"
+      ],
+      "elapsed_ms": 35.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for student registration?",
+      "target": "case_033.c",
+      "zone": "middle",
+      "language": "C",
+      "results": [
+        "case_033.c"
+      ],
+      "elapsed_ms": 31.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for student registration?",
+      "target": "case_034.c",
+      "zone": "middle",
+      "language": "C",
+      "results": [
+        "case_034.c"
+      ],
+      "elapsed_ms": 33.5
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for student registration?",
+      "target": "case_035.c",
+      "zone": "after_100k",
+      "language": "C",
+      "results": [
+        "case_035.c"
+      ],
+      "elapsed_ms": 31.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for online playback?",
+      "target": "case_036.cpp",
+      "zone": "opening",
+      "language": "C++",
+      "results": [
+        "case_036.cpp",
+        "case_056.swift",
+        "case_040.cpp"
+      ],
+      "elapsed_ms": 31.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for online playback?",
+      "target": "case_037.cpp",
+      "zone": "middle",
+      "language": "C++",
+      "results": [
+        "case_038.cpp"
+      ],
+      "elapsed_ms": 31.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for online playback?",
+      "target": "case_038.cpp",
+      "zone": "middle",
+      "language": "C++",
+      "results": [
+        "case_038.cpp",
+        "case_028.java"
+      ],
+      "elapsed_ms": 35.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for online playback?",
+      "target": "case_039.cpp",
+      "zone": "middle",
+      "language": "C++",
+      "results": [
+        "case_039.cpp"
+      ],
+      "elapsed_ms": 37.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for online playback?",
+      "target": "case_040.cpp",
+      "zone": "after_100k",
+      "language": "C++",
+      "results": [
+        "case_040.cpp"
+      ],
+      "elapsed_ms": 31.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for crop watering?",
+      "target": "case_041.cs",
+      "zone": "opening",
+      "language": "C#",
+      "results": [
+        "case_045.cs",
+        "case_041.cs"
+      ],
+      "elapsed_ms": 29.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for crop watering?",
+      "target": "case_042.cs",
+      "zone": "middle",
+      "language": "C#",
+      "results": [
+        "case_043.cs",
+        "case_045.cs",
+        "case_041.cs",
+        "case_042.cs"
+      ],
+      "elapsed_ms": 36.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for crop watering?",
+      "target": "case_043.cs",
+      "zone": "middle",
+      "language": "C#",
+      "results": [
+        "case_043.cs"
+      ],
+      "elapsed_ms": 33.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for crop watering?",
+      "target": "case_044.cs",
+      "zone": "middle",
+      "language": "C#",
+      "results": [
+        "case_044.cs"
+      ],
+      "elapsed_ms": 36.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for crop watering?",
+      "target": "case_045.cs",
+      "zone": "after_100k",
+      "language": "C#",
+      "results": [
+        "case_045.cs"
+      ],
+      "elapsed_ms": 29.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for flight freight?",
+      "target": "case_046.rb",
+      "zone": "opening",
+      "language": "Ruby",
+      "results": [
+        "case_046.rb",
+        "case_050.rb",
+        "case_005.py"
+      ],
+      "elapsed_ms": 30.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for flight freight?",
+      "target": "case_047.rb",
+      "zone": "middle",
+      "language": "Ruby",
+      "results": [
+        "case_048.rb",
+        "case_050.rb"
+      ],
+      "elapsed_ms": 32.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for flight freight?",
+      "target": "case_048.rb",
+      "zone": "middle",
+      "language": "Ruby",
+      "results": [
+        "case_048.rb"
+      ],
+      "elapsed_ms": 27.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for flight freight?",
+      "target": "case_049.rb",
+      "zone": "middle",
+      "language": "Ruby",
+      "results": [
+        "case_049.rb"
+      ],
+      "elapsed_ms": 28.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for flight freight?",
+      "target": "case_050.rb",
+      "zone": "after_100k",
+      "language": "Ruby",
+      "results": [
+        "case_050.rb"
+      ],
+      "elapsed_ms": 28.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for electric network?",
+      "target": "case_051.kt",
+      "zone": "opening",
+      "language": "Kotlin",
+      "results": [
+        "case_055.kt",
+        "case_051.kt"
+      ],
+      "elapsed_ms": 33.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for electric network?",
+      "target": "case_052.kt",
+      "zone": "middle",
+      "language": "Kotlin",
+      "results": [
+        "case_053.kt"
+      ],
+      "elapsed_ms": 49.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for electric network?",
+      "target": "case_053.kt",
+      "zone": "middle",
+      "language": "Kotlin",
+      "results": [
+        "case_053.kt"
+      ],
+      "elapsed_ms": 66.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for electric network?",
+      "target": "case_054.kt",
+      "zone": "middle",
+      "language": "Kotlin",
+      "results": [
+        "case_054.kt"
+      ],
+      "elapsed_ms": 58.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for electric network?",
+      "target": "case_055.kt",
+      "zone": "after_100k",
+      "language": "Kotlin",
+      "results": [
+        "case_055.kt"
+      ],
+      "elapsed_ms": 43.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for book loans?",
+      "target": "case_056.swift",
+      "zone": "opening",
+      "language": "Swift",
+      "results": [
+        "case_060.swift",
+        "case_056.swift"
+      ],
+      "elapsed_ms": 35.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for book loans?",
+      "target": "case_057.swift",
+      "zone": "middle",
+      "language": "Swift",
+      "results": [
+        "case_058.swift"
+      ],
+      "elapsed_ms": 30.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for book loans?",
+      "target": "case_058.swift",
+      "zone": "middle",
+      "language": "Swift",
+      "results": [
+        "case_058.swift",
+        "case_023.rs"
+      ],
+      "elapsed_ms": 31.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for book loans?",
+      "target": "case_059.swift",
+      "zone": "middle",
+      "language": "Swift",
+      "results": [
+        "case_059.swift"
+      ],
+      "elapsed_ms": 29.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for book loans?",
+      "target": "case_060.swift",
+      "zone": "after_100k",
+      "language": "Swift",
+      "results": [
+        "case_060.swift"
+      ],
+      "elapsed_ms": 28.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for animal location records?",
+      "target": "case_061.php",
+      "zone": "opening",
+      "language": "PHP",
+      "results": [
+        "case_061.php",
+        "case_065.php",
+        "case_063.php"
+      ],
+      "elapsed_ms": 29.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for animal location records?",
+      "target": "case_062.php",
+      "zone": "middle",
+      "language": "PHP",
+      "results": [
+        "case_063.php",
+        "case_061.php",
+        "case_062.php"
+      ],
+      "elapsed_ms": 34.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for animal location records?",
+      "target": "case_063.php",
+      "zone": "middle",
+      "language": "PHP",
+      "results": [
+        "case_063.php"
+      ],
+      "elapsed_ms": 35.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for animal location records?",
+      "target": "case_064.php",
+      "zone": "middle",
+      "language": "PHP",
+      "results": [
+        "case_064.php"
+      ],
+      "elapsed_ms": 33.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for animal location records?",
+      "target": "case_065.php",
+      "zone": "after_100k",
+      "language": "PHP",
+      "results": [
+        "case_065.php",
+        "case_061.php"
+      ],
+      "elapsed_ms": 34.5
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for voting records?",
+      "target": "case_066.scala",
+      "zone": "opening",
+      "language": "Scala",
+      "results": [
+        "case_070.scala",
+        "case_066.scala"
+      ],
+      "elapsed_ms": 27.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for voting records?",
+      "target": "case_067.scala",
+      "zone": "middle",
+      "language": "Scala",
+      "results": [
+        "case_068.scala",
+        "case_070.scala",
+        "case_067.scala",
+        "case_066.scala",
+        "case_069.scala"
+      ],
+      "elapsed_ms": 31.0
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for voting records?",
+      "target": "case_068.scala",
+      "zone": "middle",
+      "language": "Scala",
+      "results": [
+        "case_068.scala"
+      ],
+      "elapsed_ms": 26.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for voting records?",
+      "target": "case_069.scala",
+      "zone": "middle",
+      "language": "Scala",
+      "results": [
+        "case_069.scala"
+      ],
+      "elapsed_ms": 28.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for voting records?",
+      "target": "case_070.scala",
+      "zone": "after_100k",
+      "language": "Scala",
+      "results": [
+        "case_070.scala"
+      ],
+      "elapsed_ms": 27.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for food purchases?",
+      "target": "case_071.sh",
+      "zone": "opening",
+      "language": "Bash",
+      "results": [
+        "case_071.sh",
+        "case_075.sh"
+      ],
+      "elapsed_ms": 31.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for food purchases?",
+      "target": "case_072.sh",
+      "zone": "middle",
+      "language": "Bash",
+      "results": [
+        "case_073.sh",
+        "case_072.sh"
+      ],
+      "elapsed_ms": 37.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for food purchases?",
+      "target": "case_073.sh",
+      "zone": "middle",
+      "language": "Bash",
+      "results": [
+        "case_073.sh"
+      ],
+      "elapsed_ms": 29.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for food purchases?",
+      "target": "case_074.sh",
+      "zone": "middle",
+      "language": "Bash",
+      "results": [
+        "case_074.sh"
+      ],
+      "elapsed_ms": 34.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for food purchases?",
+      "target": "case_075.sh",
+      "zone": "after_100k",
+      "language": "Bash",
+      "results": [
+        "case_075.sh"
+      ],
+      "elapsed_ms": 36.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for assembly machine events?",
+      "target": "case_076.sql",
+      "zone": "opening",
+      "language": "SQL",
+      "results": [
+        "case_071.sh",
+        "case_076.sql",
+        "case_081.r",
+        "case_011.ts",
+        "case_051.kt",
+        "case_056.swift",
+        "case_016.go",
+        "case_086.lua",
+        "case_078.sql",
+        "case_026.java"
+      ],
+      "elapsed_ms": 34.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for assembly machine events?",
+      "target": "case_077.sql",
+      "zone": "middle",
+      "language": "SQL",
+      "results": [
+        "case_078.sql"
+      ],
+      "elapsed_ms": 28.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for assembly machine events?",
+      "target": "case_078.sql",
+      "zone": "middle",
+      "language": "SQL",
+      "results": [
+        "case_078.sql",
+        "case_028.java",
+        "case_018.go",
+        "case_083.r"
+      ],
+      "elapsed_ms": 31.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for assembly machine events?",
+      "target": "case_079.sql",
+      "zone": "middle",
+      "language": "SQL",
+      "results": [
+        "case_079.sql"
+      ],
+      "elapsed_ms": 33.2
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for assembly machine events?",
+      "target": "case_080.sql",
+      "zone": "after_100k",
+      "language": "SQL",
+      "results": [
+        "case_080.sql"
+      ],
+      "elapsed_ms": 33.1
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for ship route data?",
+      "target": "case_081.r",
+      "zone": "opening",
+      "language": "R",
+      "results": [
+        "case_081.r",
+        "case_085.r",
+        "case_005.py",
+        "case_083.r",
+        "case_050.rb"
+      ],
+      "elapsed_ms": 36.5
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for ship route data?",
+      "target": "case_082.r",
+      "zone": "middle",
+      "language": "R",
+      "results": [
+        "case_083.r",
+        "case_005.py",
+        "case_003.py",
+        "case_085.r",
+        "case_050.rb",
+        "case_048.rb"
+      ],
+      "elapsed_ms": 35.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for ship route data?",
+      "target": "case_083.r",
+      "zone": "middle",
+      "language": "R",
+      "results": [
+        "case_083.r",
+        "case_048.rb"
+      ],
+      "elapsed_ms": 32.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for ship route data?",
+      "target": "case_084.r",
+      "zone": "middle",
+      "language": "R",
+      "results": [
+        "case_084.r"
+      ],
+      "elapsed_ms": 30.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for ship route data?",
+      "target": "case_085.r",
+      "zone": "after_100k",
+      "language": "R",
+      "results": [
+        "case_085.r"
+      ],
+      "elapsed_ms": 30.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for artifact catalog?",
+      "target": "case_086.lua",
+      "zone": "opening",
+      "language": "Lua",
+      "results": [
+        "case_090.lua"
+      ],
+      "elapsed_ms": 27.5
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for artifact catalog?",
+      "target": "case_087.lua",
+      "zone": "middle",
+      "language": "Lua",
+      "results": [
+        "case_088.lua"
+      ],
+      "elapsed_ms": 29.5
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for artifact catalog?",
+      "target": "case_088.lua",
+      "zone": "middle",
+      "language": "Lua",
+      "results": [
+        "case_088.lua",
+        "case_083.r",
+        "case_013.ts",
+        "case_028.java",
+        "case_078.sql",
+        "case_048.rb",
+        "case_058.swift",
+        "case_003.py",
+        "case_053.kt",
+        "case_018.go"
+      ],
+      "elapsed_ms": 71.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for artifact catalog?",
+      "target": "case_089.lua",
+      "zone": "middle",
+      "language": "Lua",
+      "results": [
+        "case_089.lua"
+      ],
+      "elapsed_ms": 73.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for artifact catalog?",
+      "target": "case_090.lua",
+      "zone": "after_100k",
+      "language": "Lua",
+      "results": [
+        "case_090.lua",
+        "case_060.swift"
+      ],
+      "elapsed_ms": 43.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for vehicle spaces?",
+      "target": "case_091.jl",
+      "zone": "opening",
+      "language": "Julia",
+      "results": [
+        "case_091.jl",
+        "case_095.jl"
+      ],
+      "elapsed_ms": 34.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for vehicle spaces?",
+      "target": "case_092.jl",
+      "zone": "middle",
+      "language": "Julia",
+      "results": [
+        "case_077.sql",
+        "case_095.jl",
+        "case_092.jl"
+      ],
+      "elapsed_ms": 37.3
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for vehicle spaces?",
+      "target": "case_093.jl",
+      "zone": "middle",
+      "language": "Julia",
+      "results": [
+        "case_093.jl",
+        "case_028.java",
+        "case_048.rb",
+        "case_083.r",
+        "case_018.go",
+        "case_078.sql"
+      ],
+      "elapsed_ms": 35.5
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for vehicle spaces?",
+      "target": "case_094.jl",
+      "zone": "middle",
+      "language": "Julia",
+      "results": [
+        "case_094.jl",
+        "case_084.r",
+        "case_049.rb"
+      ],
+      "elapsed_ms": 32.6
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for vehicle spaces?",
+      "target": "case_095.jl",
+      "zone": "after_100k",
+      "language": "Julia",
+      "results": [
+        "case_095.jl"
+      ],
+      "elapsed_ms": 28.4
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles identify duplicate records for medicine distribution?",
+      "target": "case_096.dart",
+      "zone": "opening",
+      "language": "Dart",
+      "results": [
+        "case_096.dart",
+        "case_100.dart"
+      ],
+      "elapsed_ms": 27.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles work out when entries time out for medicine distribution?",
+      "target": "case_097.dart",
+      "zone": "middle",
+      "language": "Dart",
+      "results": [
+        "case_098.dart"
+      ],
+      "elapsed_ms": 32.9
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles merge late arriving changes for medicine distribution?",
+      "target": "case_098.dart",
+      "zone": "middle",
+      "language": "Dart",
+      "results": [
+        "case_098.dart",
+        "case_008.js"
+      ],
+      "elapsed_ms": 26.7
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles check whether access is allowed for medicine distribution?",
+      "target": "case_099.dart",
+      "zone": "middle",
+      "language": "Dart",
+      "results": [
+        "case_099.dart"
+      ],
+      "elapsed_ms": 28.8
+    },
+    {
+      "kind": "semantic",
+      "query": "Which source handles report unusual behavior trends for medicine distribution?",
+      "target": "case_100.dart",
+      "zone": "after_100k",
+      "language": "Dart",
+      "results": [
+        "case_100.dart"
+      ],
+      "elapsed_ms": 29.8
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_rail_reservation",
+      "target": "case_005.py",
+      "zone": "after_100k",
+      "language": "Python",
+      "results": [
+        "case_005.py",
+        "case_001.py",
+        "case_015.ts",
+        "case_020.go",
+        "case_085.r"
+      ],
+      "elapsed_ms": 34.8
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_hospital_triage",
+      "target": "case_010.js",
+      "zone": "after_100k",
+      "language": "JavaScript",
+      "results": [
+        "case_010.js",
+        "case_020.go"
+      ],
+      "elapsed_ms": 31.2
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_warehouse_inventory",
+      "target": "case_015.ts",
+      "zone": "after_100k",
+      "language": "TypeScript",
+      "results": [
+        "case_015.ts",
+        "case_075.sh",
+        "case_050.rb",
+        "case_005.py",
+        "case_090.lua",
+        "case_085.r",
+        "case_100.dart",
+        "case_080.sql",
+        "case_060.swift",
+        "case_020.go"
+      ],
+      "elapsed_ms": 35.1
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_weather_station",
+      "target": "case_020.go",
+      "zone": "after_100k",
+      "language": "Go",
+      "results": [
+        "case_020.go"
+      ],
+      "elapsed_ms": 32.9
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_bank_transfer",
+      "target": "case_025.rs",
+      "zone": "after_100k",
+      "language": "Rust",
+      "results": [
+        "case_025.rs",
+        "case_075.sh",
+        "case_060.swift",
+        "case_050.rb",
+        "case_005.py"
+      ],
+      "elapsed_ms": 32.4
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_satellite_telemetry",
+      "target": "case_030.java",
+      "zone": "after_100k",
+      "language": "Java",
+      "results": [
+        "case_030.java",
+        "case_026.java",
+        "case_085.r",
+        "case_020.go"
+      ],
+      "elapsed_ms": 37.9
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_school_enrollment",
+      "target": "case_035.c",
+      "zone": "after_100k",
+      "language": "C",
+      "results": [
+        "case_035.c"
+      ],
+      "elapsed_ms": 32.6
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_video_streaming",
+      "target": "case_040.cpp",
+      "zone": "after_100k",
+      "language": "C++",
+      "results": [
+        "case_040.cpp"
+      ],
+      "elapsed_ms": 32.5
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_farm_irrigation",
+      "target": "case_045.cs",
+      "zone": "after_100k",
+      "language": "C#",
+      "results": [
+        "case_045.cs",
+        "case_020.go"
+      ],
+      "elapsed_ms": 35.0
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_air_cargo",
+      "target": "case_050.rb",
+      "zone": "after_100k",
+      "language": "Ruby",
+      "results": [
+        "case_050.rb",
+        "case_065.php",
+        "case_030.java",
+        "case_015.ts",
+        "case_085.r",
+        "case_020.go"
+      ],
+      "elapsed_ms": 35.9
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_power_grid",
+      "target": "case_055.kt",
+      "zone": "after_100k",
+      "language": "Kotlin",
+      "results": [
+        "case_055.kt",
+        "case_030.java",
+        "case_020.go",
+        "case_085.r",
+        "case_040.cpp",
+        "case_005.py",
+        "case_070.scala",
+        "case_050.rb",
+        "case_045.cs"
+      ],
+      "elapsed_ms": 34.7
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_library_lending",
+      "target": "case_060.swift",
+      "zone": "after_100k",
+      "language": "Swift",
+      "results": [
+        "case_060.swift",
+        "case_075.sh",
+        "case_030.java",
+        "case_025.rs",
+        "case_085.r",
+        "case_045.cs",
+        "case_040.cpp",
+        "case_090.lua",
+        "case_055.kt",
+        "case_050.rb"
+      ],
+      "elapsed_ms": 43.1
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_wildlife_tracking",
+      "target": "case_065.php",
+      "zone": "after_100k",
+      "language": "PHP",
+      "results": [
+        "case_065.php"
+      ],
+      "elapsed_ms": 34.5
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_election_ballot",
+      "target": "case_070.scala",
+      "zone": "after_100k",
+      "language": "Scala",
+      "results": [
+        "case_070.scala",
+        "case_066.scala",
+        "case_055.kt"
+      ],
+      "elapsed_ms": 28.4
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_restaurant_ordering",
+      "target": "case_075.sh",
+      "zone": "after_100k",
+      "language": "Bash",
+      "results": [
+        "case_075.sh"
+      ],
+      "elapsed_ms": 26.7
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_factory_robotics",
+      "target": "case_080.sql",
+      "zone": "after_100k",
+      "language": "SQL",
+      "results": [
+        "case_080.sql"
+      ],
+      "elapsed_ms": 26.0
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_marine_navigation",
+      "target": "case_085.r",
+      "zone": "after_100k",
+      "language": "R",
+      "results": [
+        "case_085.r",
+        "case_081.r",
+        "case_065.php",
+        "case_030.java",
+        "case_050.rb",
+        "case_020.go"
+      ],
+      "elapsed_ms": 25.3
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_museum_collection",
+      "target": "case_090.lua",
+      "zone": "after_100k",
+      "language": "Lua",
+      "results": [
+        "case_090.lua"
+      ],
+      "elapsed_ms": 25.6
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_city_parking",
+      "target": "case_095.jl",
+      "zone": "after_100k",
+      "language": "Julia",
+      "results": [
+        "case_095.jl"
+      ],
+      "elapsed_ms": 26.4
+    },
+    {
+      "kind": "identifier",
+      "query": "summarize_anomaly_patterns_pharmacy_dispensing",
+      "target": "case_100.dart",
+      "zone": "after_100k",
+      "language": "Dart",
+      "results": [
+        "case_100.dart",
+        "case_075.sh",
+        "case_015.ts",
+        "case_010.js",
+        "case_060.swift",
+        "case_035.c",
+        "case_045.cs",
+        "case_025.rs",
+        "case_090.lua",
+        "case_005.py"
+      ],
+      "elapsed_ms": 27.1
+    },
+    {
+      "kind": "negative",
+      "query": "qzxv blorpt krindal",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 116.9
+    },
+    {
+      "kind": "negative",
+      "query": "nqjhvhh",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 213.9
+    },
+    {
+      "kind": "negative",
+      "query": "zzxxyy nonesuch token",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 83.9
+    },
+    {
+      "kind": "negative",
+      "query": "plinxor wamble nexth",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 37.9
+    },
+    {
+      "kind": "negative",
+      "query": "quorble snix variate",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 88.1
+    },
+    {
+      "kind": "negative",
+      "query": "glarbifizant cluster",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 122.4
+    },
+    {
+      "kind": "negative",
+      "query": "xqzq wumbulance",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 130.3
+    },
+    {
+      "kind": "negative",
+      "query": "frabnix jollo rec",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 80.1
+    },
+    {
+      "kind": "negative",
+      "query": "purple marmalade jellyfish orbit",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 84.7
+    },
+    {
+      "kind": "negative",
+      "query": "aqua elephant cardamom trumpet",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 79.8
+    },
+    {
+      "kind": "negative",
+      "query": "find the cathedral organ pipe tuning schedule",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 30.4
+    },
+    {
+      "kind": "negative",
+      "query": "search for lunar cheese recipes",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 76.3
+    },
+    {
+      "kind": "negative",
+      "query": "where is the glacier expedition passport list",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 142.8
+    },
+    {
+      "kind": "negative",
+      "query": "locate the circus acrobat costume budget",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 37.6
+    },
+    {
+      "kind": "negative",
+      "query": "which file computes asteroid mining royalties",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 31.1
+    },
+    {
+      "kind": "negative",
+      "query": "show the medieval castle moat census",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 31.7
+    },
+    {
+      "kind": "negative",
+      "query": "find the dinosaur fossil paint inventory",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 27.2
+    },
+    {
+      "kind": "negative",
+      "query": "who handles spaceship karaoke tickets",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 30.7
+    },
+    {
+      "kind": "negative",
+      "query": "where are the bakery croissant oven logs",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 76.5
+    },
+    {
+      "kind": "negative",
+      "query": "find the underwater orchestra seating chart",
+      "target": null,
+      "results": [],
+      "elapsed_ms": 30.4
+    }
+  ]
+}

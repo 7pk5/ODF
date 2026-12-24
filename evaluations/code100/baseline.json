@@ -1,0 +1,28 @@
+{
+  "files": 100,
+  "legacy_scanned": 0,
+  "legacy_code_extension_support": false,
+  "targets_beyond_old_text_cap": 20,
+  "languages": [
+    "Bash",
+    "C",
+    "C#",
+    "C++",
+    "Dart",
+    "Go",
+    "Java",
+    "JavaScript",
+    "Julia",
+    "Kotlin",
+    "Lua",
+    "PHP",
+    "Python",
+    "R",
+    "Ruby",
+    "Rust",
+    "SQL",
+    "Scala",
+    "Swift",
+    "TypeScript"
+  ]
+}

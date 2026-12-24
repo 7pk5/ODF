@@ -1,0 +1,16 @@
+papers/
+text/
+vectors/
+source/
+ui_preview/
+preview_state/
+preview_docs/
+first_index_attempt/
+threaded_index_attempt/
+*.db
+*.db-*
+*.log
+__pycache__/
+embeddings/
+vectors_parallel/
+reranker_cache/

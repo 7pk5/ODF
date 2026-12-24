@@ -14,15 +14,25 @@ import logging
 # Suppress annoying PDFMiner warnings
 logging.getLogger("pdfminer").setLevel(logging.ERROR)
 
+DOCUMENT_EXTENSIONS = {'.pdf', '.docx', '.txt'}
+CODE_EXTENSIONS = {
+    '.py', '.js', '.ts', '.go', '.rs', '.java', '.c', '.cpp', '.cs',
+    '.rb', '.kt', '.swift', '.php', '.scala', '.sh', '.sql', '.r',
+    '.lua', '.jl', '.dart',
+}
+SUPPORTED_EXTENSIONS = DOCUMENT_EXTENSIONS | CODE_EXTENSIONS
+MAX_DOCUMENT_CHARS = 100_000
+MAX_CODE_CHARS = 1_000_000
+
 
 class FileIndexer:
     def __init__(self):
         """Initialize the file indexer."""
         self.workers = max(1, min(8, (os.cpu_count() or 2) - 1))
-        self.supported_extensions = {'.pdf', '.docx', '.txt'}
+        self.supported_extensions = SUPPORTED_EXTENSIONS
         self.ignore_folders = {
             'node_modules', 'site-packages', 'dist-info', '__pycache__',
-            'venv', 'env', 'odf_env', 'libs', 'include', 'scripts', 'bin', 'obj',
+            'venv', 'env', 'odf_env', 'obj',
             '.git', '.hg', '.svn', '.idea', '.vscode', 'dist', 'build', 'target',
         }
 
@@ -35,19 +45,19 @@ class FileIndexer:
             raise ValueError(f"Folder does not exist: {folder_path}")
 
         files = {}
-        for root, dirs, filenames in os.walk(folder_path, followlinks=True):
+        for root, dirs, filenames in os.walk(folder_path, followlinks=False):
             # Filter directories in-place
             dirs[:] = [d for d in dirs if not self._should_skip_folder(os.path.join(root, d))]
 
             for file in filenames:
-                _, ext = os.path.splitext(file.lower())
-                if ext in self.supported_extensions:
-                    full_path = os.path.join(root, file)
-                    try:
-                        mtime = os.path.getmtime(full_path)
-                        files[full_path] = mtime
-                    except OSError:
-                        pass
+                full_path = os.path.join(root, file)
+                if os.path.islink(full_path) or not self.is_supported_file(full_path):
+                    continue
+                try:
+                    mtime = os.path.getmtime(full_path)
+                    files[full_path] = mtime
+                except OSError:
+                    pass
 
         print(f"Found {len(files)} supported files to scan.")
         return files
@@ -97,6 +107,8 @@ class FileIndexer:
         """
         try:
             _, ext = os.path.splitext(file_path.lower())
+            if not self.is_supported_file(file_path):
+                return None
 
             before = os.stat(file_path)
             content = self._extract_content(file_path, ext)
@@ -128,19 +140,53 @@ class FileIndexer:
     def _extract_content(self, file_path, extension):
         """Extract text content from a file based on its extension."""
         if extension == '.txt':
-            return self._extract_txt_content(file_path)
+            return self._extract_txt_content(file_path, MAX_DOCUMENT_CHARS)
+        elif extension in CODE_EXTENSIONS:
+            return self._extract_txt_content(file_path, MAX_CODE_CHARS)
         elif extension == '.pdf':
             return self._extract_pdf_content(file_path)
         elif extension == '.docx':
             return self._extract_docx_content(file_path)
+        elif self.is_supported_file(file_path):
+            return self._extract_txt_content(file_path, MAX_CODE_CHARS)
         return ""
 
-    def _extract_txt_content(self, file_path):
+    def is_supported_file(self, file_path, allow_missing=False):
+        """Accept known documents and readable source text in any extension."""
+        name = os.path.basename(file_path)
+        if name.startswith('.'):
+            return False
+        extension = os.path.splitext(name.lower())[1]
+        if extension in {'.pdf', '.docx'}:
+            return True
+        try:
+            with open(file_path, 'rb') as source:
+                sample = source.read(8192)
+        except FileNotFoundError:
+            return allow_missing
+        except OSError:
+            return False
+        if not sample:
+            return False
+        if sample.startswith((b'PK\x03\x04', b'\x1f\x8b', b'\x89PNG', b'\xff\xd8', b'GIF8', b'\x7fELF')):
+            return False
+        if sample.startswith((b'\xff\xfe', b'\xfe\xff')):
+            text = sample.decode('utf-16', errors='ignore')
+        else:
+            if b'\x00' in sample:
+                return False
+            try:
+                text = sample.decode('utf-8')
+            except UnicodeDecodeError:
+                text = sample.decode('latin-1')
+        return sum(not (char.isprintable() or char in '\n\r\t') for char in text) <= len(text) * 0.02
+
+    def _extract_txt_content(self, file_path, max_chars=MAX_DOCUMENT_CHARS):
         encodings = ['utf-8', 'utf-16', 'latin-1', 'cp1252']
         for encoding in encodings:
             try:
                 with open(file_path, 'r', encoding=encoding) as file:
-                    return self._clean_text(file.read())
+                    return self._clean_text(file.read(max_chars * 2), max_chars)
             except:
                 continue
         return ""
@@ -166,7 +212,7 @@ class FileIndexer:
         except:
             return ""
 
-    def _clean_text(self, text):
+    def _clean_text(self, text, max_chars=MAX_DOCUMENT_CHARS):
         if not text:
             return ""
         # Remove excessive whitespace
@@ -174,7 +220,49 @@ class FileIndexer:
         text = re.sub(r'\n{3,}', '\n\n', text)
         # Remove null bytes etc
         text = re.sub(r'[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]', '', text)
-        return text.strip()[:100000] # Cap text size to avoid huge tokens
+        return text.strip()[:max_chars]
+
+    @staticmethod
+    def code_comment_summary(content):
+        """Collect explanatory code comments for an additional search chunk.
+
+        Normal source chunks remain indexed in full. The condensed comment text
+        gives natural-language queries a way to find code buried deep in a file.
+        """
+        comments = []
+        for line in content.splitlines():
+            stripped = line.lstrip()
+            if not stripped.startswith(("//", "--", "/*", "* ", "# ", "##", ";", "! ", "% ", "REM ")):
+                continue
+            comment = stripped.lstrip("/#-*;!% ").strip()
+            if len(comment) >= 12 and any(char.isalpha() for char in comment):
+                comments.append(comment)
+        return "\n".join(dict.fromkeys(comments))
+
+    @staticmethod
+    def code_symbol_summary(content):
+        """Turn descriptive code identifiers into searchable word phrases.
+
+        This uses source text only. It works without comments or a parser for
+        a particular programming language; ordinary source chunks remain too.
+        """
+        seen = set()
+        phrases = []
+        for line in content.splitlines():
+            stripped = line.lstrip()
+            if stripped.startswith(("//", "--", "/*", "* ", "# ", "##", ";", "! ", "% ", "REM ")):
+                continue
+            for name in re.findall(r"\b[A-Za-z_][A-Za-z_0-9]*\b", line):
+                spaced = re.sub(r"([A-Z])([A-Z][a-z])", r"\1 \2", name)
+                spaced = re.sub(r"([a-z])([A-Z])", r"\1 \2", spaced)
+                parts = re.findall(r"[A-Za-z]+", spaced.replace("_", " "))
+                if len(parts) < 2 or sum(len(part) for part in parts) < 8:
+                    continue
+                phrase = " ".join(part.lower() for part in parts)
+                if phrase not in seen:
+                    seen.add(phrase)
+                    phrases.append(phrase)
+        return "\n".join(phrases)
 
     def _should_skip_folder(self, folder_path):
         """Check if a folder should be skipped (hidden, dev envs)."""

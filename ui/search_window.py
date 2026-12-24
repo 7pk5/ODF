@@ -20,21 +20,17 @@ from .theme import setup_theme, get_colors, DEFAULT_THEME
 from .components import (
     SearchBar, ResultList, DetailPanel, Footer, AnimatedWindowMixin
 )
+from .voice_input import VoiceQuery
 
 logger = logging.getLogger(__name__)
 
 
 class SearchWindow(AnimatedWindowMixin):
-    # Layout constants
+    # The window height is measured from its widgets after Tk lays them out.
     WIDTH = 740
-    LIST_W = 400
-    DETAIL_W = 300
-    BAR_H = 64
-    FOOTER_H = 38
-    IDLE_H = BAR_H + FOOTER_H
-    ROW_H = 58
-    MAX_ROWS = 6
-    MAX_H = BAR_H + FOOTER_H + MAX_ROWS * ROW_H + 2
+    MIN_WIDTH = 480
+    ROW_H = 116
+    MAX_ROWS = 10
 
     def __init__(self, incremental_indexer: IncrementalIndexer):
         super().__init__()
@@ -44,8 +40,12 @@ class SearchWindow(AnimatedWindowMixin):
         self.results: List[Dict[str, Any]] = []
         self.selected_idx = -1
         self.search_timer = None
-        self._win_h = self.IDLE_H
+        self._win_h = 180
+        self._idle_h = 180
         self.query_var = None
+        self._voice_state = "idle"
+        self._voice_recorder = None
+        self._voice_cancel = False
 
         # UI components
         self.search_bar: Optional[SearchBar] = None
@@ -61,7 +61,7 @@ class SearchWindow(AnimatedWindowMixin):
         elif self.root.state() == "withdrawn":
             self._reveal()
         else:
-            self.root.withdraw()
+            self._hide_window()
 
     def show_window(self):
         if not self.root:
@@ -77,21 +77,32 @@ class SearchWindow(AnimatedWindowMixin):
         if self._ready:
             self.root.after(350, self._check_empty_db)
 
+    def _hide_window(self):
+        if self._voice_state in ("starting", "recording"):
+            self._voice_cancel = True
+            recorder = self._voice_recorder
+            if recorder:
+                threading.Thread(target=recorder.cleanup, daemon=True).start()
+            self._voice_state = "idle"
+            self.search_bar.set_voice_state("idle")
+        self.root.withdraw()
+
     def _build(self, root=None):
         # Create themed window
         self.root = root or ttk.Window(
             title="ODF",
             themename=config.get("theme", DEFAULT_THEME),
-            resizable=(False, False),
+            resizable=(True, True),
         )
 
         self.query_var = tk.StringVar(master=self.root)
-        self.root.resizable(False, False)
+        self.root.title("ODF")
+        self.root.resizable(True, True)
         # Window setup
         self.root.overrideredirect(sys.platform != "linux")
         self.root.attributes("-topmost", True)
         self.root.attributes("-alpha", 0.96)
-        self.root.protocol("WM_DELETE_WINDOW", self.root.withdraw)
+        self.root.protocol("WM_DELETE_WINDOW", self._hide_window)
 
         # Apply theme
         setup_theme(self.root)
@@ -107,7 +118,6 @@ class SearchWindow(AnimatedWindowMixin):
             padding=1,
         )
         self.shell.pack(fill=BOTH, expand=True)
-        self.shell.pack_propagate(False)
 
         # Bind drag to move
         self.shell.bind("<Button-1>", self._drag_start)
@@ -118,7 +128,8 @@ class SearchWindow(AnimatedWindowMixin):
             self.shell,
             self.query_var,
             self._on_type,
-            self.root.withdraw,
+            self._hide_window,
+            self._toggle_voice,
         )
         self.search_bar.pack(fill=X, padx=14, pady=(14, 0))
 
@@ -132,41 +143,102 @@ class SearchWindow(AnimatedWindowMixin):
         # Body frame (hidden initially)
         self.body_frame = ttk.Frame(self.shell, style="Result.TFrame")
 
-        # Result list (left)
+        # A single result column avoids squeezing the list beside metadata.
         self.result_list = ResultList(
             self.body_frame,
             self._on_result_select,
             self._on_result_open,
         )
-        self.result_list.pack(side=LEFT, fill=Y, padx=(4, 0), pady=4)
-
-        # Vertical separator
-        vsep = ttk.Separator(self.body_frame, orient=VERTICAL)
-        vsep.pack(side=LEFT, fill=Y, pady=8, padx=4)
-
-        # Detail panel (right)
-        self.detail_panel = DetailPanel(
-            self.body_frame,
-            self._open_file,
-        )
-        self.detail_panel.pack(side=RIGHT, fill=Y, pady=0)
+        self.result_list.pack(fill=BOTH, expand=True, padx=14, pady=4)
 
         # Keyboard bindings
-        self.root.bind("<Escape>", lambda e: self.root.withdraw())
+        self.root.bind("<Escape>", lambda e: self._hide_window())
         self.root.bind("<Down>", lambda e: self.result_list.navigate(+1))
         self.root.bind("<Up>", lambda e: self.result_list.navigate(-1))
         self.root.bind("<Return>", lambda e: self._open_selected())
 
+        self.root.update_idletasks()
+        self._idle_h = self.shell.winfo_reqheight()
+        self.root.minsize(self.MIN_WIDTH, self._idle_h)
+        self._fit_height(self._idle_h, initial=True)
+
         # Start backend initialization
         self.root.after(50, self._start_backend_init)
+
+    def _toggle_voice(self):
+        if self._voice_state == "idle":
+            self._voice_state = "starting"
+            self._voice_cancel = False
+            self.search_bar.set_voice_state("starting")
+            self.footer.set_status("Starting microphone…")
+            recorder = VoiceQuery()
+            self._voice_recorder = recorder
+            threading.Thread(target=self._start_voice, args=(recorder,), daemon=True).start()
+        elif self._voice_state == "recording":
+            self._voice_state = "transcribing"
+            self.search_bar.set_voice_state("transcribing")
+            self.footer.set_status("Transcribing locally…")
+            threading.Thread(target=self._finish_voice, args=(self._voice_recorder,), daemon=True).start()
+
+    def _start_voice(self, recorder):
+        try:
+            recorder.start()
+            self.root.after(0, lambda: self._voice_started(recorder))
+        except Exception as exc:
+            recorder.cleanup()
+            self.root.after(0, lambda e=str(exc), r=recorder: self._voice_done("", e, r))
+
+    def _voice_started(self, recorder):
+        if self._voice_cancel or recorder is not self._voice_recorder:
+            recorder.cleanup()
+            return
+        self._voice_state = "recording"
+        self.search_bar.set_voice_state("recording")
+        self.footer.set_status("Recording… click Stop when finished")
+        self.root.after(30000, lambda r=recorder: self._toggle_voice()
+                        if self._voice_state == "recording" and self._voice_recorder is r else None)
+
+    def _finish_voice(self, recorder):
+        try:
+            audio_path = recorder.stop()
+            text = VoiceQuery.transcribe(audio_path)
+            self.root.after(0, lambda t=text, r=recorder: self._voice_done(t, recorder=r))
+        except Exception as exc:
+            self.root.after(0, lambda e=str(exc), r=recorder: self._voice_done("", e, r))
+        finally:
+            recorder.cleanup()
+
+    def _voice_done(self, text, error=None, recorder=None):
+        if recorder is not None and recorder is not self._voice_recorder:
+            return
+        self._voice_state = "idle"
+        self._voice_recorder = None
+        self.search_bar.set_voice_state("idle")
+        if error:
+            self.footer.set_status("Voice query unavailable")
+            messagebox.showerror("Voice query", error)
+        elif text:
+            self.query_var.set(text)
+            self.search_bar.focus()
+            self._on_type()
+        else:
+            self.footer.set_status("No speech detected")
 
     def _center(self):
         sw = self.root.winfo_screenwidth()
         sh = self.root.winfo_screenheight()
         x = (sw - self.WIDTH) // 2
         y = int(sh * 0.20)
-        self._win_h = self.IDLE_H
+        self._win_h = 180
         self.root.geometry(f"{self.WIDTH}x{self._win_h}+{x}+{y}")
+
+    def _fit_height(self, height, initial=False):
+        """Fit the controls using their measured size, within the screen."""
+        screen_limit = max(self._idle_h, self.root.winfo_screenheight() - 100)
+        height = min(max(self._idle_h, height), screen_limit)
+        self._win_h = height
+        width = self.WIDTH if initial else max(self.MIN_WIDTH, self.root.winfo_width())
+        self.root.geometry(f"{width}x{height}+{self.root.winfo_x()}+{self.root.winfo_y()}")
 
     # ── Search handling ─────────────────────────────────────────
 
@@ -177,15 +249,18 @@ class SearchWindow(AnimatedWindowMixin):
         if self.search_timer:
             self.root.after_cancel(self.search_timer)
             self.search_timer = None
+        self.results = []
+        self.result_list.clear()
+        self._hide_body()
         if len(q) >= 2:
+            self.footer.set_status("Searching…")
             self.search_timer = self.root.after(280, lambda: self._do_search(q))
         else:
-            self._hide_body()
             self.footer.set_status("")
 
     def _do_search(self, q: str):
         def run():
-            res = self.incremental_indexer.vector_search.search(q, top_k=8, group_by_file=True)
+            res = self.incremental_indexer.vector_search.search(q, top_k=10, group_by_file=True)
             def render_if_current():
                 if self.query_var.get().strip() == q:
                     self._render_results(res)
@@ -196,24 +271,26 @@ class SearchWindow(AnimatedWindowMixin):
     # ── Results rendering ───────────────────────────────────────
 
     def _render_results(self, results: List[Dict[str, Any]]):
-        self.results = results
+        self.results = results[:self.MAX_ROWS]
         self.selected_idx = -1
 
-        if not results:
+        if not self.results:
             self._hide_body()
-            self.footer.set_status("No results")
+            query = self.query_var.get().strip()
+            if self.incremental_indexer.vector_search.FILENAME_QUERY.fullmatch(query):
+                self.footer.set_status("No indexed file with that name")
+            else:
+                self.footer.set_status("No strong match · try more specific words")
             return
 
+        self.result_list.set_results(self.results)
+        rows = len(self.results)
+        available = max(self.ROW_H, self.root.winfo_screenheight() - self._idle_h - 100)
+        self.result_list.set_viewport_height(min(rows * self.ROW_H + 8, available))
         self._show_body()
-        self.footer.set_status(f"{len(results)} result{'s' if len(results) > 1 else ''}")
-
-        self.result_list.set_results(results)
-
-        # Animate to show results
-        rows = min(len(results), self.MAX_ROWS)
-        content_h = rows * self.ROW_H + 8
-        target = self.BAR_H + 1 + content_h + self.FOOTER_H
-        self.animate_height(min(target, self.MAX_H))
+        self.footer.set_status(f"{rows} likely match{'es' if rows != 1 else ''}")
+        self.root.update_idletasks()
+        self._fit_height(self.shell.winfo_reqheight())
 
     def _show_body(self):
         self.divider.pack(fill=X, padx=0, pady=0, before=self.footer)
@@ -222,14 +299,13 @@ class SearchWindow(AnimatedWindowMixin):
     def _hide_body(self):
         self.body_frame.pack_forget()
         self.divider.pack_forget()
-        self.animate_height(self.IDLE_H)
+        self._fit_height(self._idle_h)
 
     # ── Selection handling ──────────────────────────────────────
 
     def _on_result_select(self, index: int):
         self.selected_idx = index
-        if 0 <= index < len(self.results):
-            self.detail_panel.show_result(self.results[index])
+        # The selected filename is highlighted in the list.
 
     def _on_result_open(self, index: int):
         self._open_selected()
@@ -248,6 +324,8 @@ class SearchWindow(AnimatedWindowMixin):
         self._drag_x, self._drag_y = event.x, event.y
 
     def _drag_move(self, event):
+        if not hasattr(self, "_drag_x"):
+            return
         x = self.root.winfo_x() + event.x - self._drag_x
         y = self.root.winfo_y() + event.y - self._drag_y
         self.root.geometry(f"+{x}+{y}")
@@ -315,7 +393,13 @@ class SearchWindow(AnimatedWindowMixin):
             if not proceed:
                 return
 
-        self.footer.show_progress(True, 0)
+        self.start_indexing_folder(folder)
+
+    def start_indexing_folder(self, folder: str):
+        if self.footer._indexing:
+            return
+        self.footer.set_index_enabled(False)
+        self.footer.show_progress(True, 0, phase="Scanning folder…")
         threading.Thread(target=self._index_thread, args=(folder,), daemon=True).start()
 
     def _index_thread(self, folder: str):
@@ -333,27 +417,33 @@ class SearchWindow(AnimatedWindowMixin):
                 self.on_folder_added(folder_id, folder)
 
             def progress_callback(current, total, filename):
-                if total > 0 and (current % 5 == 0 or current == total):
-                    pct = current / total
-                    self.root.after(0, lambda p=pct: self.footer.show_progress(True, p))
-                    self.root.after(0, lambda n=current: self.footer.set_status(f"Indexing {n} / {total}"))
+                pct = current / total if total else 0
+                self.root.after(0, lambda p=pct, n=current, t=total:
+                                self.footer.show_progress(True, p, n, t))
 
             result = self.incremental_indexer.index_folder(folder_id, progress_callback)
-
-            self.root.after(0, lambda: self.footer.show_progress(False))
-
             if "error" in result:
-                self.root.after(0, lambda: messagebox.showerror("Error", result["error"]))
+                self.root.after(0, lambda e=result["error"]: self._index_finished(error=e))
             else:
-                msg = f"Added {result.get('new', 0)}, updated {result.get('modified', 0)}, removed {result.get('deleted', 0)}"
-                self.root.after(0, lambda: messagebox.showinfo("Done ✓", msg))
-                self.root.after(0, lambda: self.footer.set_status(f"Indexed {folder}"))
+                self.root.after(0, lambda r=result: self._index_finished(result=r))
 
         except Exception as ex:
-            self.root.after(0, lambda: self.footer.show_progress(False))
-            self.root.after(0, lambda: messagebox.showerror("Error", str(ex)))
-        finally:
-            self.root.after(0, lambda: self.footer.show_progress(False))
+            self.root.after(0, lambda e=str(ex): self._index_finished(error=e))
+
+    def _index_finished(self, result=None, error=None):
+        self.footer.show_progress(False)
+        self.footer.set_index_enabled(True)
+        if error:
+            self.footer.set_status("Indexing failed")
+            messagebox.showerror("Indexing error", error)
+            return
+        files = result.get("indexed_files", 0)
+        chunks = result.get("indexed_chunks", 0)
+        skipped = result.get("errors", 0)
+        summary = f"{files} files indexed · {chunks} chunks"
+        if skipped:
+            summary += f" · {skipped} skipped"
+        self.footer.set_status(summary)
 
     # ── Public API ─────────────────────────────────────────────
 

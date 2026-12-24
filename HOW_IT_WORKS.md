@@ -79,13 +79,14 @@ Indexing is the process of reading your files and preparing them for search. You
 Here is exactly what happens after you pick a folder:
 
 ### Phase 1 — Scanning
-The app walks through every subfolder and finds all `.pdf` and `.docx` files.
+The app walks through every subfolder and finds PDF, DOCX, TXT, and readable
+source files, including unfamiliar extensions and extensionless scripts.
 
 It automatically **skips**:
 - Hidden folders (starting with `.`)
 - Dev folders: `node_modules`, `venv`, `__pycache__`, etc.
 - System folders: `C:\Windows`, `C:\Program Files`, etc.
-- Folders named: `env`, `odf_env`, `libs`, `bin`, `obj`, `scripts`
+- Generated folders such as `build`, `dist`, `target`, and `obj`
 
 It shows you a count: `"Found 47 supported files to scan."`
 
@@ -103,8 +104,11 @@ The app processes files using up to 8 worker threads running at the same time (s
 For each file:
 - **PDF** → uses `pdfminer` to extract all the text from the PDF's text layer
 - **DOCX** → uses `python-docx` to extract all paragraphs and table cells
+- **Source files** → reads text without executing code; checks unfamiliar
+  extensions by content, so binary files are skipped
 - Text is cleaned: extra spaces removed, control characters stripped
-- Text is capped at 100,000 characters per file (very large files don't break anything)
+- PDF, DOCX, and TXT text is capped at 100,000 characters; source text at
+  1,000,000 characters per file
 
 **Important:** Scanned PDFs (photos of paper, no real text layer) return empty and are skipped with a warning. ODF cannot read images inside PDFs.
 
@@ -239,13 +243,15 @@ The trade-off: embedding is slower than GPU-based tools. For a typical personal 
 | PDF (text) | ✅ Yes | Works if PDF has a real text layer |
 | PDF (scanned) | ❌ No | Image-only PDFs return no content |
 | DOCX (Word) | ✅ Yes | Full support including tables |
-| TXT | ❌ Not enabled | Code exists but extension not in active list |
+| TXT | ✅ Yes | Text is capped at 100,000 characters |
+| Source code | ✅ Yes | Readable text in any language or extension, up to 1,000,000 characters |
 | XLSX (Excel) | ❌ No | Not supported |
 | PPTX (PowerPoint) | ❌ No | Not supported |
 | Images (PNG, JPG) | ❌ No | Not supported |
 
 ### Content Limits
-- **Max text per file**: 100,000 characters (~50–70 pages). Content beyond this is silently cut off during extraction.
+- **Max text per file**: 100,000 characters for PDF, DOCX, and TXT;
+  1,000,000 for source text. Content beyond the cap is not indexed.
 - **Min text per file**: Files with no extractable text are skipped with a warning.
 - **Language**: The AI model (`bge-small-en-v1.5`) is optimised for English. Other languages will still work but accuracy drops.
 - **Handwritten content in PDFs**: Not readable. Only digital text inside PDF files works.

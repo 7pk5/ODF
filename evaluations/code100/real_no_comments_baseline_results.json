@@ -1,0 +1,74 @@
+{
+  "summary": {
+    "files": 8,
+    "chunks": 83,
+    "rank1": 7,
+    "top3": 7,
+    "top8": 7
+  },
+  "queries": [
+    {
+      "query": "Where does the app detect readable source files with unknown extensions?",
+      "target": "file_indexer.py",
+      "rank": null,
+      "results": []
+    },
+    {
+      "query": "Which module stores opening passages for keyword ranking?",
+      "target": "file_manifest.py",
+      "rank": 1,
+      "results": [
+        "file_manifest.py",
+        "vector_search.py"
+      ]
+    },
+    {
+      "query": "Where does search combine vector similarity and full text evidence?",
+      "target": "vector_search.py",
+      "rank": 1,
+      "results": [
+        "vector_search.py"
+      ]
+    },
+    {
+      "query": "Which module publishes changed file chunks and removes old revisions?",
+      "target": "incremental_indexer.py",
+      "rank": 1,
+      "results": [
+        "incremental_indexer.py"
+      ]
+    },
+    {
+      "query": "Which module watches for filesystem changes?",
+      "target": "file_watcher.py",
+      "rank": 1,
+      "results": [
+        "file_watcher.py"
+      ]
+    },
+    {
+      "query": "Where is the local embedding model loaded?",
+      "target": "embedder.py",
+      "rank": 1,
+      "results": [
+        "embedder.py"
+      ]
+    },
+    {
+      "query": "Which module renders the floating search window?",
+      "target": "search_window.py",
+      "rank": 1,
+      "results": [
+        "search_window.py"
+      ]
+    },
+    {
+      "query": "Which script packages the Linux application with PyInstaller?",
+      "target": "build_linux.py",
+      "rank": 1,
+      "results": [
+        "build_linux.py"
+      ]
+    }
+  ]
+}

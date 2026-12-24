@@ -149,6 +149,18 @@ def setup_theme(root: ttk.Window, theme_name: str = DEFAULT_THEME):
         foreground=style.colors.secondary,
     )
     style.configure(
+        "ResultReason.TLabel",
+        font=(font_family, sizes["small"], "bold"),
+        foreground=style.colors.info,
+        background=style.colors.bg,
+    )
+    style.configure(
+        "ResultSnippet.TLabel",
+        font=(font_family, sizes["small"]),
+        foreground=style.colors.fg,
+        background=style.colors.bg,
+    )
+    style.configure(
         "ResultScore.TLabel",
         font=(font_family, sizes["small"], "bold"),
         foreground=style.colors.secondary,
@@ -159,6 +171,18 @@ def setup_theme(root: ttk.Window, theme_name: str = DEFAULT_THEME):
         "SelectedName.TLabel",
         font=(font_family, sizes["heading"], "bold"),
         foreground=style.colors.fg,
+    )
+    style.configure(
+        "SelectedReason.TLabel",
+        font=(font_family, sizes["small"], "bold"),
+        foreground=style.colors.info,
+        background=style.colors.bg,
+    )
+    style.configure(
+        "SelectedSnippet.TLabel",
+        font=(font_family, sizes["small"]),
+        foreground=style.colors.fg,
+        background=style.colors.bg,
     )
     style.configure(
         "SelectedPath.TLabel",

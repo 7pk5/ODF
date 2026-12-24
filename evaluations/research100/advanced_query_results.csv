@@ -1,0 +1,911 @@
+query_id,split,kind,query,target,method,target_rank,negative_returned,latency_ms,top_3
+2612.37744v1_paraphrase,development,paraphrase,How can one mixture of experts checkpoint support devices with different memory capacities?,2612.37744v1,current,1,,121.51,2612.37744v1
+2612.37744v1_paraphrase,development,paraphrase,How can one mixture of experts checkpoint support devices with different memory capacities?,2612.37744v1,current_bm25_boost,1,,122.29,2612.37744v1
+2612.37744v1_paraphrase,development,paraphrase,How can one mixture of experts checkpoint support devices with different memory capacities?,2612.37744v1,dense,1,,31.9,2612.37744v1; 2612.37565v1; 2612.33788v1
+2612.37744v1_paraphrase,development,paraphrase,How can one mixture of experts checkpoint support devices with different memory capacities?,2612.37744v1,bm25,1,,0.77,2612.37744v1; 2612.36968v1; 2612.37301v1
+2612.37744v1_paraphrase,development,paraphrase,How can one mixture of experts checkpoint support devices with different memory capacities?,2612.37744v1,hybrid,1,,32.67,2612.37744v1; 2612.37301v1; 2612.37445v1
+2612.37744v1_paraphrase,development,paraphrase,How can one mixture of experts checkpoint support devices with different memory capacities?,2612.37744v1,reranked,1,,2120.66,2612.37744v1; 2612.37301v1; 2612.37445v1
+2612.37744v1_paraphrase,development,paraphrase,How can one mixture of experts checkpoint support devices with different memory capacities?,2612.37744v1,reranked_gated,1,,2120.66,2612.37744v1; 2612.37301v1; 2612.37445v1
+2612.37718v1_paraphrase,development,paraphrase,Predict disease risk when the recorded onset time is uncertain using biomarker histories.,2612.37718v1,current,1,,126.23,2612.37718v1
+2612.37718v1_paraphrase,development,paraphrase,Predict disease risk when the recorded onset time is uncertain using biomarker histories.,2612.37718v1,current_bm25_boost,1,,126.84,2612.37718v1
+2612.37718v1_paraphrase,development,paraphrase,Predict disease risk when the recorded onset time is uncertain using biomarker histories.,2612.37718v1,dense,1,,40.77,2612.37718v1; 2612.37668v1; 2612.34596v1
+2612.37718v1_paraphrase,development,paraphrase,Predict disease risk when the recorded onset time is uncertain using biomarker histories.,2612.37718v1,bm25,1,,0.61,2612.37718v1; 2612.30892v1; 2612.37596v1
+2612.37718v1_paraphrase,development,paraphrase,Predict disease risk when the recorded onset time is uncertain using biomarker histories.,2612.37718v1,hybrid,1,,41.38,2612.37718v1; 2612.37668v1; 2612.30892v1
+2612.37718v1_paraphrase,development,paraphrase,Predict disease risk when the recorded onset time is uncertain using biomarker histories.,2612.37718v1,reranked,1,,2081.73,2612.37718v1; 2612.37371v1; 2612.37596v1
+2612.37718v1_paraphrase,development,paraphrase,Predict disease risk when the recorded onset time is uncertain using biomarker histories.,2612.37718v1,reranked_gated,1,,2081.73,2612.37718v1; 2612.37371v1; 2612.37596v1
+2612.37709v1_paraphrase,development,paraphrase,Speed up language generation by drafting the next tokens while checking the current proposal.,2612.37709v1,current,1,,123.73,2612.37709v1; 2612.29391v1
+2612.37709v1_paraphrase,development,paraphrase,Speed up language generation by drafting the next tokens while checking the current proposal.,2612.37709v1,current_bm25_boost,1,,124.45,2612.37709v1; 2612.29391v1
+2612.37709v1_paraphrase,development,paraphrase,Speed up language generation by drafting the next tokens while checking the current proposal.,2612.37709v1,dense,1,,41.29,2612.37709v1; 2612.29391v1; 2612.37445v1
+2612.37709v1_paraphrase,development,paraphrase,Speed up language generation by drafting the next tokens while checking the current proposal.,2612.37709v1,bm25,1,,0.72,2612.37709v1; 2612.33788v1; 2612.37634v1
+2612.37709v1_paraphrase,development,paraphrase,Speed up language generation by drafting the next tokens while checking the current proposal.,2612.37709v1,hybrid,1,,42.01,2612.37709v1; 2612.29391v1; 2612.37392v1
+2612.37709v1_paraphrase,development,paraphrase,Speed up language generation by drafting the next tokens while checking the current proposal.,2612.37709v1,reranked,1,,2249.3,2612.37709v1; 2612.37445v1; 2612.29391v1
+2612.37709v1_paraphrase,development,paraphrase,Speed up language generation by drafting the next tokens while checking the current proposal.,2612.37709v1,reranked_gated,1,,2249.3,2612.37709v1; 2612.37445v1; 2612.29391v1
+2612.37697v1_paraphrase,test,paraphrase,Keep an editable three dimensional environment consistent when a viewer leaves and returns.,2612.37697v1,current,1,,131.47,2612.37697v1
+2612.37697v1_paraphrase,test,paraphrase,Keep an editable three dimensional environment consistent when a viewer leaves and returns.,2612.37697v1,current_bm25_boost,1,,132.13,2612.37697v1
+2612.37697v1_paraphrase,test,paraphrase,Keep an editable three dimensional environment consistent when a viewer leaves and returns.,2612.37697v1,dense,1,,36.51,2612.37697v1; 2612.37634v1; 2612.37670v1
+2612.37697v1_paraphrase,test,paraphrase,Keep an editable three dimensional environment consistent when a viewer leaves and returns.,2612.37697v1,bm25,,,0.67,2612.30728v1; 2612.37138v1; 2612.37699v1
+2612.37697v1_paraphrase,test,paraphrase,Keep an editable three dimensional environment consistent when a viewer leaves and returns.,2612.37697v1,hybrid,5,,37.18,2612.37678v1; 2612.37301v1; 2612.37744v1
+2612.37697v1_paraphrase,test,paraphrase,Keep an editable three dimensional environment consistent when a viewer leaves and returns.,2612.37697v1,reranked,2,,1899.24,2612.30728v1; 2612.37697v1; 2612.37699v1
+2612.37697v1_paraphrase,test,paraphrase,Keep an editable three dimensional environment consistent when a viewer leaves and returns.,2612.37697v1,reranked_gated,,,1899.24,
+2612.37681v1_paraphrase,test,paraphrase,Choose interacting radio transmitter locations directly from a city layout without an expensive search.,2612.37681v1,current,1,,122.63,2612.37681v1
+2612.37681v1_paraphrase,test,paraphrase,Choose interacting radio transmitter locations directly from a city layout without an expensive search.,2612.37681v1,current_bm25_boost,1,,123.36,2612.37681v1
+2612.37681v1_paraphrase,test,paraphrase,Choose interacting radio transmitter locations directly from a city layout without an expensive search.,2612.37681v1,dense,1,,43.2,2612.37681v1; 2612.37705v1; 2612.37367v1
+2612.37681v1_paraphrase,test,paraphrase,Choose interacting radio transmitter locations directly from a city layout without an expensive search.,2612.37681v1,bm25,1,,0.73,2612.37681v1; 2612.33788v1; 2612.34596v1
+2612.37681v1_paraphrase,test,paraphrase,Choose interacting radio transmitter locations directly from a city layout without an expensive search.,2612.37681v1,hybrid,1,,43.93,2612.37681v1; 2612.37367v1; 2612.36164v1
+2612.37681v1_paraphrase,test,paraphrase,Choose interacting radio transmitter locations directly from a city layout without an expensive search.,2612.37681v1,reranked,1,,1939.39,2612.37681v1; 2612.33788v1; 2612.37625v1
+2612.37681v1_paraphrase,test,paraphrase,Choose interacting radio transmitter locations directly from a city layout without an expensive search.,2612.37681v1,reranked_gated,1,,1939.39,2612.37681v1; 2612.33788v1; 2612.37625v1
+2612.37678v1_paraphrase,test,paraphrase,Tell a convolutional surrogate where a moving heat source lies in a nonuniform material.,2612.37678v1,current,1,,133.87,2612.37678v1
+2612.37678v1_paraphrase,test,paraphrase,Tell a convolutional surrogate where a moving heat source lies in a nonuniform material.,2612.37678v1,current_bm25_boost,1,,134.46,2612.37678v1
+2612.37678v1_paraphrase,test,paraphrase,Tell a convolutional surrogate where a moving heat source lies in a nonuniform material.,2612.37678v1,dense,1,,46.78,2612.37678v1; 2612.37254v1; 2612.37340v1
+2612.37678v1_paraphrase,test,paraphrase,Tell a convolutional surrogate where a moving heat source lies in a nonuniform material.,2612.37678v1,bm25,1,,0.59,2612.37678v1; 2612.37340v1; 2612.36822v1
+2612.37678v1_paraphrase,test,paraphrase,Tell a convolutional surrogate where a moving heat source lies in a nonuniform material.,2612.37678v1,hybrid,1,,47.37,2612.37678v1; 2612.37340v1; 2612.36822v1
+2612.37678v1_paraphrase,test,paraphrase,Tell a convolutional surrogate where a moving heat source lies in a nonuniform material.,2612.37678v1,reranked,1,,2259.18,2612.37678v1; 2612.37340v1; 2612.37495v1
+2612.37678v1_paraphrase,test,paraphrase,Tell a convolutional surrogate where a moving heat source lies in a nonuniform material.,2612.37678v1,reranked_gated,1,,2259.18,2612.37678v1; 2612.37340v1; 2612.37495v1
+2612.37670v1_paraphrase,test,paraphrase,Transfer learned task weight changes between neural networks that have different numbers of layers.,2612.37670v1,current,1,,130.88,2612.37670v1; 2612.37634v1; 2612.37705v1
+2612.37670v1_paraphrase,test,paraphrase,Transfer learned task weight changes between neural networks that have different numbers of layers.,2612.37670v1,current_bm25_boost,1,,132.05,2612.37670v1; 2612.37634v1; 2612.37705v1
+2612.37670v1_paraphrase,test,paraphrase,Transfer learned task weight changes between neural networks that have different numbers of layers.,2612.37670v1,dense,1,,37.24,2612.37670v1; 2612.37634v1; 2612.37705v1
+2612.37670v1_paraphrase,test,paraphrase,Transfer learned task weight changes between neural networks that have different numbers of layers.,2612.37670v1,bm25,1,,1.17,2612.37670v1; 2612.37550v1; 2612.37608v1
+2612.37670v1_paraphrase,test,paraphrase,Transfer learned task weight changes between neural networks that have different numbers of layers.,2612.37670v1,hybrid,1,,38.41,2612.37670v1; 2612.37678v1; 2612.37565v1
+2612.37670v1_paraphrase,test,paraphrase,Transfer learned task weight changes between neural networks that have different numbers of layers.,2612.37670v1,reranked,1,,1906.6,2612.37670v1; 2612.37565v1; 2612.36854v1
+2612.37670v1_paraphrase,test,paraphrase,Transfer learned task weight changes between neural networks that have different numbers of layers.,2612.37670v1,reranked_gated,1,,1906.6,2612.37670v1; 2612.37565v1; 2612.36854v1
+2612.37705v1_paraphrase,development,paraphrase,Adapt indoor radio attenuation predictions to unfamiliar antennas using a few measured locations.,2612.37705v1,current,1,,121.09,2612.37705v1
+2612.37705v1_paraphrase,development,paraphrase,Adapt indoor radio attenuation predictions to unfamiliar antennas using a few measured locations.,2612.37705v1,current_bm25_boost,1,,121.73,2612.37705v1
+2612.37705v1_paraphrase,development,paraphrase,Adapt indoor radio attenuation predictions to unfamiliar antennas using a few measured locations.,2612.37705v1,dense,1,,34.59,2612.37705v1; 2612.37681v1; 2612.36822v1
+2612.37705v1_paraphrase,development,paraphrase,Adapt indoor radio attenuation predictions to unfamiliar antennas using a few measured locations.,2612.37705v1,bm25,1,,0.64,2612.37705v1; 2612.36164v1; 2612.37681v1
+2612.37705v1_paraphrase,development,paraphrase,Adapt indoor radio attenuation predictions to unfamiliar antennas using a few measured locations.,2612.37705v1,hybrid,1,,35.23,2612.37705v1; 2612.37681v1; 2612.36164v1
+2612.37705v1_paraphrase,development,paraphrase,Adapt indoor radio attenuation predictions to unfamiliar antennas using a few measured locations.,2612.37705v1,reranked,1,,1960.2,2612.37705v1; 2612.37681v1; 2612.36822v1
+2612.37705v1_paraphrase,development,paraphrase,Adapt indoor radio attenuation predictions to unfamiliar antennas using a few measured locations.,2612.37705v1,reranked_gated,1,,1960.2,2612.37705v1; 2612.37681v1; 2612.36822v1
+2612.37699v1_paraphrase,development,paraphrase,Recover scene geometry from hundreds of rotating millimeter wave radar views in bad weather.,2612.37699v1,current,1,,128.12,2612.37699v1
+2612.37699v1_paraphrase,development,paraphrase,Recover scene geometry from hundreds of rotating millimeter wave radar views in bad weather.,2612.37699v1,current_bm25_boost,1,,128.78,2612.37699v1
+2612.37699v1_paraphrase,development,paraphrase,Recover scene geometry from hundreds of rotating millimeter wave radar views in bad weather.,2612.37699v1,dense,1,,37.97,2612.37699v1; 2612.37353v1; 2612.37681v1
+2612.37699v1_paraphrase,development,paraphrase,Recover scene geometry from hundreds of rotating millimeter wave radar views in bad weather.,2612.37699v1,bm25,1,,0.65,2612.37699v1; 2612.37576v1; 2612.36854v1
+2612.37699v1_paraphrase,development,paraphrase,Recover scene geometry from hundreds of rotating millimeter wave radar views in bad weather.,2612.37699v1,hybrid,1,,38.62,2612.37699v1; 2612.37367v1; 2612.37197v1
+2612.37699v1_paraphrase,development,paraphrase,Recover scene geometry from hundreds of rotating millimeter wave radar views in bad weather.,2612.37699v1,reranked,1,,1880.65,2612.37699v1; 2612.37662v1; 2612.36171v1
+2612.37699v1_paraphrase,development,paraphrase,Recover scene geometry from hundreds of rotating millimeter wave radar views in bad weather.,2612.37699v1,reranked_gated,1,,1880.65,2612.37699v1; 2612.37662v1; 2612.36171v1
+2612.37491v1_paraphrase,development,paraphrase,Distinguish zero crossings from folding events when reconstructing signals using a one bit converter.,2612.37491v1,current,1,,125.71,2612.37491v1
+2612.37491v1_paraphrase,development,paraphrase,Distinguish zero crossings from folding events when reconstructing signals using a one bit converter.,2612.37491v1,current_bm25_boost,1,,126.35,2612.37491v1
+2612.37491v1_paraphrase,development,paraphrase,Distinguish zero crossings from folding events when reconstructing signals using a one bit converter.,2612.37491v1,dense,1,,39.37,2612.37491v1; 2612.37608v1; 2612.36171v1
+2612.37491v1_paraphrase,development,paraphrase,Distinguish zero crossings from folding events when reconstructing signals using a one bit converter.,2612.37491v1,bm25,1,,0.65,2612.37491v1; 2612.37668v1; 2612.37702v1
+2612.37491v1_paraphrase,development,paraphrase,Distinguish zero crossings from folding events when reconstructing signals using a one bit converter.,2612.37491v1,hybrid,1,,40.02,2612.37491v1; 2612.37608v1; 2612.37702v1
+2612.37491v1_paraphrase,development,paraphrase,Distinguish zero crossings from folding events when reconstructing signals using a one bit converter.,2612.37491v1,reranked,1,,2310.71,2612.37491v1; 2612.37702v1; 2612.37744v1
+2612.37491v1_paraphrase,development,paraphrase,Distinguish zero crossings from folding events when reconstructing signals using a one bit converter.,2612.37491v1,reranked_gated,1,,2310.71,2612.37491v1; 2612.37702v1; 2612.37744v1
+2612.37445v1_paraphrase,test,paraphrase,Price language model cache memory bundles as vehicles move between edge computing servers.,2612.37445v1,current,1,,127.58,2612.37445v1
+2612.37445v1_paraphrase,test,paraphrase,Price language model cache memory bundles as vehicles move between edge computing servers.,2612.37445v1,current_bm25_boost,1,,128.36,2612.37445v1
+2612.37445v1_paraphrase,test,paraphrase,Price language model cache memory bundles as vehicles move between edge computing servers.,2612.37445v1,dense,1,,32.35,2612.37445v1; 2612.37697v1; 2612.37709v1
+2612.37445v1_paraphrase,test,paraphrase,Price language model cache memory bundles as vehicles move between edge computing servers.,2612.37445v1,bm25,1,,0.79,2612.37445v1; 2612.37634v1; 2612.37392v1
+2612.37445v1_paraphrase,test,paraphrase,Price language model cache memory bundles as vehicles move between edge computing servers.,2612.37445v1,hybrid,1,,33.14,2612.37445v1; 2612.37744v1; 2612.29391v1
+2612.37445v1_paraphrase,test,paraphrase,Price language model cache memory bundles as vehicles move between edge computing servers.,2612.37445v1,reranked,1,,1962.72,2612.37445v1; 2612.37744v1; 2612.29391v1
+2612.37445v1_paraphrase,test,paraphrase,Price language model cache memory bundles as vehicles move between edge computing servers.,2612.37445v1,reranked_gated,1,,1962.72,2612.37445v1; 2612.37744v1; 2612.29391v1
+2612.37367v1_paraphrase,test,paraphrase,Reduce the computation needed to steer massive antenna arrays for simultaneous radar and communications.,2612.37367v1,current,1,,128.86,2612.37367v1
+2612.37367v1_paraphrase,test,paraphrase,Reduce the computation needed to steer massive antenna arrays for simultaneous radar and communications.,2612.37367v1,current_bm25_boost,1,,129.51,2612.37367v1
+2612.37367v1_paraphrase,test,paraphrase,Reduce the computation needed to steer massive antenna arrays for simultaneous radar and communications.,2612.37367v1,dense,1,,38.53,2612.37367v1; 2612.37699v1; 2612.37256v1
+2612.37367v1_paraphrase,test,paraphrase,Reduce the computation needed to steer massive antenna arrays for simultaneous radar and communications.,2612.37367v1,bm25,1,,0.65,2612.37367v1; 2612.37197v1; 2612.37699v1
+2612.37367v1_paraphrase,test,paraphrase,Reduce the computation needed to steer massive antenna arrays for simultaneous radar and communications.,2612.37367v1,hybrid,1,,39.17,2612.37367v1; 2612.37699v1; 2612.37256v1
+2612.37367v1_paraphrase,test,paraphrase,Reduce the computation needed to steer massive antenna arrays for simultaneous radar and communications.,2612.37367v1,reranked,1,,1694.91,2612.37367v1; 2612.37256v1; 2612.37699v1
+2612.37367v1_paraphrase,test,paraphrase,Reduce the computation needed to steer massive antenna arrays for simultaneous radar and communications.,2612.37367v1,reranked_gated,1,,1694.91,2612.37367v1; 2612.37256v1; 2612.37699v1
+2612.37353v1_paraphrase,test,paraphrase,Detect weak targets in hyperspectral images by learning the background distribution with a diffusion score model.,2612.37353v1,current,1,,125.2,2612.37353v1
+2612.37353v1_paraphrase,test,paraphrase,Detect weak targets in hyperspectral images by learning the background distribution with a diffusion score model.,2612.37353v1,current_bm25_boost,1,,126.01,2612.37353v1
+2612.37353v1_paraphrase,test,paraphrase,Detect weak targets in hyperspectral images by learning the background distribution with a diffusion score model.,2612.37353v1,dense,1,,44.59,2612.37353v1; 2612.37699v1; 2612.37705v1
+2612.37353v1_paraphrase,test,paraphrase,Detect weak targets in hyperspectral images by learning the background distribution with a diffusion score model.,2612.37353v1,bm25,1,,0.81,2612.37353v1; 2612.29391v1; 2612.37668v1
+2612.37353v1_paraphrase,test,paraphrase,Detect weak targets in hyperspectral images by learning the background distribution with a diffusion score model.,2612.37353v1,hybrid,1,,45.4,2612.37353v1; 2612.37134v1; 2612.37197v1
+2612.37353v1_paraphrase,test,paraphrase,Detect weak targets in hyperspectral images by learning the background distribution with a diffusion score model.,2612.37353v1,reranked,1,,2191.8,2612.37353v1; 2612.29391v1; 2612.37705v1
+2612.37353v1_paraphrase,test,paraphrase,Detect weak targets in hyperspectral images by learning the background distribution with a diffusion score model.,2612.37353v1,reranked_gated,1,,2191.8,2612.37353v1; 2612.29391v1; 2612.37705v1
+2612.37256v1_paraphrase,test,paraphrase,Reduce interference and transmission power by jointly optimizing distributed uplink receivers and user powers.,2612.37256v1,current,1,,126.19,2612.37256v1
+2612.37256v1_paraphrase,test,paraphrase,Reduce interference and transmission power by jointly optimizing distributed uplink receivers and user powers.,2612.37256v1,current_bm25_boost,1,,126.77,2612.37256v1
+2612.37256v1_paraphrase,test,paraphrase,Reduce interference and transmission power by jointly optimizing distributed uplink receivers and user powers.,2612.37256v1,dense,1,,38.61,2612.37256v1; 2612.37367v1; 2612.37681v1
+2612.37256v1_paraphrase,test,paraphrase,Reduce interference and transmission power by jointly optimizing distributed uplink receivers and user powers.,2612.37256v1,bm25,1,,0.58,2612.37256v1; 2612.36894v1; 2612.37681v1
+2612.37256v1_paraphrase,test,paraphrase,Reduce interference and transmission power by jointly optimizing distributed uplink receivers and user powers.,2612.37256v1,hybrid,1,,39.19,2612.37256v1; 2612.37367v1; 2612.37681v1
+2612.37256v1_paraphrase,test,paraphrase,Reduce interference and transmission power by jointly optimizing distributed uplink receivers and user powers.,2612.37256v1,reranked,1,,2006.97,2612.37256v1; 2612.37681v1; 2612.37367v1
+2612.37256v1_paraphrase,test,paraphrase,Reduce interference and transmission power by jointly optimizing distributed uplink receivers and user powers.,2612.37256v1,reranked_gated,1,,2006.97,2612.37256v1; 2612.37681v1; 2612.37367v1
+2612.37751v1_paraphrase,development,paraphrase,Confirm long period eclipsing brown dwarfs by combining transit observations with stellar motion measurements.,2612.37751v1,current,1,,254.09,2612.37751v1
+2612.37751v1_paraphrase,development,paraphrase,Confirm long period eclipsing brown dwarfs by combining transit observations with stellar motion measurements.,2612.37751v1,current_bm25_boost,1,,254.8,2612.37751v1
+2612.37751v1_paraphrase,development,paraphrase,Confirm long period eclipsing brown dwarfs by combining transit observations with stellar motion measurements.,2612.37751v1,dense,1,,40.08,2612.37751v1; 2612.37650v1; 2612.37695v1
+2612.37751v1_paraphrase,development,paraphrase,Confirm long period eclipsing brown dwarfs by combining transit observations with stellar motion measurements.,2612.37751v1,bm25,1,,0.71,2612.37751v1; 2612.37662v1; 2612.37650v1
+2612.37751v1_paraphrase,development,paraphrase,Confirm long period eclipsing brown dwarfs by combining transit observations with stellar motion measurements.,2612.37751v1,hybrid,1,,40.78,2612.37751v1; 2612.37650v1; 2612.37662v1
+2612.37751v1_paraphrase,development,paraphrase,Confirm long period eclipsing brown dwarfs by combining transit observations with stellar motion measurements.,2612.37751v1,reranked,1,,2247.87,2612.37751v1; 2612.37650v1; 2612.37523v1
+2612.37751v1_paraphrase,development,paraphrase,Confirm long period eclipsing brown dwarfs by combining transit observations with stellar motion measurements.,2612.37751v1,reranked_gated,1,,2247.87,2612.37751v1; 2612.37650v1; 2612.37523v1
+2612.37733v1_paraphrase,development,paraphrase,Observe how an icy comet releases material while it is still more than five astronomical units from the Sun.,2612.37733v1,current,1,,234.36,2612.37733v1
+2612.37733v1_paraphrase,development,paraphrase,Observe how an icy comet releases material while it is still more than five astronomical units from the Sun.,2612.37733v1,current_bm25_boost,1,,235.26,2612.37733v1
+2612.37733v1_paraphrase,development,paraphrase,Observe how an icy comet releases material while it is still more than five astronomical units from the Sun.,2612.37733v1,dense,1,,43.23,2612.37733v1; 2612.37523v1; 2612.37650v1
+2612.37733v1_paraphrase,development,paraphrase,Observe how an icy comet releases material while it is still more than five astronomical units from the Sun.,2612.37733v1,bm25,1,,0.9,2612.37733v1; 2612.37662v1; 2612.37695v1
+2612.37733v1_paraphrase,development,paraphrase,Observe how an icy comet releases material while it is still more than five astronomical units from the Sun.,2612.37733v1,hybrid,1,,44.13,2612.37733v1; 2612.37662v1; 2612.37695v1
+2612.37733v1_paraphrase,development,paraphrase,Observe how an icy comet releases material while it is still more than five astronomical units from the Sun.,2612.37733v1,reranked,1,,1953.71,2612.37733v1; 2612.37695v1; 2612.37751v1
+2612.37733v1_paraphrase,development,paraphrase,Observe how an icy comet releases material while it is still more than five astronomical units from the Sun.,2612.37733v1,reranked_gated,1,,1953.71,2612.37733v1; 2612.37695v1; 2612.37751v1
+2612.37695v1_paraphrase,development,paraphrase,Check giant planet candidates around pulsating hot stars using changes in the timing of their pulsations.,2612.37695v1,current,1,,230.4,2612.37695v1
+2612.37695v1_paraphrase,development,paraphrase,Check giant planet candidates around pulsating hot stars using changes in the timing of their pulsations.,2612.37695v1,current_bm25_boost,1,,231.18,2612.37695v1
+2612.37695v1_paraphrase,development,paraphrase,Check giant planet candidates around pulsating hot stars using changes in the timing of their pulsations.,2612.37695v1,dense,1,,41.88,2612.37695v1; 2612.37523v1; 2612.37650v1
+2612.37695v1_paraphrase,development,paraphrase,Check giant planet candidates around pulsating hot stars using changes in the timing of their pulsations.,2612.37695v1,bm25,1,,0.78,2612.37695v1; 2612.37650v1; 2612.36171v1
+2612.37695v1_paraphrase,development,paraphrase,Check giant planet candidates around pulsating hot stars using changes in the timing of their pulsations.,2612.37695v1,hybrid,1,,42.66,2612.37695v1; 2612.37650v1; 2612.37523v1
+2612.37695v1_paraphrase,development,paraphrase,Check giant planet candidates around pulsating hot stars using changes in the timing of their pulsations.,2612.37695v1,reranked,1,,2290.1,2612.37695v1; 2612.37650v1; 2612.37523v1
+2612.37695v1_paraphrase,development,paraphrase,Check giant planet candidates around pulsating hot stars using changes in the timing of their pulsations.,2612.37695v1,reranked_gated,1,,2290.1,2612.37695v1; 2612.37650v1; 2612.37523v1
+2612.37662v1_paraphrase,test,paraphrase,Simulate how a very large telescope can measure the atmosphere of the directly imaged planet AF Lep b.,2612.37662v1,current,1,,225.64,2612.37662v1; 2612.37523v1
+2612.37662v1_paraphrase,test,paraphrase,Simulate how a very large telescope can measure the atmosphere of the directly imaged planet AF Lep b.,2612.37662v1,current_bm25_boost,1,,226.41,2612.37662v1; 2612.37523v1
+2612.37662v1_paraphrase,test,paraphrase,Simulate how a very large telescope can measure the atmosphere of the directly imaged planet AF Lep b.,2612.37662v1,dense,1,,41.68,2612.37662v1; 2612.37523v1; 2612.37695v1
+2612.37662v1_paraphrase,test,paraphrase,Simulate how a very large telescope can measure the atmosphere of the directly imaged planet AF Lep b.,2612.37662v1,bm25,1,,0.76,2612.37662v1; 2612.37523v1; 2612.37576v1
+2612.37662v1_paraphrase,test,paraphrase,Simulate how a very large telescope can measure the atmosphere of the directly imaged planet AF Lep b.,2612.37662v1,hybrid,1,,42.45,2612.37662v1; 2612.37523v1; 2612.37695v1
+2612.37662v1_paraphrase,test,paraphrase,Simulate how a very large telescope can measure the atmosphere of the directly imaged planet AF Lep b.,2612.37662v1,reranked,1,,2225.45,2612.37662v1; 2612.37523v1; 2612.37733v1
+2612.37662v1_paraphrase,test,paraphrase,Simulate how a very large telescope can measure the atmosphere of the directly imaged planet AF Lep b.,2612.37662v1,reranked_gated,1,,2225.45,2612.37662v1; 2612.37523v1; 2612.37733v1
+2612.37650v1_paraphrase,test,paraphrase,Use stellar astrometry to distinguish eccentricity populations of giant planets with different masses.,2612.37650v1,current,1,,232.65,2612.37650v1
+2612.37650v1_paraphrase,test,paraphrase,Use stellar astrometry to distinguish eccentricity populations of giant planets with different masses.,2612.37650v1,current_bm25_boost,1,,233.32,2612.37650v1
+2612.37650v1_paraphrase,test,paraphrase,Use stellar astrometry to distinguish eccentricity populations of giant planets with different masses.,2612.37650v1,dense,1,,35.64,2612.37650v1; 2612.37695v1; 2612.37751v1
+2612.37650v1_paraphrase,test,paraphrase,Use stellar astrometry to distinguish eccentricity populations of giant planets with different masses.,2612.37650v1,bm25,1,,0.68,2612.37650v1; 2612.37695v1; 2612.37751v1
+2612.37650v1_paraphrase,test,paraphrase,Use stellar astrometry to distinguish eccentricity populations of giant planets with different masses.,2612.37650v1,hybrid,1,,36.32,2612.37650v1; 2612.37695v1; 2612.37751v1
+2612.37650v1_paraphrase,test,paraphrase,Use stellar astrometry to distinguish eccentricity populations of giant planets with different masses.,2612.37650v1,reranked,1,,2002.89,2612.37650v1; 2612.37695v1; 2612.37751v1
+2612.37650v1_paraphrase,test,paraphrase,Use stellar astrometry to distinguish eccentricity populations of giant planets with different masses.,2612.37650v1,reranked_gated,1,,2002.89,2612.37650v1; 2612.37695v1; 2612.37751v1
+2612.37523v1_paraphrase,test,paraphrase,Assess whether a large telescope in Hanle can detect molecules in exoplanet atmospheres using high resolution spectra.,2612.37523v1,current,1,,236.57,2612.37523v1
+2612.37523v1_paraphrase,test,paraphrase,Assess whether a large telescope in Hanle can detect molecules in exoplanet atmospheres using high resolution spectra.,2612.37523v1,current_bm25_boost,1,,237.29,2612.37523v1
+2612.37523v1_paraphrase,test,paraphrase,Assess whether a large telescope in Hanle can detect molecules in exoplanet atmospheres using high resolution spectra.,2612.37523v1,dense,1,,44.33,2612.37523v1; 2612.37662v1; 2612.37695v1
+2612.37523v1_paraphrase,test,paraphrase,Assess whether a large telescope in Hanle can detect molecules in exoplanet atmospheres using high resolution spectra.,2612.37523v1,bm25,1,,0.72,2612.37523v1; 2612.37662v1; 2612.37733v1
+2612.37523v1_paraphrase,test,paraphrase,Assess whether a large telescope in Hanle can detect molecules in exoplanet atmospheres using high resolution spectra.,2612.37523v1,hybrid,1,,45.05,2612.37523v1; 2612.37662v1; 2612.37733v1
+2612.37523v1_paraphrase,test,paraphrase,Assess whether a large telescope in Hanle can detect molecules in exoplanet atmospheres using high resolution spectra.,2612.37523v1,reranked,1,,2101.53,2612.37523v1; 2612.37662v1; 2612.37751v1
+2612.37523v1_paraphrase,test,paraphrase,Assess whether a large telescope in Hanle can detect molecules in exoplanet atmospheres using high resolution spectra.,2612.37523v1,reranked_gated,1,,2101.53,2612.37523v1; 2612.37662v1; 2612.37751v1
+2612.37210v1_paraphrase,test,paraphrase,Find stable spatial three body configurations that survive when the bodies have unequal masses.,2612.37210v1,current,1,,128.99,2612.37210v1
+2612.37210v1_paraphrase,test,paraphrase,Find stable spatial three body configurations that survive when the bodies have unequal masses.,2612.37210v1,current_bm25_boost,1,,130.03,2612.37210v1
+2612.37210v1_paraphrase,test,paraphrase,Find stable spatial three body configurations that survive when the bodies have unequal masses.,2612.37210v1,dense,1,,42.65,2612.37210v1; 2612.33813v1; 2612.37413v1
+2612.37210v1_paraphrase,test,paraphrase,Find stable spatial three body configurations that survive when the bodies have unequal masses.,2612.37210v1,bm25,1,,1.04,2612.37210v1; 2612.37498v1; 2612.37751v1
+2612.37210v1_paraphrase,test,paraphrase,Find stable spatial three body configurations that survive when the bodies have unequal masses.,2612.37210v1,hybrid,1,,43.69,2612.37210v1; 2612.33813v1; 2612.35282v1
+2612.37210v1_paraphrase,test,paraphrase,Find stable spatial three body configurations that survive when the bodies have unequal masses.,2612.37210v1,reranked,1,,2086.2,2612.37210v1; 2612.37466v1; 2612.29391v1
+2612.37210v1_paraphrase,test,paraphrase,Find stable spatial three body configurations that survive when the bodies have unequal masses.,2612.37210v1,reranked_gated,1,,2086.2,2612.37210v1; 2612.37466v1; 2612.29391v1
+2612.37747v1_paraphrase,development,paraphrase,Explain conserved spin transport using non Abelian geometry in the spin Hall effect.,2612.37747v1,current,1,,127.28,2612.37747v1
+2612.37747v1_paraphrase,development,paraphrase,Explain conserved spin transport using non Abelian geometry in the spin Hall effect.,2612.37747v1,current_bm25_boost,1,,127.97,2612.37747v1
+2612.37747v1_paraphrase,development,paraphrase,Explain conserved spin transport using non Abelian geometry in the spin Hall effect.,2612.37747v1,dense,1,,37.21,2612.37747v1; 2612.37159v1; 2612.37034v1
+2612.37747v1_paraphrase,development,paraphrase,Explain conserved spin transport using non Abelian geometry in the spin Hall effect.,2612.37747v1,bm25,1,,0.69,2612.37747v1; 2612.37159v1; 2612.37034v1
+2612.37747v1_paraphrase,development,paraphrase,Explain conserved spin transport using non Abelian geometry in the spin Hall effect.,2612.37747v1,hybrid,1,,37.9,2612.37747v1; 2612.37159v1; 2612.37034v1
+2612.37747v1_paraphrase,development,paraphrase,Explain conserved spin transport using non Abelian geometry in the spin Hall effect.,2612.37747v1,reranked,1,,1865.48,2612.37747v1; 2612.37034v1; 2612.37147v1
+2612.37747v1_paraphrase,development,paraphrase,Explain conserved spin transport using non Abelian geometry in the spin Hall effect.,2612.37747v1,reranked_gated,1,,1865.48,2612.37747v1; 2612.37034v1; 2612.37147v1
+2612.37614v1_paraphrase,development,paraphrase,Let X ray measurements autonomously select heating times and temperatures for metal thin film dealloying.,2612.37614v1,current,1,,122.77,2612.37614v1
+2612.37614v1_paraphrase,development,paraphrase,Let X ray measurements autonomously select heating times and temperatures for metal thin film dealloying.,2612.37614v1,current_bm25_boost,1,,123.49,2612.37614v1
+2612.37614v1_paraphrase,development,paraphrase,Let X ray measurements autonomously select heating times and temperatures for metal thin film dealloying.,2612.37614v1,dense,1,,46.21,2612.37614v1; 2612.36212v1; 2612.37340v1
+2612.37614v1_paraphrase,development,paraphrase,Let X ray measurements autonomously select heating times and temperatures for metal thin film dealloying.,2612.37614v1,bm25,1,,0.72,2612.37614v1; 2612.37197v1; 2612.37401v1
+2612.37614v1_paraphrase,development,paraphrase,Let X ray measurements autonomously select heating times and temperatures for metal thin film dealloying.,2612.37614v1,hybrid,1,,46.92,2612.37614v1; 2612.37197v1; 2612.37401v1
+2612.37614v1_paraphrase,development,paraphrase,Let X ray measurements autonomously select heating times and temperatures for metal thin film dealloying.,2612.37614v1,reranked,1,,2050.04,2612.37614v1; 2612.37197v1; 2612.37401v1
+2612.37614v1_paraphrase,development,paraphrase,Let X ray measurements autonomously select heating times and temperatures for metal thin film dealloying.,2612.37614v1,reranked_gated,1,,2050.04,2612.37614v1; 2612.37197v1; 2612.37401v1
+2612.37576v1_paraphrase,development,paraphrase,How can measurements distinguish genuine ferroelectric switching from misleading electrical hysteresis loops?,2612.37576v1,current,1,,108.89,2612.37576v1
+2612.37576v1_paraphrase,development,paraphrase,How can measurements distinguish genuine ferroelectric switching from misleading electrical hysteresis loops?,2612.37576v1,current_bm25_boost,1,,109.43,2612.37576v1
+2612.37576v1_paraphrase,development,paraphrase,How can measurements distinguish genuine ferroelectric switching from misleading electrical hysteresis loops?,2612.37576v1,dense,1,,38.34,2612.37576v1; 2612.37475v1
+2612.37576v1_paraphrase,development,paraphrase,How can measurements distinguish genuine ferroelectric switching from misleading electrical hysteresis loops?,2612.37576v1,bm25,1,,0.55,2612.37576v1; 2612.34596v1; 2612.37705v1
+2612.37576v1_paraphrase,development,paraphrase,How can measurements distinguish genuine ferroelectric switching from misleading electrical hysteresis loops?,2612.37576v1,hybrid,1,,38.89,2612.37576v1; 2612.37475v1; 2612.34596v1
+2612.37576v1_paraphrase,development,paraphrase,How can measurements distinguish genuine ferroelectric switching from misleading electrical hysteresis loops?,2612.37576v1,reranked,1,,1304.72,2612.37576v1; 2612.37475v1; 2612.37703v1
+2612.37576v1_paraphrase,development,paraphrase,How can measurements distinguish genuine ferroelectric switching from misleading electrical hysteresis loops?,2612.37576v1,reranked_gated,1,,1304.72,2612.37576v1; 2612.37475v1; 2612.37703v1
+2612.37498v1_paraphrase,test,paraphrase,Explain how the shape of polymer chain length distributions selects different spherical crystal packings.,2612.37498v1,current,1,,123.81,2612.37498v1
+2612.37498v1_paraphrase,test,paraphrase,Explain how the shape of polymer chain length distributions selects different spherical crystal packings.,2612.37498v1,current_bm25_boost,1,,124.61,2612.37498v1
+2612.37498v1_paraphrase,test,paraphrase,Explain how the shape of polymer chain length distributions selects different spherical crystal packings.,2612.37498v1,dense,1,,41.59,2612.37498v1; 2612.37480v1; 2612.37287v1
+2612.37498v1_paraphrase,test,paraphrase,Explain how the shape of polymer chain length distributions selects different spherical crystal packings.,2612.37498v1,bm25,1,,0.8,2612.37498v1; 2612.37703v1; 2612.34406v1
+2612.37498v1_paraphrase,test,paraphrase,Explain how the shape of polymer chain length distributions selects different spherical crystal packings.,2612.37498v1,hybrid,1,,42.39,2612.37498v1; 2612.37287v1; 2612.37703v1
+2612.37498v1_paraphrase,test,paraphrase,Explain how the shape of polymer chain length distributions selects different spherical crystal packings.,2612.37498v1,reranked,1,,2017.49,2612.37498v1; 2612.37287v1; 2612.37703v1
+2612.37498v1_paraphrase,test,paraphrase,Explain how the shape of polymer chain length distributions selects different spherical crystal packings.,2612.37498v1,reranked_gated,1,,2017.49,2612.37498v1; 2612.37287v1; 2612.37703v1
+2612.37475v1_paraphrase,test,paraphrase,Detect opposite directions of ionic rotation through light induced electrical currents in barium titanate.,2612.37475v1,current,1,,231.44,2612.37475v1
+2612.37475v1_paraphrase,test,paraphrase,Detect opposite directions of ionic rotation through light induced electrical currents in barium titanate.,2612.37475v1,current_bm25_boost,1,,232.08,2612.37475v1
+2612.37475v1_paraphrase,test,paraphrase,Detect opposite directions of ionic rotation through light induced electrical currents in barium titanate.,2612.37475v1,dense,1,,36.19,2612.37475v1; 2612.37576v1; 2612.36891v1
+2612.37475v1_paraphrase,test,paraphrase,Detect opposite directions of ionic rotation through light induced electrical currents in barium titanate.,2612.37475v1,bm25,1,,0.64,2612.37475v1; 2612.37450v1; 2612.37747v1
+2612.37475v1_paraphrase,test,paraphrase,Detect opposite directions of ionic rotation through light induced electrical currents in barium titanate.,2612.37475v1,hybrid,1,,36.83,2612.37475v1; 2612.37576v1; 2612.37132v1
+2612.37475v1_paraphrase,test,paraphrase,Detect opposite directions of ionic rotation through light induced electrical currents in barium titanate.,2612.37475v1,reranked,1,,2040.44,2612.37475v1; 2612.37747v1; 2612.36831v1
+2612.37475v1_paraphrase,test,paraphrase,Detect opposite directions of ionic rotation through light induced electrical currents in barium titanate.,2612.37475v1,reranked_gated,1,,2040.44,2612.37475v1; 2612.37747v1; 2612.36831v1
+2612.37301v1_paraphrase,test,paraphrase,Combine stochastic models of the same process to estimate interacting rare event pathways.,2612.37301v1,current,2,,122.2,2612.36675v1; 2612.37301v1; 2612.37668v1
+2612.37301v1_paraphrase,test,paraphrase,Combine stochastic models of the same process to estimate interacting rare event pathways.,2612.37301v1,current_bm25_boost,1,,122.98,2612.37301v1; 2612.36675v1; 2612.37668v1
+2612.37301v1_paraphrase,test,paraphrase,Combine stochastic models of the same process to estimate interacting rare event pathways.,2612.37301v1,dense,2,,41.36,2612.36675v1; 2612.37301v1; 2612.37668v1
+2612.37301v1_paraphrase,test,paraphrase,Combine stochastic models of the same process to estimate interacting rare event pathways.,2612.37301v1,bm25,1,,0.78,2612.37301v1; 2612.36675v1; 2612.37459v1
+2612.37301v1_paraphrase,test,paraphrase,Combine stochastic models of the same process to estimate interacting rare event pathways.,2612.37301v1,hybrid,2,,42.14,2612.36675v1; 2612.37301v1; 2612.37668v1
+2612.37301v1_paraphrase,test,paraphrase,Combine stochastic models of the same process to estimate interacting rare event pathways.,2612.37301v1,reranked,1,,2031.28,2612.37301v1; 2612.36675v1; 2612.34395v1
+2612.37301v1_paraphrase,test,paraphrase,Combine stochastic models of the same process to estimate interacting rare event pathways.,2612.37301v1,reranked_gated,1,,2031.28,2612.37301v1; 2612.36675v1; 2612.34395v1
+2612.37287v1_paraphrase,test,paraphrase,Predict stable intermetallic crystal structures using simple atomic geometry without fitting a learned model.,2612.37287v1,current,1,,130.5,2612.37287v1; 2612.35451v1; 2612.36891v1
+2612.37287v1_paraphrase,test,paraphrase,Predict stable intermetallic crystal structures using simple atomic geometry without fitting a learned model.,2612.37287v1,current_bm25_boost,1,,131.33,2612.37287v1; 2612.36891v1; 2612.35451v1
+2612.37287v1_paraphrase,test,paraphrase,Predict stable intermetallic crystal structures using simple atomic geometry without fitting a learned model.,2612.37287v1,dense,1,,36.77,2612.37287v1; 2612.35451v1; 2612.36891v1
+2612.37287v1_paraphrase,test,paraphrase,Predict stable intermetallic crystal structures using simple atomic geometry without fitting a learned model.,2612.37287v1,bm25,1,,0.83,2612.37287v1; 2612.37159v1; 2612.37480v1
+2612.37287v1_paraphrase,test,paraphrase,Predict stable intermetallic crystal structures using simple atomic geometry without fitting a learned model.,2612.37287v1,hybrid,1,,37.6,2612.37287v1; 2612.36891v1; 2612.35451v1
+2612.37287v1_paraphrase,test,paraphrase,Predict stable intermetallic crystal structures using simple atomic geometry without fitting a learned model.,2612.37287v1,reranked,1,,1832.15,2612.37287v1; 2612.36891v1; 2612.35451v1
+2612.37287v1_paraphrase,test,paraphrase,Predict stable intermetallic crystal structures using simple atomic geometry without fitting a learned model.,2612.37287v1,reranked_gated,1,,1832.15,2612.37287v1; 2612.36891v1; 2612.35451v1
+2612.37625v1_paraphrase,development,paraphrase,Why can the temperature jump across an evaporating droplet interface have either sign?,2612.37625v1,current,1,,235.18,2612.37625v1
+2612.37625v1_paraphrase,development,paraphrase,Why can the temperature jump across an evaporating droplet interface have either sign?,2612.37625v1,current_bm25_boost,1,,235.92,2612.37625v1
+2612.37625v1_paraphrase,development,paraphrase,Why can the temperature jump across an evaporating droplet interface have either sign?,2612.37625v1,dense,1,,40.92,2612.37625v1; 2612.37116v1; 2612.37495v1
+2612.37625v1_paraphrase,development,paraphrase,Why can the temperature jump across an evaporating droplet interface have either sign?,2612.37625v1,bm25,1,,0.74,2612.37625v1; 2612.37614v1; 2612.36854v1
+2612.37625v1_paraphrase,development,paraphrase,Why can the temperature jump across an evaporating droplet interface have either sign?,2612.37625v1,hybrid,1,,41.66,2612.37625v1; 2612.37116v1; 2612.37495v1
+2612.37625v1_paraphrase,development,paraphrase,Why can the temperature jump across an evaporating droplet interface have either sign?,2612.37625v1,reranked,1,,2001.46,2612.37625v1; 2612.37116v1; 2612.37350v1
+2612.37625v1_paraphrase,development,paraphrase,Why can the temperature jump across an evaporating droplet interface have either sign?,2612.37625v1,reranked_gated,1,,2001.46,2612.37625v1; 2612.37116v1; 2612.37350v1
+2612.37495v1_paraphrase,development,paraphrase,Describe how flame front diffusion stabilizes short wavelength disturbances in premixed combustion.,2612.37495v1,current,2,,137.32,2612.37350v1; 2612.37495v1
+2612.37495v1_paraphrase,development,paraphrase,Describe how flame front diffusion stabilizes short wavelength disturbances in premixed combustion.,2612.37495v1,current_bm25_boost,1,,138.09,2612.37495v1; 2612.37350v1
+2612.37495v1_paraphrase,development,paraphrase,Describe how flame front diffusion stabilizes short wavelength disturbances in premixed combustion.,2612.37495v1,dense,2,,39.1,2612.37350v1; 2612.37495v1; 2612.37625v1
+2612.37495v1_paraphrase,development,paraphrase,Describe how flame front diffusion stabilizes short wavelength disturbances in premixed combustion.,2612.37495v1,bm25,1,,0.77,2612.37495v1; 2612.37350v1; 2612.35821v1
+2612.37495v1_paraphrase,development,paraphrase,Describe how flame front diffusion stabilizes short wavelength disturbances in premixed combustion.,2612.37495v1,hybrid,2,,39.86,2612.37350v1; 2612.37495v1; 2612.35821v1
+2612.37495v1_paraphrase,development,paraphrase,Describe how flame front diffusion stabilizes short wavelength disturbances in premixed combustion.,2612.37495v1,reranked,1,,2048.93,2612.37495v1; 2612.37350v1; 2612.37147v1
+2612.37495v1_paraphrase,development,paraphrase,Describe how flame front diffusion stabilizes short wavelength disturbances in premixed combustion.,2612.37495v1,reranked_gated,1,,2048.93,2612.37495v1; 2612.37350v1; 2612.37147v1
+2612.37450v1_paraphrase,development,paraphrase,Explain spontaneously rotating and elongated active droplets with currents along their boundaries.,2612.37450v1,current,1,,131.92,2612.37450v1
+2612.37450v1_paraphrase,development,paraphrase,Explain spontaneously rotating and elongated active droplets with currents along their boundaries.,2612.37450v1,current_bm25_boost,1,,132.85,2612.37450v1
+2612.37450v1_paraphrase,development,paraphrase,Explain spontaneously rotating and elongated active droplets with currents along their boundaries.,2612.37450v1,dense,1,,46.47,2612.37450v1; 2612.34395v1; 2612.37625v1
+2612.37450v1_paraphrase,development,paraphrase,Explain spontaneously rotating and elongated active droplets with currents along their boundaries.,2612.37450v1,bm25,1,,0.93,2612.37450v1; 2612.37210v1; 2612.37576v1
+2612.37450v1_paraphrase,development,paraphrase,Explain spontaneously rotating and elongated active droplets with currents along their boundaries.,2612.37450v1,hybrid,1,,47.41,2612.37450v1; 2612.37116v1; 2612.37625v1
+2612.37450v1_paraphrase,development,paraphrase,Explain spontaneously rotating and elongated active droplets with currents along their boundaries.,2612.37450v1,reranked,1,,1947.15,2612.37450v1; 2612.37210v1; 2612.37495v1
+2612.37450v1_paraphrase,development,paraphrase,Explain spontaneously rotating and elongated active droplets with currents along their boundaries.,2612.37450v1,reranked_gated,1,,1947.15,2612.37450v1; 2612.37210v1; 2612.37495v1
+2612.37401v1_paraphrase,test,paraphrase,Measure the viscous adhesion between a hard sphere and a deformable surface in liquid.,2612.37401v1,current,1,,125.49,2612.37401v1
+2612.37401v1_paraphrase,test,paraphrase,Measure the viscous adhesion between a hard sphere and a deformable surface in liquid.,2612.37401v1,current_bm25_boost,1,,126.15,2612.37401v1
+2612.37401v1_paraphrase,test,paraphrase,Measure the viscous adhesion between a hard sphere and a deformable surface in liquid.,2612.37401v1,dense,1,,49.19,2612.37401v1; 2612.37625v1; 2612.37116v1
+2612.37401v1_paraphrase,test,paraphrase,Measure the viscous adhesion between a hard sphere and a deformable surface in liquid.,2612.37401v1,bm25,1,,0.66,2612.37401v1; 2612.37287v1; 2612.37625v1
+2612.37401v1_paraphrase,test,paraphrase,Measure the viscous adhesion between a hard sphere and a deformable surface in liquid.,2612.37401v1,hybrid,1,,49.86,2612.37401v1; 2612.37625v1; 2612.37450v1
+2612.37401v1_paraphrase,test,paraphrase,Measure the viscous adhesion between a hard sphere and a deformable surface in liquid.,2612.37401v1,reranked,1,,2157.17,2612.37401v1; 2612.37450v1; 2612.37287v1
+2612.37401v1_paraphrase,test,paraphrase,Measure the viscous adhesion between a hard sphere and a deformable surface in liquid.,2612.37401v1,reranked_gated,1,,2157.17,2612.37401v1; 2612.37450v1; 2612.37287v1
+2612.37350v1_paraphrase,test,paraphrase,Correct low frequency combustion sound predictions by changing the density operator in acoustic equations.,2612.37350v1,current,1,,124.65,2612.37350v1
+2612.37350v1_paraphrase,test,paraphrase,Correct low frequency combustion sound predictions by changing the density operator in acoustic equations.,2612.37350v1,current_bm25_boost,1,,125.34,2612.37350v1
+2612.37350v1_paraphrase,test,paraphrase,Correct low frequency combustion sound predictions by changing the density operator in acoustic equations.,2612.37350v1,dense,1,,41.5,2612.37350v1; 2612.36853v1; 2612.36822v1
+2612.37350v1_paraphrase,test,paraphrase,Correct low frequency combustion sound predictions by changing the density operator in acoustic equations.,2612.37350v1,bm25,1,,0.69,2612.37350v1; 2612.36822v1; 2612.37744v1
+2612.37350v1_paraphrase,test,paraphrase,Correct low frequency combustion sound predictions by changing the density operator in acoustic equations.,2612.37350v1,hybrid,1,,42.19,2612.37350v1; 2612.36822v1; 2612.36853v1
+2612.37350v1_paraphrase,test,paraphrase,Correct low frequency combustion sound predictions by changing the density operator in acoustic equations.,2612.37350v1,reranked,1,,1958.34,2612.37350v1; 2612.37705v1; 2612.36822v1
+2612.37350v1_paraphrase,test,paraphrase,Correct low frequency combustion sound predictions by changing the density operator in acoustic equations.,2612.37350v1,reranked_gated,1,,1958.34,2612.37350v1; 2612.37705v1; 2612.36822v1
+2612.37147v1_paraphrase,test,paraphrase,Tune lattice Boltzmann relaxation parameters to reduce directional errors in shear diffusion.,2612.37147v1,current,1,,117.21,2612.37147v1
+2612.37147v1_paraphrase,test,paraphrase,Tune lattice Boltzmann relaxation parameters to reduce directional errors in shear diffusion.,2612.37147v1,current_bm25_boost,1,,117.92,2612.37147v1
+2612.37147v1_paraphrase,test,paraphrase,Tune lattice Boltzmann relaxation parameters to reduce directional errors in shear diffusion.,2612.37147v1,dense,1,,39.65,2612.37147v1; 2612.37678v1; 2612.37116v1
+2612.37147v1_paraphrase,test,paraphrase,Tune lattice Boltzmann relaxation parameters to reduce directional errors in shear diffusion.,2612.37147v1,bm25,1,,0.71,2612.37147v1; 2612.36854v1; 2612.34395v1
+2612.37147v1_paraphrase,test,paraphrase,Tune lattice Boltzmann relaxation parameters to reduce directional errors in shear diffusion.,2612.37147v1,hybrid,1,,40.37,2612.37147v1; 2612.37116v1; 2612.37480v1
+2612.37147v1_paraphrase,test,paraphrase,Tune lattice Boltzmann relaxation parameters to reduce directional errors in shear diffusion.,2612.37147v1,reranked,1,,2143.57,2612.37147v1; 2612.36854v1; 2612.37116v1
+2612.37147v1_paraphrase,test,paraphrase,Tune lattice Boltzmann relaxation parameters to reduce directional errors in shear diffusion.,2612.37147v1,reranked_gated,1,,2143.57,2612.37147v1; 2612.36854v1; 2612.37116v1
+2612.37116v1_paraphrase,test,paraphrase,Model salt crystals forming in pores as liquid evaporates and blocks passages between grains.,2612.37116v1,current,1,,127.79,2612.37116v1
+2612.37116v1_paraphrase,test,paraphrase,Model salt crystals forming in pores as liquid evaporates and blocks passages between grains.,2612.37116v1,current_bm25_boost,1,,128.55,2612.37116v1
+2612.37116v1_paraphrase,test,paraphrase,Model salt crystals forming in pores as liquid evaporates and blocks passages between grains.,2612.37116v1,dense,1,,43.46,2612.37116v1; 2612.37625v1; 2612.37614v1
+2612.37116v1_paraphrase,test,paraphrase,Model salt crystals forming in pores as liquid evaporates and blocks passages between grains.,2612.37116v1,bm25,1,,0.75,2612.37116v1; 2612.37498v1; 2612.36675v1
+2612.37116v1_paraphrase,test,paraphrase,Model salt crystals forming in pores as liquid evaporates and blocks passages between grains.,2612.37116v1,hybrid,1,,44.21,2612.37116v1; 2612.37625v1; 2612.37498v1
+2612.37116v1_paraphrase,test,paraphrase,Model salt crystals forming in pores as liquid evaporates and blocks passages between grains.,2612.37116v1,reranked,1,,2184.15,2612.37116v1; 2612.37625v1; 2612.37287v1
+2612.37116v1_paraphrase,test,paraphrase,Model salt crystals forming in pores as liquid evaporates and blocks passages between grains.,2612.37116v1,reranked_gated,1,,2184.15,2612.37116v1; 2612.37625v1; 2612.37287v1
+2612.37469v1_paraphrase,development,paraphrase,Design a compact silicon component that divides mid infrared light evenly over a wide wavelength range.,2612.37469v1,current,1,,119.61,2612.37469v1; 2612.37159v1
+2612.37469v1_paraphrase,development,paraphrase,Design a compact silicon component that divides mid infrared light evenly over a wide wavelength range.,2612.37469v1,current_bm25_boost,1,,120.63,2612.37469v1; 2612.37159v1
+2612.37469v1_paraphrase,development,paraphrase,Design a compact silicon component that divides mid infrared light evenly over a wide wavelength range.,2612.37469v1,dense,1,,40.4,2612.37469v1; 2612.37159v1; 2612.37340v1
+2612.37469v1_paraphrase,development,paraphrase,Design a compact silicon component that divides mid infrared light evenly over a wide wavelength range.,2612.37469v1,bm25,1,,1.02,2612.37469v1; 2612.37226v1; 2612.37034v1
+2612.37469v1_paraphrase,development,paraphrase,Design a compact silicon component that divides mid infrared light evenly over a wide wavelength range.,2612.37469v1,hybrid,1,,41.42,2612.37469v1; 2612.37034v1; 2612.37614v1
+2612.37469v1_paraphrase,development,paraphrase,Design a compact silicon component that divides mid infrared light evenly over a wide wavelength range.,2612.37469v1,reranked,1,,1966.57,2612.37469v1; 2612.37662v1; 2612.37226v1
+2612.37469v1_paraphrase,development,paraphrase,Design a compact silicon component that divides mid infrared light evenly over a wide wavelength range.,2612.37469v1,reranked_gated,1,,1966.57,2612.37469v1; 2612.37662v1; 2612.37226v1
+2612.37340v1_paraphrase,development,paraphrase,Predict electromagnetic fields near patterned surfaces with less training data by choosing physical boundary padding.,2612.37340v1,current,1,,221.59,2612.37340v1
+2612.37340v1_paraphrase,development,paraphrase,Predict electromagnetic fields near patterned surfaces with less training data by choosing physical boundary padding.,2612.37340v1,current_bm25_boost,1,,222.4,2612.37340v1
+2612.37340v1_paraphrase,development,paraphrase,Predict electromagnetic fields near patterned surfaces with less training data by choosing physical boundary padding.,2612.37340v1,dense,1,,39.56,2612.37340v1; 2612.37159v1; 2612.37705v1
+2612.37340v1_paraphrase,development,paraphrase,Predict electromagnetic fields near patterned surfaces with less training data by choosing physical boundary padding.,2612.37340v1,bm25,1,,0.81,2612.37340v1; 2612.37254v1; 2612.35451v1
+2612.37340v1_paraphrase,development,paraphrase,Predict electromagnetic fields near patterned surfaces with less training data by choosing physical boundary padding.,2612.37340v1,hybrid,1,,40.37,2612.37340v1; 2612.37678v1; 2612.37705v1
+2612.37340v1_paraphrase,development,paraphrase,Predict electromagnetic fields near patterned surfaces with less training data by choosing physical boundary padding.,2612.37340v1,reranked,1,,1936.5,2612.37340v1; 2612.36891v1; 2612.37705v1
+2612.37340v1_paraphrase,development,paraphrase,Predict electromagnetic fields near patterned surfaces with less training data by choosing physical boundary padding.,2612.37340v1,reranked_gated,1,,1936.5,2612.37340v1; 2612.36891v1; 2612.37705v1
+2612.37159v1_paraphrase,development,paraphrase,Use a geometric discrete formulation of Maxwell equations to calculate modes of a cylindrical optical grating.,2612.37159v1,current,1,,141.6,2612.37159v1
+2612.37159v1_paraphrase,development,paraphrase,Use a geometric discrete formulation of Maxwell equations to calculate modes of a cylindrical optical grating.,2612.37159v1,current_bm25_boost,1,,142.21,2612.37159v1
+2612.37159v1_paraphrase,development,paraphrase,Use a geometric discrete formulation of Maxwell equations to calculate modes of a cylindrical optical grating.,2612.37159v1,dense,1,,42.33,2612.37159v1; 2612.37134v1; 2612.37340v1
+2612.37159v1_paraphrase,development,paraphrase,Use a geometric discrete formulation of Maxwell equations to calculate modes of a cylindrical optical grating.,2612.37159v1,bm25,1,,0.62,2612.37159v1; 2612.37350v1; 2612.37197v1
+2612.37159v1_paraphrase,development,paraphrase,Use a geometric discrete formulation of Maxwell equations to calculate modes of a cylindrical optical grating.,2612.37159v1,hybrid,1,,42.95,2612.37159v1; 2612.37034v1; 2612.37475v1
+2612.37159v1_paraphrase,development,paraphrase,Use a geometric discrete formulation of Maxwell equations to calculate modes of a cylindrical optical grating.,2612.37159v1,reranked,1,,2064.42,2612.37159v1; 2612.37197v1; 2612.37350v1
+2612.37159v1_paraphrase,development,paraphrase,Use a geometric discrete formulation of Maxwell equations to calculate modes of a cylindrical optical grating.,2612.37159v1,reranked_gated,1,,2064.42,2612.37159v1; 2612.37197v1; 2612.37350v1
+2612.37138v1_paraphrase,test,paraphrase,Connect loss of quantum coherence and thermal electromagnetic forces to information stored in the environment.,2612.37138v1,current,1,,118.78,2612.37138v1
+2612.37138v1_paraphrase,test,paraphrase,Connect loss of quantum coherence and thermal electromagnetic forces to information stored in the environment.,2612.37138v1,current_bm25_boost,1,,119.44,2612.37138v1
+2612.37138v1_paraphrase,test,paraphrase,Connect loss of quantum coherence and thermal electromagnetic forces to information stored in the environment.,2612.37138v1,dense,1,,45.63,2612.37138v1; 2612.37608v1; 2612.37034v1
+2612.37138v1_paraphrase,test,paraphrase,Connect loss of quantum coherence and thermal electromagnetic forces to information stored in the environment.,2612.37138v1,bm25,1,,0.66,2612.37138v1; 2612.37340v1; 2612.37608v1
+2612.37138v1_paraphrase,test,paraphrase,Connect loss of quantum coherence and thermal electromagnetic forces to information stored in the environment.,2612.37138v1,hybrid,1,,46.29,2612.37138v1; 2612.37608v1; 2612.37340v1
+2612.37138v1_paraphrase,test,paraphrase,Connect loss of quantum coherence and thermal electromagnetic forces to information stored in the environment.,2612.37138v1,reranked,1,,1805.59,2612.37138v1; 2612.37608v1; 2612.36891v1
+2612.37138v1_paraphrase,test,paraphrase,Connect loss of quantum coherence and thermal electromagnetic forces to information stored in the environment.,2612.37138v1,reranked_gated,1,,1805.59,2612.37138v1; 2612.37608v1; 2612.36891v1
+2612.37134v1_paraphrase,test,paraphrase,Learn the blur of a confocal microscope using the wave equation and use it to deconvolve images.,2612.37134v1,current,1,,139.39,2612.37134v1
+2612.37134v1_paraphrase,test,paraphrase,Learn the blur of a confocal microscope using the wave equation and use it to deconvolve images.,2612.37134v1,current_bm25_boost,1,,139.91,2612.37134v1
+2612.37134v1_paraphrase,test,paraphrase,Learn the blur of a confocal microscope using the wave equation and use it to deconvolve images.,2612.37134v1,dense,1,,42.47,2612.37134v1; 2612.37340v1; 2612.37699v1
+2612.37134v1_paraphrase,test,paraphrase,Learn the blur of a confocal microscope using the wave equation and use it to deconvolve images.,2612.37134v1,bm25,1,,0.52,2612.37134v1; 2612.36854v1; 2612.36822v1
+2612.37134v1_paraphrase,test,paraphrase,Learn the blur of a confocal microscope using the wave equation and use it to deconvolve images.,2612.37134v1,hybrid,1,,42.99,2612.37134v1; 2612.36822v1; 2612.37340v1
+2612.37134v1_paraphrase,test,paraphrase,Learn the blur of a confocal microscope using the wave equation and use it to deconvolve images.,2612.37134v1,reranked,1,,2070.31,2612.37134v1; 2612.37662v1; 2612.36854v1
+2612.37134v1_paraphrase,test,paraphrase,Learn the blur of a confocal microscope using the wave equation and use it to deconvolve images.,2612.37134v1,reranked_gated,1,,2070.31,2612.37134v1; 2612.37662v1; 2612.36854v1
+2612.37132v1_paraphrase,test,paraphrase,Suppress noise in molecular Raman measurements by correlating Stokes and anti Stokes photon pairs.,2612.37132v1,current,1,,125.89,2612.37132v1
+2612.37132v1_paraphrase,test,paraphrase,Suppress noise in molecular Raman measurements by correlating Stokes and anti Stokes photon pairs.,2612.37132v1,current_bm25_boost,1,,126.68,2612.37132v1
+2612.37132v1_paraphrase,test,paraphrase,Suppress noise in molecular Raman measurements by correlating Stokes and anti Stokes photon pairs.,2612.37132v1,dense,1,,41.32,2612.37132v1; 2612.37197v1; 2612.37138v1
+2612.37132v1_paraphrase,test,paraphrase,Suppress noise in molecular Raman measurements by correlating Stokes and anti Stokes photon pairs.,2612.37132v1,bm25,1,,0.79,2612.37132v1; 2612.37197v1; 2612.34596v1
+2612.37132v1_paraphrase,test,paraphrase,Suppress noise in molecular Raman measurements by correlating Stokes and anti Stokes photon pairs.,2612.37132v1,hybrid,1,,42.11,2612.37132v1; 2612.37197v1; 2612.37662v1
+2612.37132v1_paraphrase,test,paraphrase,Suppress noise in molecular Raman measurements by correlating Stokes and anti Stokes photon pairs.,2612.37132v1,reranked,1,,2137.33,2612.37132v1; 2612.37197v1; 2612.37662v1
+2612.37132v1_paraphrase,test,paraphrase,Suppress noise in molecular Raman measurements by correlating Stokes and anti Stokes photon pairs.,2612.37132v1,reranked_gated,1,,2137.33,2612.37132v1; 2612.37197v1; 2612.37662v1
+2612.37034v1_paraphrase,test,paraphrase,Reverse topological charge in optical energy flow by combining structured light and spin orbit interaction.,2612.37034v1,current,1,,139.05,2612.37034v1
+2612.37034v1_paraphrase,test,paraphrase,Reverse topological charge in optical energy flow by combining structured light and spin orbit interaction.,2612.37034v1,current_bm25_boost,1,,139.7,2612.37034v1
+2612.37034v1_paraphrase,test,paraphrase,Reverse topological charge in optical energy flow by combining structured light and spin orbit interaction.,2612.37034v1,dense,1,,40.21,2612.37034v1; 2612.37475v1; 2612.37226v1
+2612.37034v1_paraphrase,test,paraphrase,Reverse topological charge in optical energy flow by combining structured light and spin orbit interaction.,2612.37034v1,bm25,1,,0.66,2612.37034v1; 2612.37132v1; 2612.37301v1
+2612.37034v1_paraphrase,test,paraphrase,Reverse topological charge in optical energy flow by combining structured light and spin orbit interaction.,2612.37034v1,hybrid,1,,40.87,2612.37034v1; 2612.37475v1; 2612.37226v1
+2612.37034v1_paraphrase,test,paraphrase,Reverse topological charge in optical energy flow by combining structured light and spin orbit interaction.,2612.37034v1,reranked,1,,1992.85,2612.37034v1; 2612.37475v1; 2612.36891v1
+2612.37034v1_paraphrase,test,paraphrase,Reverse topological charge in optical energy flow by combining structured light and spin orbit interaction.,2612.37034v1,reranked_gated,1,,1992.85,2612.37034v1; 2612.37475v1; 2612.36891v1
+2612.37721v1_paraphrase,development,paraphrase,Assess a pig uterus preparation for realistic surgical fibroid removal training and instrument evaluation.,2612.37721v1,current,1,,217.58,2612.37721v1
+2612.37721v1_paraphrase,development,paraphrase,Assess a pig uterus preparation for realistic surgical fibroid removal training and instrument evaluation.,2612.37721v1,current_bm25_boost,1,,218.25,2612.37721v1
+2612.37721v1_paraphrase,development,paraphrase,Assess a pig uterus preparation for realistic surgical fibroid removal training and instrument evaluation.,2612.37721v1,dense,1,,46.98,2612.37721v1; 2612.37371v1; 2612.36212v1
+2612.37721v1_paraphrase,development,paraphrase,Assess a pig uterus preparation for realistic surgical fibroid removal training and instrument evaluation.,2612.37721v1,bm25,1,,0.67,2612.37721v1; 2612.37662v1; 2612.33788v1
+2612.37721v1_paraphrase,development,paraphrase,Assess a pig uterus preparation for realistic surgical fibroid removal training and instrument evaluation.,2612.37721v1,hybrid,1,,47.65,2612.37721v1; 2612.37371v1; 2612.37134v1
+2612.37721v1_paraphrase,development,paraphrase,Assess a pig uterus preparation for realistic surgical fibroid removal training and instrument evaluation.,2612.37721v1,reranked,1,,2262.64,2612.37721v1; 2612.36212v1; 2612.37371v1
+2612.37721v1_paraphrase,development,paraphrase,Assess a pig uterus preparation for realistic surgical fibroid removal training and instrument evaluation.,2612.37721v1,reranked_gated,1,,2262.64,2612.37721v1; 2612.36212v1; 2612.37371v1
+2612.37702v1_paraphrase,development,paraphrase,Obtain three dimensional images of a mouse heart without implanted electrocardiogram timing needles.,2612.37702v1,current,1,,131.6,2612.37702v1
+2612.37702v1_paraphrase,development,paraphrase,Obtain three dimensional images of a mouse heart without implanted electrocardiogram timing needles.,2612.37702v1,current_bm25_boost,1,,132.24,2612.37702v1
+2612.37702v1_paraphrase,development,paraphrase,Obtain three dimensional images of a mouse heart without implanted electrocardiogram timing needles.,2612.37702v1,dense,1,,45.71,2612.37702v1; 2612.37371v1; 2612.37565v1
+2612.37702v1_paraphrase,development,paraphrase,Obtain three dimensional images of a mouse heart without implanted electrocardiogram timing needles.,2612.37702v1,bm25,4,,0.64,2612.36164v1; 2612.37134v1; 2612.37695v1
+2612.37702v1_paraphrase,development,paraphrase,Obtain three dimensional images of a mouse heart without implanted electrocardiogram timing needles.,2612.37702v1,hybrid,1,,46.35,2612.37702v1; 2612.37134v1; 2612.36164v1
+2612.37702v1_paraphrase,development,paraphrase,Obtain three dimensional images of a mouse heart without implanted electrocardiogram timing needles.,2612.37702v1,reranked,1,,2094.7,2612.37702v1; 2612.37371v1; 2612.36164v1
+2612.37702v1_paraphrase,development,paraphrase,Obtain three dimensional images of a mouse heart without implanted electrocardiogram timing needles.,2612.37702v1,reranked_gated,1,,2094.7,2612.37702v1; 2612.37371v1; 2612.36164v1
+2612.37565v1_paraphrase,development,paraphrase,Apply a pretrained brain tumor segmentation network directly to scans with thick slices without resampling.,2612.37565v1,current,1,,119.16,2612.37565v1
+2612.37565v1_paraphrase,development,paraphrase,Apply a pretrained brain tumor segmentation network directly to scans with thick slices without resampling.,2612.37565v1,current_bm25_boost,1,,119.99,2612.37565v1
+2612.37565v1_paraphrase,development,paraphrase,Apply a pretrained brain tumor segmentation network directly to scans with thick slices without resampling.,2612.37565v1,dense,1,,41.37,2612.37565v1; 2612.37705v1; 2612.37697v1
+2612.37565v1_paraphrase,development,paraphrase,Apply a pretrained brain tumor segmentation network directly to scans with thick slices without resampling.,2612.37565v1,bm25,1,,0.83,2612.37565v1; 2612.33788v1; 2612.37204v1
+2612.37565v1_paraphrase,development,paraphrase,Apply a pretrained brain tumor segmentation network directly to scans with thick slices without resampling.,2612.37565v1,hybrid,1,,42.2,2612.37565v1; 2612.37204v1; 2612.36212v1
+2612.37565v1_paraphrase,development,paraphrase,Apply a pretrained brain tumor segmentation network directly to scans with thick slices without resampling.,2612.37565v1,reranked,1,,2209.61,2612.37565v1; 2612.37744v1; 2612.33788v1
+2612.37565v1_paraphrase,development,paraphrase,Apply a pretrained brain tumor segmentation network directly to scans with thick slices without resampling.,2612.37565v1,reranked_gated,1,,2209.61,2612.37565v1; 2612.37744v1; 2612.33788v1
+2612.37197v1_paraphrase,test,paraphrase,Quantify bias in dark field X ray measurements when fringe visibility approaches the noise level.,2612.37197v1,current,1,,119.33,2612.37197v1
+2612.37197v1_paraphrase,test,paraphrase,Quantify bias in dark field X ray measurements when fringe visibility approaches the noise level.,2612.37197v1,current_bm25_boost,1,,120.11,2612.37197v1
+2612.37197v1_paraphrase,test,paraphrase,Quantify bias in dark field X ray measurements when fringe visibility approaches the noise level.,2612.37197v1,dense,1,,41.52,2612.37197v1; 2612.37662v1; 2612.37733v1
+2612.37197v1_paraphrase,test,paraphrase,Quantify bias in dark field X ray measurements when fringe visibility approaches the noise level.,2612.37197v1,bm25,1,,0.78,2612.37197v1; 2612.37401v1; 2612.37596v1
+2612.37197v1_paraphrase,test,paraphrase,Quantify bias in dark field X ray measurements when fringe visibility approaches the noise level.,2612.37197v1,hybrid,1,,42.31,2612.37197v1; 2612.37662v1; 2612.37614v1
+2612.37197v1_paraphrase,test,paraphrase,Quantify bias in dark field X ray measurements when fringe visibility approaches the noise level.,2612.37197v1,reranked,1,,2170.79,2612.37197v1; 2612.37371v1; 2612.37350v1
+2612.37197v1_paraphrase,test,paraphrase,Quantify bias in dark field X ray measurements when fringe visibility approaches the noise level.,2612.37197v1,reranked_gated,1,,2170.79,2612.37197v1; 2612.37371v1; 2612.37350v1
+2612.36520v1_paraphrase,test,paraphrase,Simulate cellular DNA damage from boron neutron capture irradiation for a proposed accelerator facility.,2612.36520v1,current,1,,127.95,2612.36520v1
+2612.36520v1_paraphrase,test,paraphrase,Simulate cellular DNA damage from boron neutron capture irradiation for a proposed accelerator facility.,2612.36520v1,current_bm25_boost,1,,128.45,2612.36520v1
+2612.36520v1_paraphrase,test,paraphrase,Simulate cellular DNA damage from boron neutron capture irradiation for a proposed accelerator facility.,2612.36520v1,dense,1,,37.06,2612.36520v1; 2612.36831v1; 2612.37614v1
+2612.36520v1_paraphrase,test,paraphrase,Simulate cellular DNA damage from boron neutron capture irradiation for a proposed accelerator facility.,2612.36520v1,bm25,1,,0.5,2612.36520v1; 2612.37523v1; 2612.33788v1
+2612.36520v1_paraphrase,test,paraphrase,Simulate cellular DNA damage from boron neutron capture irradiation for a proposed accelerator facility.,2612.36520v1,hybrid,1,,37.56,2612.36520v1; 2612.36831v1; 2612.37523v1
+2612.36520v1_paraphrase,test,paraphrase,Simulate cellular DNA damage from boron neutron capture irradiation for a proposed accelerator facility.,2612.36520v1,reranked,1,,2113.53,2612.36520v1; 2612.37523v1; 2612.37662v1
+2612.36520v1_paraphrase,test,paraphrase,Simulate cellular DNA damage from boron neutron capture irradiation for a proposed accelerator facility.,2612.36520v1,reranked_gated,1,,2113.53,2612.36520v1; 2612.37523v1; 2612.37662v1
+2612.36212v1_paraphrase,test,paraphrase,Match surface thermal hotspots to blood vessels on angiography images when planning a tissue flap.,2612.36212v1,current,1,,214.2,2612.36212v1
+2612.36212v1_paraphrase,test,paraphrase,Match surface thermal hotspots to blood vessels on angiography images when planning a tissue flap.,2612.36212v1,current_bm25_boost,1,,214.75,2612.36212v1
+2612.36212v1_paraphrase,test,paraphrase,Match surface thermal hotspots to blood vessels on angiography images when planning a tissue flap.,2612.36212v1,dense,1,,46.26,2612.36212v1; 2612.37371v1; 2612.37702v1
+2612.36212v1_paraphrase,test,paraphrase,Match surface thermal hotspots to blood vessels on angiography images when planning a tissue flap.,2612.36212v1,bm25,1,,0.55,2612.36212v1; 2612.37702v1; 2612.37721v1
+2612.36212v1_paraphrase,test,paraphrase,Match surface thermal hotspots to blood vessels on angiography images when planning a tissue flap.,2612.36212v1,hybrid,1,,46.81,2612.36212v1; 2612.37702v1; 2612.37371v1
+2612.36212v1_paraphrase,test,paraphrase,Match surface thermal hotspots to blood vessels on angiography images when planning a tissue flap.,2612.36212v1,reranked,1,,1893.27,2612.36212v1; 2612.37702v1; 2612.37371v1
+2612.36212v1_paraphrase,test,paraphrase,Match surface thermal hotspots to blood vessels on angiography images when planning a tissue flap.,2612.36212v1,reranked_gated,1,,1893.27,2612.36212v1; 2612.37702v1; 2612.37371v1
+2612.36164v1_paraphrase,test,paraphrase,Estimate radio frequency power received by a buried medical antenna while accounting for tissue depth.,2612.36164v1,current,1,,148.0,2612.36164v1
+2612.36164v1_paraphrase,test,paraphrase,Estimate radio frequency power received by a buried medical antenna while accounting for tissue depth.,2612.36164v1,current_bm25_boost,1,,148.97,2612.36164v1
+2612.36164v1_paraphrase,test,paraphrase,Estimate radio frequency power received by a buried medical antenna while accounting for tissue depth.,2612.36164v1,dense,1,,43.9,2612.36164v1; 2612.37699v1; 2612.37705v1
+2612.36164v1_paraphrase,test,paraphrase,Estimate radio frequency power received by a buried medical antenna while accounting for tissue depth.,2612.36164v1,bm25,1,,0.97,2612.36164v1; 2612.37721v1; 2612.37705v1
+2612.36164v1_paraphrase,test,paraphrase,Estimate radio frequency power received by a buried medical antenna while accounting for tissue depth.,2612.36164v1,hybrid,1,,44.87,2612.36164v1; 2612.37705v1; 2612.37256v1
+2612.36164v1_paraphrase,test,paraphrase,Estimate radio frequency power received by a buried medical antenna while accounting for tissue depth.,2612.36164v1,reranked,1,,2172.26,2612.36164v1; 2612.37371v1; 2612.37705v1
+2612.36164v1_paraphrase,test,paraphrase,Estimate radio frequency power received by a buried medical antenna while accounting for tissue depth.,2612.36164v1,reranked_gated,1,,2172.26,2612.36164v1; 2612.37371v1; 2612.37705v1
+2612.37634v1_paraphrase,development,paraphrase,Simulate how embodied agents develop simple communication using emotional motivation and associative memories.,2612.37634v1,current,1,,119.41,2612.37634v1
+2612.37634v1_paraphrase,development,paraphrase,Simulate how embodied agents develop simple communication using emotional motivation and associative memories.,2612.37634v1,current_bm25_boost,1,,120.02,2612.37634v1
+2612.37634v1_paraphrase,development,paraphrase,Simulate how embodied agents develop simple communication using emotional motivation and associative memories.,2612.37634v1,dense,1,,47.82,2612.37634v1; 2612.36894v1; 2612.37466v1
+2612.37634v1_paraphrase,development,paraphrase,Simulate how embodied agents develop simple communication using emotional motivation and associative memories.,2612.37634v1,bm25,1,,0.61,2612.37634v1; 2612.30728v1; 2612.37367v1
+2612.37634v1_paraphrase,development,paraphrase,Simulate how embodied agents develop simple communication using emotional motivation and associative memories.,2612.37634v1,hybrid,1,,48.43,2612.37634v1; 2612.30728v1; 2612.36894v1
+2612.37634v1_paraphrase,development,paraphrase,Simulate how embodied agents develop simple communication using emotional motivation and associative memories.,2612.37634v1,reranked,1,,2012.35,2612.37634v1; 2612.30728v1; 2612.37697v1
+2612.37634v1_paraphrase,development,paraphrase,Simulate how embodied agents develop simple communication using emotional motivation and associative memories.,2612.37634v1,reranked_gated,1,,2012.35,2612.37634v1; 2612.30728v1; 2612.37697v1
+2612.37608v1_paraphrase,development,paraphrase,Design an experimental witness that distinguishes classical from quantum information integration in neural systems.,2612.37608v1,current,1,,124.48,2612.37608v1
+2612.37608v1_paraphrase,development,paraphrase,Design an experimental witness that distinguishes classical from quantum information integration in neural systems.,2612.37608v1,current_bm25_boost,1,,125.37,2612.37608v1
+2612.37608v1_paraphrase,development,paraphrase,Design an experimental witness that distinguishes classical from quantum information integration in neural systems.,2612.37608v1,dense,1,,38.63,2612.37608v1; 2612.37138v1; 2612.36854v1
+2612.37608v1_paraphrase,development,paraphrase,Design an experimental witness that distinguishes classical from quantum information integration in neural systems.,2612.37608v1,bm25,1,,0.88,2612.37608v1; 2612.37138v1; 2612.36894v1
+2612.37608v1_paraphrase,development,paraphrase,Design an experimental witness that distinguishes classical from quantum information integration in neural systems.,2612.37608v1,hybrid,1,,39.51,2612.37608v1; 2612.37138v1; 2612.36894v1
+2612.37608v1_paraphrase,development,paraphrase,Design an experimental witness that distinguishes classical from quantum information integration in neural systems.,2612.37608v1,reranked,1,,2012.74,2612.37608v1; 2612.37138v1; 2612.36894v1
+2612.37608v1_paraphrase,development,paraphrase,Design an experimental witness that distinguishes classical from quantum information integration in neural systems.,2612.37608v1,reranked_gated,1,,2012.74,2612.37608v1; 2612.37138v1; 2612.36894v1
+2612.37466v1_paraphrase,development,paraphrase,"Separate the roles of plasticity, dynamical stability and criticality in a system's capacity to change.",2612.37466v1,current,1,,133.41,2612.37466v1
+2612.37466v1_paraphrase,development,paraphrase,"Separate the roles of plasticity, dynamical stability and criticality in a system's capacity to change.",2612.37466v1,current_bm25_boost,1,,134.09,2612.37466v1
+2612.37466v1_paraphrase,development,paraphrase,"Separate the roles of plasticity, dynamical stability and criticality in a system's capacity to change.",2612.37466v1,dense,1,,47.97,2612.37466v1; 2612.37413v1; 2612.30728v1
+2612.37466v1_paraphrase,development,paraphrase,"Separate the roles of plasticity, dynamical stability and criticality in a system's capacity to change.",2612.37466v1,bm25,1,,0.68,2612.37466v1; 2612.37413v1; 2612.35282v1
+2612.37466v1_paraphrase,development,paraphrase,"Separate the roles of plasticity, dynamical stability and criticality in a system's capacity to change.",2612.37466v1,hybrid,1,,48.66,2612.37466v1; 2612.37413v1; 2612.37634v1
+2612.37466v1_paraphrase,development,paraphrase,"Separate the roles of plasticity, dynamical stability and criticality in a system's capacity to change.",2612.37466v1,reranked,1,,2202.65,2612.37466v1; 2612.37413v1; 2612.37634v1
+2612.37466v1_paraphrase,development,paraphrase,"Separate the roles of plasticity, dynamical stability and criticality in a system's capacity to change.",2612.37466v1,reranked_gated,1,,2202.65,2612.37466v1; 2612.37413v1; 2612.37634v1
+2612.37413v1_paraphrase,test,paraphrase,Explain how weakened coupling can create internal alternatives while a collective state remains stable.,2612.37413v1,current,2,,131.92,2612.37466v1; 2612.37413v1
+2612.37413v1_paraphrase,test,paraphrase,Explain how weakened coupling can create internal alternatives while a collective state remains stable.,2612.37413v1,current_bm25_boost,1,,132.78,2612.37413v1; 2612.37466v1
+2612.37413v1_paraphrase,test,paraphrase,Explain how weakened coupling can create internal alternatives while a collective state remains stable.,2612.37413v1,dense,2,,50.97,2612.37466v1; 2612.37413v1; 2612.35282v1
+2612.37413v1_paraphrase,test,paraphrase,Explain how weakened coupling can create internal alternatives while a collective state remains stable.,2612.37413v1,bm25,1,,0.86,2612.37413v1; 2612.37466v1; 2612.37287v1
+2612.37413v1_paraphrase,test,paraphrase,Explain how weakened coupling can create internal alternatives while a collective state remains stable.,2612.37413v1,hybrid,1,,51.84,2612.37413v1; 2612.37466v1; 2612.35282v1
+2612.37413v1_paraphrase,test,paraphrase,Explain how weakened coupling can create internal alternatives while a collective state remains stable.,2612.37413v1,reranked,1,,1811.98,2612.37413v1; 2612.37466v1; 2612.37147v1
+2612.37413v1_paraphrase,test,paraphrase,Explain how weakened coupling can create internal alternatives while a collective state remains stable.,2612.37413v1,reranked_gated,1,,1811.98,2612.37413v1; 2612.37466v1; 2612.37147v1
+2612.37392v1_paraphrase,test,paraphrase,Measure how the uncertainty of English characters decreases as language models observe longer contexts.,2612.37392v1,current,1,,121.57,2612.37392v1
+2612.37392v1_paraphrase,test,paraphrase,Measure how the uncertainty of English characters decreases as language models observe longer contexts.,2612.37392v1,current_bm25_boost,1,,122.75,2612.37392v1
+2612.37392v1_paraphrase,test,paraphrase,Measure how the uncertainty of English characters decreases as language models observe longer contexts.,2612.37392v1,dense,1,,49.63,2612.37392v1; 2612.37709v1; 2612.29391v1
+2612.37392v1_paraphrase,test,paraphrase,Measure how the uncertainty of English characters decreases as language models observe longer contexts.,2612.37392v1,bm25,1,,1.19,2612.37392v1; 2612.29391v1; 2612.37401v1
+2612.37392v1_paraphrase,test,paraphrase,Measure how the uncertainty of English characters decreases as language models observe longer contexts.,2612.37392v1,hybrid,1,,50.82,2612.37392v1; 2612.29391v1; 2612.37634v1
+2612.37392v1_paraphrase,test,paraphrase,Measure how the uncertainty of English characters decreases as language models observe longer contexts.,2612.37392v1,reranked,1,,2413.5,2612.37392v1; 2612.37634v1; 2612.29391v1
+2612.37392v1_paraphrase,test,paraphrase,Measure how the uncertainty of English characters decreases as language models observe longer contexts.,2612.37392v1,reranked_gated,1,,2413.5,2612.37392v1; 2612.37634v1; 2612.29391v1
+2612.37204v1_paraphrase,test,paraphrase,Compare brain representations of food after fasting and social interaction after isolation.,2612.37204v1,current,1,,118.57,2612.37204v1
+2612.37204v1_paraphrase,test,paraphrase,Compare brain representations of food after fasting and social interaction after isolation.,2612.37204v1,current_bm25_boost,1,,119.14,2612.37204v1
+2612.37204v1_paraphrase,test,paraphrase,Compare brain representations of food after fasting and social interaction after isolation.,2612.37204v1,dense,1,,36.11,2612.37204v1; 2612.36675v1; 2612.37466v1
+2612.37204v1_paraphrase,test,paraphrase,Compare brain representations of food after fasting and social interaction after isolation.,2612.37204v1,bm25,1,,0.57,2612.37204v1; 2612.37565v1; 2612.36171v1
+2612.37204v1_paraphrase,test,paraphrase,Compare brain representations of food after fasting and social interaction after isolation.,2612.37204v1,hybrid,1,,36.68,2612.37204v1; 2612.37565v1; 2612.37697v1
+2612.37204v1_paraphrase,test,paraphrase,Compare brain representations of food after fasting and social interaction after isolation.,2612.37204v1,reranked,1,,1966.92,2612.37204v1; 2612.36894v1; 2612.37596v1
+2612.37204v1_paraphrase,test,paraphrase,Compare brain representations of food after fasting and social interaction after isolation.,2612.37204v1,reranked_gated,1,,1966.92,2612.37204v1; 2612.36894v1; 2612.37596v1
+2612.36894v1_paraphrase,test,paraphrase,Explain how a worm's sensory neurons encode chemical identity and intensity with distributed responses.,2612.36894v1,current,1,,210.5,2612.36894v1
+2612.36894v1_paraphrase,test,paraphrase,Explain how a worm's sensory neurons encode chemical identity and intensity with distributed responses.,2612.36894v1,current_bm25_boost,1,,211.1,2612.36894v1
+2612.36894v1_paraphrase,test,paraphrase,Explain how a worm's sensory neurons encode chemical identity and intensity with distributed responses.,2612.36894v1,dense,1,,42.05,2612.36894v1; 2612.37634v1; 2612.35451v1
+2612.36894v1_paraphrase,test,paraphrase,Explain how a worm's sensory neurons encode chemical identity and intensity with distributed responses.,2612.36894v1,bm25,1,,0.6,2612.36894v1; 2612.32021v1; 2612.37608v1
+2612.36894v1_paraphrase,test,paraphrase,Explain how a worm's sensory neurons encode chemical identity and intensity with distributed responses.,2612.36894v1,hybrid,1,,42.66,2612.36894v1; 2612.37608v1; 2612.37634v1
+2612.36894v1_paraphrase,test,paraphrase,Explain how a worm's sensory neurons encode chemical identity and intensity with distributed responses.,2612.36894v1,reranked,1,,1985.01,2612.36894v1; 2612.37204v1; 2612.37608v1
+2612.36894v1_paraphrase,test,paraphrase,Explain how a worm's sensory neurons encode chemical identity and intensity with distributed responses.,2612.36894v1,reranked_gated,1,,1985.01,2612.36894v1; 2612.37204v1; 2612.37608v1
+2612.37596v1_paraphrase,development,paraphrase,Why do epidemic models become biased when contact matrices ignore individual differences within age groups?,2612.37596v1,current,1,,112.32,2612.37596v1
+2612.37596v1_paraphrase,development,paraphrase,Why do epidemic models become biased when contact matrices ignore individual differences within age groups?,2612.37596v1,current_bm25_boost,1,,113.11,2612.37596v1
+2612.37596v1_paraphrase,development,paraphrase,Why do epidemic models become biased when contact matrices ignore individual differences within age groups?,2612.37596v1,dense,1,,46.11,2612.37596v1; 2612.37718v1; 2612.36968v1
+2612.37596v1_paraphrase,development,paraphrase,Why do epidemic models become biased when contact matrices ignore individual differences within age groups?,2612.37596v1,bm25,1,,0.79,2612.37596v1; 2612.37718v1; 2612.37116v1
+2612.37596v1_paraphrase,development,paraphrase,Why do epidemic models become biased when contact matrices ignore individual differences within age groups?,2612.37596v1,hybrid,1,,46.9,2612.37596v1; 2612.37718v1; 2612.36968v1
+2612.37596v1_paraphrase,development,paraphrase,Why do epidemic models become biased when contact matrices ignore individual differences within age groups?,2612.37596v1,reranked,1,,2013.9,2612.37596v1; 2612.37668v1; 2612.37718v1
+2612.37596v1_paraphrase,development,paraphrase,Why do epidemic models become biased when contact matrices ignore individual differences within age groups?,2612.37596v1,reranked_gated,1,,2013.9,2612.37596v1; 2612.37668v1; 2612.37718v1
+2612.37104v1_paraphrase,development,paraphrase,Determine how many chemical mediators are needed to sustain mutually dependent microbial strains.,2612.37104v1,current,1,,122.14,2612.37104v1
+2612.37104v1_paraphrase,development,paraphrase,Determine how many chemical mediators are needed to sustain mutually dependent microbial strains.,2612.37104v1,current_bm25_boost,1,,122.79,2612.37104v1
+2612.37104v1_paraphrase,development,paraphrase,Determine how many chemical mediators are needed to sustain mutually dependent microbial strains.,2612.37104v1,dense,1,,37.12,2612.37104v1; 2612.36894v1; 2612.33788v1
+2612.37104v1_paraphrase,development,paraphrase,Determine how many chemical mediators are needed to sustain mutually dependent microbial strains.,2612.37104v1,bm25,1,,0.65,2612.37104v1; 2612.37608v1; 2612.36854v1
+2612.37104v1_paraphrase,development,paraphrase,Determine how many chemical mediators are needed to sustain mutually dependent microbial strains.,2612.37104v1,hybrid,1,,37.77,2612.37104v1; 2612.36853v1; 2612.37608v1
+2612.37104v1_paraphrase,development,paraphrase,Determine how many chemical mediators are needed to sustain mutually dependent microbial strains.,2612.37104v1,reranked,1,,1903.21,2612.37104v1; 2612.36894v1; 2612.36853v1
+2612.37104v1_paraphrase,development,paraphrase,Determine how many chemical mediators are needed to sustain mutually dependent microbial strains.,2612.37104v1,reranked_gated,1,,1903.21,2612.37104v1; 2612.36894v1; 2612.36853v1
+2612.35821v1_paraphrase,development,paraphrase,Study traveling population patterns using a competition kernel with three localized interactions.,2612.35821v1,current,1,,30.23,2612.35821v1; 2612.37596v1; 2612.35282v1
+2612.35821v1_paraphrase,development,paraphrase,Study traveling population patterns using a competition kernel with three localized interactions.,2612.35821v1,current_bm25_boost,1,,31.04,2612.35821v1; 2612.35282v1; 2612.36675v1
+2612.35821v1_paraphrase,development,paraphrase,Study traveling population patterns using a competition kernel with three localized interactions.,2612.35821v1,dense,1,,39.01,2612.35821v1; 2612.37596v1; 2612.35282v1
+2612.35821v1_paraphrase,development,paraphrase,Study traveling population patterns using a competition kernel with three localized interactions.,2612.35821v1,bm25,1,,0.81,2612.35821v1; 2612.37678v1; 2612.37718v1
+2612.35821v1_paraphrase,development,paraphrase,Study traveling population patterns using a competition kernel with three localized interactions.,2612.35821v1,hybrid,1,,39.81,2612.35821v1; 2612.35282v1; 2612.37678v1
+2612.35821v1_paraphrase,development,paraphrase,Study traveling population patterns using a competition kernel with three localized interactions.,2612.35821v1,reranked,1,,2352.11,2612.35821v1; 2612.37678v1; 2612.37650v1
+2612.35821v1_paraphrase,development,paraphrase,Study traveling population patterns using a competition kernel with three localized interactions.,2612.35821v1,reranked_gated,1,,2352.11,2612.35821v1; 2612.37678v1; 2612.37650v1
+2612.35282v1_paraphrase,test,paraphrase,How do organisms moving toward prey or away from predators maintain species diversity?,2612.35282v1,current,1,,232.24,2612.35282v1
+2612.35282v1_paraphrase,test,paraphrase,How do organisms moving toward prey or away from predators maintain species diversity?,2612.35282v1,current_bm25_boost,1,,232.68,2612.35282v1
+2612.35282v1_paraphrase,test,paraphrase,How do organisms moving toward prey or away from predators maintain species diversity?,2612.35282v1,dense,1,,28.64,2612.35282v1; 2612.35821v1; 2612.37104v1
+2612.35282v1_paraphrase,test,paraphrase,How do organisms moving toward prey or away from predators maintain species diversity?,2612.35282v1,bm25,1,,0.44,2612.35282v1; 2612.35564v1; 2612.37498v1
+2612.35282v1_paraphrase,test,paraphrase,How do organisms moving toward prey or away from predators maintain species diversity?,2612.35282v1,hybrid,1,,29.08,2612.35282v1; 2612.35564v1; 2612.35821v1
+2612.35282v1_paraphrase,test,paraphrase,How do organisms moving toward prey or away from predators maintain species diversity?,2612.35282v1,reranked,1,,1862.12,2612.35282v1; 2612.35564v1; 2612.37413v1
+2612.35282v1_paraphrase,test,paraphrase,How do organisms moving toward prey or away from predators maintain species diversity?,2612.35282v1,reranked_gated,1,,1862.12,2612.35282v1; 2612.35564v1; 2612.37413v1
+2612.34596v1_paraphrase,test,paraphrase,Explore how mutation choices and limited experimental assays constrain directed molecular evolution.,2612.34596v1,current,1,,125.76,2612.34596v1
+2612.34596v1_paraphrase,test,paraphrase,Explore how mutation choices and limited experimental assays constrain directed molecular evolution.,2612.34596v1,current_bm25_boost,1,,126.39,2612.34596v1
+2612.34596v1_paraphrase,test,paraphrase,Explore how mutation choices and limited experimental assays constrain directed molecular evolution.,2612.34596v1,dense,1,,44.54,2612.34596v1; 2612.29391v1; 2612.37480v1
+2612.34596v1_paraphrase,test,paraphrase,Explore how mutation choices and limited experimental assays constrain directed molecular evolution.,2612.34596v1,bm25,1,,0.63,2612.34596v1; 2612.37709v1; 2612.37132v1
+2612.34596v1_paraphrase,test,paraphrase,Explore how mutation choices and limited experimental assays constrain directed molecular evolution.,2612.34596v1,hybrid,1,,45.17,2612.34596v1; 2612.29391v1; 2612.37709v1
+2612.34596v1_paraphrase,test,paraphrase,Explore how mutation choices and limited experimental assays constrain directed molecular evolution.,2612.34596v1,reranked,1,,2258.02,2612.34596v1; 2612.37709v1; 2612.29391v1
+2612.34596v1_paraphrase,test,paraphrase,Explore how mutation choices and limited experimental assays constrain directed molecular evolution.,2612.34596v1,reranked_gated,1,,2258.02,2612.34596v1; 2612.37709v1; 2612.29391v1
+2612.34395v1_paraphrase,test,paraphrase,Find phase transitions in spatial evolutionary games with fixed disorder and heterogeneous players.,2612.34395v1,current,1,,138.58,2612.34395v1
+2612.34395v1_paraphrase,test,paraphrase,Find phase transitions in spatial evolutionary games with fixed disorder and heterogeneous players.,2612.34395v1,current_bm25_boost,1,,139.45,2612.34395v1
+2612.34395v1_paraphrase,test,paraphrase,Find phase transitions in spatial evolutionary games with fixed disorder and heterogeneous players.,2612.34395v1,dense,1,,44.79,2612.34395v1; 2612.33813v1; 2612.35282v1
+2612.34395v1_paraphrase,test,paraphrase,Find phase transitions in spatial evolutionary games with fixed disorder and heterogeneous players.,2612.34395v1,bm25,1,,0.86,2612.34395v1; 2612.33813v1; 2612.36921v1
+2612.34395v1_paraphrase,test,paraphrase,Find phase transitions in spatial evolutionary games with fixed disorder and heterogeneous players.,2612.34395v1,hybrid,1,,45.66,2612.34395v1; 2612.33813v1; 2612.35282v1
+2612.34395v1_paraphrase,test,paraphrase,Find phase transitions in spatial evolutionary games with fixed disorder and heterogeneous players.,2612.34395v1,reranked,1,,1970.06,2612.34395v1; 2612.33813v1; 2612.37678v1
+2612.34395v1_paraphrase,test,paraphrase,Find phase transitions in spatial evolutionary games with fixed disorder and heterogeneous players.,2612.34395v1,reranked_gated,1,,1970.06,2612.34395v1; 2612.33813v1; 2612.37678v1
+2612.33813v1_paraphrase,test,paraphrase,Explain fractal invasion fronts and mirror symmetries in spatial cooperation games.,2612.33813v1,current,1,,131.14,2612.33813v1
+2612.33813v1_paraphrase,test,paraphrase,Explain fractal invasion fronts and mirror symmetries in spatial cooperation games.,2612.33813v1,current_bm25_boost,1,,131.89,2612.33813v1
+2612.33813v1_paraphrase,test,paraphrase,Explain fractal invasion fronts and mirror symmetries in spatial cooperation games.,2612.33813v1,dense,1,,46.55,2612.33813v1; 2612.34395v1; 2612.35282v1
+2612.33813v1_paraphrase,test,paraphrase,Explain fractal invasion fronts and mirror symmetries in spatial cooperation games.,2612.33813v1,bm25,1,,0.75,2612.33813v1; 2612.34395v1; 2612.35821v1
+2612.33813v1_paraphrase,test,paraphrase,Explain fractal invasion fronts and mirror symmetries in spatial cooperation games.,2612.33813v1,hybrid,1,,47.3,2612.33813v1; 2612.34395v1; 2612.35821v1
+2612.33813v1_paraphrase,test,paraphrase,Explain fractal invasion fronts and mirror symmetries in spatial cooperation games.,2612.33813v1,reranked,1,,1915.32,2612.33813v1; 2612.35821v1; 2612.37340v1
+2612.33813v1_paraphrase,test,paraphrase,Explain fractal invasion fronts and mirror symmetries in spatial cooperation games.,2612.33813v1,reranked_gated,1,,1915.32,2612.33813v1; 2612.35821v1; 2612.37340v1
+2612.37703v1_paraphrase,development,paraphrase,Calculate nuclear momentum distributions with reduced cost path integrals for confined water and hydrogen bonds.,2612.37703v1,current,1,,131.64,2612.37703v1
+2612.37703v1_paraphrase,development,paraphrase,Calculate nuclear momentum distributions with reduced cost path integrals for confined water and hydrogen bonds.,2612.37703v1,current_bm25_boost,1,,132.4,2612.37703v1
+2612.37703v1_paraphrase,development,paraphrase,Calculate nuclear momentum distributions with reduced cost path integrals for confined water and hydrogen bonds.,2612.37703v1,dense,1,,40.75,2612.37703v1; 2612.36831v1; 2612.37747v1
+2612.37703v1_paraphrase,development,paraphrase,Calculate nuclear momentum distributions with reduced cost path integrals for confined water and hydrogen bonds.,2612.37703v1,bm25,1,,0.76,2612.37703v1; 2612.37116v1; 2612.37450v1
+2612.37703v1_paraphrase,development,paraphrase,Calculate nuclear momentum distributions with reduced cost path integrals for confined water and hydrogen bonds.,2612.37703v1,hybrid,1,,41.51,2612.37703v1; 2612.36831v1; 2612.37350v1
+2612.37703v1_paraphrase,development,paraphrase,Calculate nuclear momentum distributions with reduced cost path integrals for confined water and hydrogen bonds.,2612.37703v1,reranked,1,,2061.85,2612.37703v1; 2612.36831v1; 2612.37147v1
+2612.37703v1_paraphrase,development,paraphrase,Calculate nuclear momentum distributions with reduced cost path integrals for confined water and hydrogen bonds.,2612.37703v1,reranked_gated,1,,2061.85,2612.37703v1; 2612.36831v1; 2612.37147v1
+2612.37226v1_paraphrase,development,paraphrase,Explain why renormalized single electron energies limit coupled cluster calculations for metallic systems.,2612.37226v1,current,1,,118.19,2612.37226v1
+2612.37226v1_paraphrase,development,paraphrase,Explain why renormalized single electron energies limit coupled cluster calculations for metallic systems.,2612.37226v1,current_bm25_boost,1,,118.91,2612.37226v1
+2612.37226v1_paraphrase,development,paraphrase,Explain why renormalized single electron energies limit coupled cluster calculations for metallic systems.,2612.37226v1,dense,1,,38.5,2612.37226v1; 2612.36891v1; 2612.36854v1
+2612.37226v1_paraphrase,development,paraphrase,Explain why renormalized single electron energies limit coupled cluster calculations for metallic systems.,2612.37226v1,bm25,1,,0.73,2612.37226v1; 2612.36891v1; 2612.37116v1
+2612.37226v1_paraphrase,development,paraphrase,Explain why renormalized single electron energies limit coupled cluster calculations for metallic systems.,2612.37226v1,hybrid,1,,39.23,2612.37226v1; 2612.36891v1; 2612.36854v1
+2612.37226v1_paraphrase,development,paraphrase,Explain why renormalized single electron energies limit coupled cluster calculations for metallic systems.,2612.37226v1,reranked,1,,2002.39,2612.37226v1; 2612.36854v1; 2612.36891v1
+2612.37226v1_paraphrase,development,paraphrase,Explain why renormalized single electron energies limit coupled cluster calculations for metallic systems.,2612.37226v1,reranked_gated,1,,2002.39,2612.37226v1; 2612.36854v1; 2612.36891v1
+2612.37047v1_paraphrase,development,paraphrase,Compare density functional approximations for molecules binding to surfaces using adsorption reference energies.,2612.37047v1,current,1,,134.54,2612.37047v1
+2612.37047v1_paraphrase,development,paraphrase,Compare density functional approximations for molecules binding to surfaces using adsorption reference energies.,2612.37047v1,current_bm25_boost,1,,135.18,2612.37047v1
+2612.37047v1_paraphrase,development,paraphrase,Compare density functional approximations for molecules binding to surfaces using adsorption reference energies.,2612.37047v1,dense,1,,39.9,2612.37047v1; 2612.35451v1; 2612.36853v1
+2612.37047v1_paraphrase,development,paraphrase,Compare density functional approximations for molecules binding to surfaces using adsorption reference energies.,2612.37047v1,bm25,1,,0.64,2612.37047v1; 2612.36853v1; 2612.35451v1
+2612.37047v1_paraphrase,development,paraphrase,Compare density functional approximations for molecules binding to surfaces using adsorption reference energies.,2612.37047v1,hybrid,1,,40.54,2612.37047v1; 2612.35451v1; 2612.36853v1
+2612.37047v1_paraphrase,development,paraphrase,Compare density functional approximations for molecules binding to surfaces using adsorption reference energies.,2612.37047v1,reranked,1,,1945.8,2612.37047v1; 2612.36853v1; 2612.37226v1
+2612.37047v1_paraphrase,development,paraphrase,Compare density functional approximations for molecules binding to surfaces using adsorption reference energies.,2612.37047v1,reranked_gated,1,,1945.8,2612.37047v1; 2612.36853v1; 2612.37226v1
+2612.36891v1_paraphrase,test,paraphrase,Add long distance electrostatic forces to a learned atomic potential to recover polar phonon splitting.,2612.36891v1,current,1,,119.18,2612.36891v1; 2612.36853v1
+2612.36891v1_paraphrase,test,paraphrase,Add long distance electrostatic forces to a learned atomic potential to recover polar phonon splitting.,2612.36891v1,current_bm25_boost,1,,119.96,2612.36891v1; 2612.36853v1
+2612.36891v1_paraphrase,test,paraphrase,Add long distance electrostatic forces to a learned atomic potential to recover polar phonon splitting.,2612.36891v1,dense,1,,43.5,2612.36891v1; 2612.36853v1; 2612.35451v1
+2612.36891v1_paraphrase,test,paraphrase,Add long distance electrostatic forces to a learned atomic potential to recover polar phonon splitting.,2612.36891v1,bm25,1,,0.78,2612.36891v1; 2612.37475v1; 2612.37662v1
+2612.36891v1_paraphrase,test,paraphrase,Add long distance electrostatic forces to a learned atomic potential to recover polar phonon splitting.,2612.36891v1,hybrid,1,,44.29,2612.36891v1; 2612.37475v1; 2612.35451v1
+2612.36891v1_paraphrase,test,paraphrase,Add long distance electrostatic forces to a learned atomic potential to recover polar phonon splitting.,2612.36891v1,reranked,1,,1986.62,2612.36891v1; 2612.37475v1; 2612.37401v1
+2612.36891v1_paraphrase,test,paraphrase,Add long distance electrostatic forces to a learned atomic potential to recover polar phonon splitting.,2612.36891v1,reranked_gated,1,,1986.62,2612.36891v1; 2612.37475v1; 2612.37401v1
+2612.36854v1_paraphrase,test,paraphrase,Build accurate electron wavefunction nodal surfaces using simple pair correlations in diffusion Monte Carlo.,2612.36854v1,current,1,,119.37,2612.36854v1
+2612.36854v1_paraphrase,test,paraphrase,Build accurate electron wavefunction nodal surfaces using simple pair correlations in diffusion Monte Carlo.,2612.36854v1,current_bm25_boost,1,,120.16,2612.36854v1
+2612.36854v1_paraphrase,test,paraphrase,Build accurate electron wavefunction nodal surfaces using simple pair correlations in diffusion Monte Carlo.,2612.36854v1,dense,1,,40.9,2612.36854v1; 2612.37047v1; 2612.37226v1
+2612.36854v1_paraphrase,test,paraphrase,Build accurate electron wavefunction nodal surfaces using simple pair correlations in diffusion Monte Carlo.,2612.36854v1,bm25,1,,0.79,2612.36854v1; 2612.37371v1; 2612.37614v1
+2612.36854v1_paraphrase,test,paraphrase,Build accurate electron wavefunction nodal surfaces using simple pair correlations in diffusion Monte Carlo.,2612.36854v1,hybrid,1,,41.69,2612.36854v1; 2612.37047v1; 2612.37340v1
+2612.36854v1_paraphrase,test,paraphrase,Build accurate electron wavefunction nodal surfaces using simple pair correlations in diffusion Monte Carlo.,2612.36854v1,reranked,1,,2009.4,2612.36854v1; 2612.37371v1; 2612.37147v1
+2612.36854v1_paraphrase,test,paraphrase,Build accurate electron wavefunction nodal surfaces using simple pair correlations in diffusion Monte Carlo.,2612.36854v1,reranked_gated,1,,2009.4,2612.36854v1; 2612.37371v1; 2612.37147v1
+2612.36853v1_paraphrase,test,paraphrase,Predict molecular energy second derivatives at large atom counts using self distillation.,2612.36853v1,current,2,,111.54,2612.35451v1; 2612.36853v1
+2612.36853v1_paraphrase,test,paraphrase,Predict molecular energy second derivatives at large atom counts using self distillation.,2612.36853v1,current_bm25_boost,1,,112.24,2612.36853v1; 2612.35451v1
+2612.36853v1_paraphrase,test,paraphrase,Predict molecular energy second derivatives at large atom counts using self distillation.,2612.36853v1,dense,2,,33.53,2612.35451v1; 2612.36853v1; 2612.36854v1
+2612.36853v1_paraphrase,test,paraphrase,Predict molecular energy second derivatives at large atom counts using self distillation.,2612.36853v1,bm25,1,,0.69,2612.36853v1; 2612.37498v1; 2612.36831v1
+2612.36853v1_paraphrase,test,paraphrase,Predict molecular energy second derivatives at large atom counts using self distillation.,2612.36853v1,hybrid,1,,34.22,2612.36853v1; 2612.36854v1; 2612.35451v1
+2612.36853v1_paraphrase,test,paraphrase,Predict molecular energy second derivatives at large atom counts using self distillation.,2612.36853v1,reranked,1,,2004.92,2612.36853v1; 2612.37498v1; 2612.37226v1
+2612.36853v1_paraphrase,test,paraphrase,Predict molecular energy second derivatives at large atom counts using self distillation.,2612.36853v1,reranked_gated,1,,2004.92,2612.36853v1; 2612.37498v1; 2612.37226v1
+2612.36831v1_paraphrase,test,paraphrase,Reduce the collision trajectories required to average proton induced molecular excitation over orientations.,2612.36831v1,current,1,,120.17,2612.36831v1
+2612.36831v1_paraphrase,test,paraphrase,Reduce the collision trajectories required to average proton induced molecular excitation over orientations.,2612.36831v1,current_bm25_boost,1,,120.92,2612.36831v1
+2612.36831v1_paraphrase,test,paraphrase,Reduce the collision trajectories required to average proton induced molecular excitation over orientations.,2612.36831v1,dense,1,,43.97,2612.36831v1; 2612.37703v1; 2612.36854v1
+2612.36831v1_paraphrase,test,paraphrase,Reduce the collision trajectories required to average proton induced molecular excitation over orientations.,2612.36831v1,bm25,1,,0.74,2612.36831v1; 2612.37147v1; 2612.37498v1
+2612.36831v1_paraphrase,test,paraphrase,Reduce the collision trajectories required to average proton induced molecular excitation over orientations.,2612.36831v1,hybrid,1,,44.72,2612.36831v1; 2612.37147v1; 2612.37703v1
+2612.36831v1_paraphrase,test,paraphrase,Reduce the collision trajectories required to average proton induced molecular excitation over orientations.,2612.36831v1,reranked,1,,1939.41,2612.36831v1; 2612.37147v1; 2612.37703v1
+2612.36831v1_paraphrase,test,paraphrase,Reduce the collision trajectories required to average proton induced molecular excitation over orientations.,2612.36831v1,reranked_gated,1,,1939.41,2612.36831v1; 2612.37147v1; 2612.37703v1
+2612.37668v1_paraphrase,development,paraphrase,Distinguish rare disease genetic burden from cohort differences using a Bayesian hurdle model and family transmissions.,2612.37668v1,current,1,,135.2,2612.37668v1
+2612.37668v1_paraphrase,development,paraphrase,Distinguish rare disease genetic burden from cohort differences using a Bayesian hurdle model and family transmissions.,2612.37668v1,current_bm25_boost,1,,135.97,2612.37668v1
+2612.37668v1_paraphrase,development,paraphrase,Distinguish rare disease genetic burden from cohort differences using a Bayesian hurdle model and family transmissions.,2612.37668v1,dense,1,,44.89,2612.37668v1; 2612.37718v1; 2612.37596v1
+2612.37668v1_paraphrase,development,paraphrase,Distinguish rare disease genetic burden from cohort differences using a Bayesian hurdle model and family transmissions.,2612.37668v1,bm25,1,,0.77,2612.37668v1; 2612.37596v1; 2612.37718v1
+2612.37668v1_paraphrase,development,paraphrase,Distinguish rare disease genetic burden from cohort differences using a Bayesian hurdle model and family transmissions.,2612.37668v1,hybrid,1,,45.66,2612.37668v1; 2612.37596v1; 2612.37718v1
+2612.37668v1_paraphrase,development,paraphrase,Distinguish rare disease genetic burden from cohort differences using a Bayesian hurdle model and family transmissions.,2612.37668v1,reranked,1,,2218.94,2612.37668v1; 2612.37596v1; 2612.37650v1
+2612.37668v1_paraphrase,development,paraphrase,Distinguish rare disease genetic burden from cohort differences using a Bayesian hurdle model and family transmissions.,2612.37668v1,reranked_gated,1,,2218.94,2612.37668v1; 2612.37596v1; 2612.37650v1
+2612.37459v1_paraphrase,development,paraphrase,Forecast day ahead power prices with an interpretable regression that changes smoothly between market regimes.,2612.37459v1,current,1,,125.85,2612.37459v1
+2612.37459v1_paraphrase,development,paraphrase,Forecast day ahead power prices with an interpretable regression that changes smoothly between market regimes.,2612.37459v1,current_bm25_boost,1,,126.73,2612.37459v1
+2612.37459v1_paraphrase,development,paraphrase,Forecast day ahead power prices with an interpretable regression that changes smoothly between market regimes.,2612.37459v1,dense,1,,39.11,2612.37459v1; 2612.37441v1; 2612.30728v1
+2612.37459v1_paraphrase,development,paraphrase,Forecast day ahead power prices with an interpretable regression that changes smoothly between market regimes.,2612.37459v1,bm25,1,,0.88,2612.37459v1; 2612.30728v1; 2612.37751v1
+2612.37459v1_paraphrase,development,paraphrase,Forecast day ahead power prices with an interpretable regression that changes smoothly between market regimes.,2612.37459v1,hybrid,1,,39.99,2612.37459v1; 2612.30728v1; 2612.37441v1
+2612.37459v1_paraphrase,development,paraphrase,Forecast day ahead power prices with an interpretable regression that changes smoothly between market regimes.,2612.37459v1,reranked,1,,1817.89,2612.37459v1; 2612.30728v1; 2612.33614v1
+2612.37459v1_paraphrase,development,paraphrase,Forecast day ahead power prices with an interpretable regression that changes smoothly between market regimes.,2612.37459v1,reranked_gated,1,,1817.89,2612.37459v1; 2612.30728v1; 2612.33614v1
+2612.37371v1_paraphrase,development,paraphrase,Infer how many cardiac activation sites exist and where scars lie using electrocardiographic imaging.,2612.37371v1,current,1,,236.04,2612.37371v1
+2612.37371v1_paraphrase,development,paraphrase,Infer how many cardiac activation sites exist and where scars lie using electrocardiographic imaging.,2612.37371v1,current_bm25_boost,1,,236.69,2612.37371v1
+2612.37371v1_paraphrase,development,paraphrase,Infer how many cardiac activation sites exist and where scars lie using electrocardiographic imaging.,2612.37371v1,dense,1,,39.67,2612.37371v1; 2612.37702v1; 2612.37340v1
+2612.37371v1_paraphrase,development,paraphrase,Infer how many cardiac activation sites exist and where scars lie using electrocardiographic imaging.,2612.37371v1,bm25,1,,0.65,2612.37371v1; 2612.37702v1; 2612.37287v1
+2612.37371v1_paraphrase,development,paraphrase,Infer how many cardiac activation sites exist and where scars lie using electrocardiographic imaging.,2612.37371v1,hybrid,1,,40.32,2612.37371v1; 2612.37702v1; 2612.37287v1
+2612.37371v1_paraphrase,development,paraphrase,Infer how many cardiac activation sites exist and where scars lie using electrocardiographic imaging.,2612.37371v1,reranked,1,,1998.4,2612.37371v1; 2612.37702v1; 2612.36894v1
+2612.37371v1_paraphrase,development,paraphrase,Infer how many cardiac activation sites exist and where scars lie using electrocardiographic imaging.,2612.37371v1,reranked_gated,1,,1998.4,2612.37371v1; 2612.37702v1; 2612.36894v1
+2612.36968v1_paraphrase,test,paraphrase,Cluster heavy tailed multivariate observations while separating different kinds of contamination.,2612.36968v1,current,1,,123.85,2612.36968v1
+2612.36968v1_paraphrase,test,paraphrase,Cluster heavy tailed multivariate observations while separating different kinds of contamination.,2612.36968v1,current_bm25_boost,1,,124.49,2612.36968v1
+2612.36968v1_paraphrase,test,paraphrase,Cluster heavy tailed multivariate observations while separating different kinds of contamination.,2612.36968v1,dense,1,,38.76,2612.36968v1; 2612.37204v1; 2612.36675v1
+2612.36968v1_paraphrase,test,paraphrase,Cluster heavy tailed multivariate observations while separating different kinds of contamination.,2612.36968v1,bm25,1,,0.63,2612.36968v1; 2612.36967v1; 2612.37226v1
+2612.36968v1_paraphrase,test,paraphrase,Cluster heavy tailed multivariate observations while separating different kinds of contamination.,2612.36968v1,hybrid,1,,39.39,2612.36968v1; 2612.36967v1; 2612.37204v1
+2612.36968v1_paraphrase,test,paraphrase,Cluster heavy tailed multivariate observations while separating different kinds of contamination.,2612.36968v1,reranked,1,,2284.64,2612.36968v1; 2612.36967v1; 2612.37662v1
+2612.36968v1_paraphrase,test,paraphrase,Cluster heavy tailed multivariate observations while separating different kinds of contamination.,2612.36968v1,reranked_gated,1,,2284.64,2612.36968v1; 2612.36967v1; 2612.37662v1
+2612.36967v1_paraphrase,test,paraphrase,Correct precipitation forecasts that contain many zero values and occasional extreme positive rainfall.,2612.36967v1,current,1,,125.74,2612.36967v1
+2612.36967v1_paraphrase,test,paraphrase,Correct precipitation forecasts that contain many zero values and occasional extreme positive rainfall.,2612.36967v1,current_bm25_boost,1,,126.78,2612.36967v1
+2612.36967v1_paraphrase,test,paraphrase,Correct precipitation forecasts that contain many zero values and occasional extreme positive rainfall.,2612.36967v1,dense,1,,41.78,2612.36967v1; 2612.33614v1; 2612.37459v1
+2612.36967v1_paraphrase,test,paraphrase,Correct precipitation forecasts that contain many zero values and occasional extreme positive rainfall.,2612.36967v1,bm25,1,,1.04,2612.36967v1; 2612.33614v1; 2612.31948v1
+2612.36967v1_paraphrase,test,paraphrase,Correct precipitation forecasts that contain many zero values and occasional extreme positive rainfall.,2612.36967v1,hybrid,1,,42.82,2612.36967v1; 2612.33614v1; 2612.31948v1
+2612.36967v1_paraphrase,test,paraphrase,Correct precipitation forecasts that contain many zero values and occasional extreme positive rainfall.,2612.36967v1,reranked,1,,2008.62,2612.36967v1; 2612.33614v1; 2612.37116v1
+2612.36967v1_paraphrase,test,paraphrase,Correct precipitation forecasts that contain many zero values and occasional extreme positive rainfall.,2612.36967v1,reranked_gated,1,,2008.62,2612.36967v1; 2612.33614v1; 2612.37116v1
+2612.36675v1_paraphrase,test,paraphrase,Model timed group interactions while separating latent community membership from historical network effects.,2612.36675v1,current,1,,115.06,2612.36675v1
+2612.36675v1_paraphrase,test,paraphrase,Model timed group interactions while separating latent community membership from historical network effects.,2612.36675v1,current_bm25_boost,1,,115.98,2612.36675v1
+2612.36675v1_paraphrase,test,paraphrase,Model timed group interactions while separating latent community membership from historical network effects.,2612.36675v1,dense,1,,44.21,2612.36675v1; 2612.37634v1; 2612.36921v1
+2612.36675v1_paraphrase,test,paraphrase,Model timed group interactions while separating latent community membership from historical network effects.,2612.36675v1,bm25,1,,0.93,2612.36675v1; 2612.37596v1; 2612.37104v1
+2612.36675v1_paraphrase,test,paraphrase,Model timed group interactions while separating latent community membership from historical network effects.,2612.36675v1,hybrid,1,,45.14,2612.36675v1; 2612.37596v1; 2612.36921v1
+2612.36675v1_paraphrase,test,paraphrase,Model timed group interactions while separating latent community membership from historical network effects.,2612.36675v1,reranked,1,,1927.46,2612.36675v1; 2612.36921v1; 2612.37596v1
+2612.36675v1_paraphrase,test,paraphrase,Model timed group interactions while separating latent community membership from historical network effects.,2612.36675v1,reranked_gated,1,,1927.46,2612.36675v1; 2612.36921v1; 2612.37596v1
+2612.37567v1_paraphrase,development,paraphrase,Measure how disruptive patents are using semantic links instead of differences in citation behavior.,2612.37567v1,current,1,,260.87,2612.37567v1
+2612.37567v1_paraphrase,development,paraphrase,Measure how disruptive patents are using semantic links instead of differences in citation behavior.,2612.37567v1,current_bm25_boost,1,,261.48,2612.37567v1
+2612.37567v1_paraphrase,development,paraphrase,Measure how disruptive patents are using semantic links instead of differences in citation behavior.,2612.37567v1,dense,1,,43.83,2612.37567v1
+2612.37567v1_paraphrase,development,paraphrase,Measure how disruptive patents are using semantic links instead of differences in citation behavior.,2612.37567v1,bm25,1,,0.6,2612.37567v1; 2612.35564v1; 2612.30728v1
+2612.37567v1_paraphrase,development,paraphrase,Measure how disruptive patents are using semantic links instead of differences in citation behavior.,2612.37567v1,hybrid,1,,44.44,2612.37567v1; 2612.35564v1; 2612.30728v1
+2612.37567v1_paraphrase,development,paraphrase,Measure how disruptive patents are using semantic links instead of differences in citation behavior.,2612.37567v1,reranked,1,,2129.34,2612.37567v1; 2612.35564v1; 2612.29391v1
+2612.37567v1_paraphrase,development,paraphrase,Measure how disruptive patents are using semantic links instead of differences in citation behavior.,2612.37567v1,reranked_gated,1,,2129.34,2612.37567v1; 2612.35564v1; 2612.29391v1
+2612.37550v1_paraphrase,development,paraphrase,Compare where electronics are manufactured with which countries own the companies controlling production.,2612.37550v1,current,1,,217.35,2612.37550v1
+2612.37550v1_paraphrase,development,paraphrase,Compare where electronics are manufactured with which countries own the companies controlling production.,2612.37550v1,current_bm25_boost,1,,218.13,2612.37550v1
+2612.37550v1_paraphrase,development,paraphrase,Compare where electronics are manufactured with which countries own the companies controlling production.,2612.37550v1,dense,1,,43.54,2612.37550v1; 2612.34847v1; 2612.37567v1
+2612.37550v1_paraphrase,development,paraphrase,Compare where electronics are manufactured with which countries own the companies controlling production.,2612.37550v1,bm25,1,,0.78,2612.37550v1; 2612.31948v1; 2612.26674v1
+2612.37550v1_paraphrase,development,paraphrase,Compare where electronics are manufactured with which countries own the companies controlling production.,2612.37550v1,hybrid,1,,44.32,2612.37550v1; 2612.34847v1; 2612.31948v1
+2612.37550v1_paraphrase,development,paraphrase,Compare where electronics are manufactured with which countries own the companies controlling production.,2612.37550v1,reranked,1,,1691.75,2612.37550v1; 2612.34847v1; 2612.37668v1
+2612.37550v1_paraphrase,development,paraphrase,Compare where electronics are manufactured with which countries own the companies controlling production.,2612.37550v1,reranked_gated,1,,1691.75,2612.37550v1; 2612.34847v1; 2612.37668v1
+2612.37441v1_paraphrase,development,paraphrase,Explain how newspaper coverage of energy costs changes household and firm inflation expectations.,2612.37441v1,current,1,,279.58,2612.37441v1
+2612.37441v1_paraphrase,development,paraphrase,Explain how newspaper coverage of energy costs changes household and firm inflation expectations.,2612.37441v1,current_bm25_boost,1,,280.22,2612.37441v1
+2612.37441v1_paraphrase,development,paraphrase,Explain how newspaper coverage of energy costs changes household and firm inflation expectations.,2612.37441v1,dense,1,,38.5,2612.37441v1
+2612.37441v1_paraphrase,development,paraphrase,Explain how newspaper coverage of energy costs changes household and firm inflation expectations.,2612.37441v1,bm25,1,,0.64,2612.37441v1; 2612.37034v1; 2612.37678v1
+2612.37441v1_paraphrase,development,paraphrase,Explain how newspaper coverage of energy costs changes household and firm inflation expectations.,2612.37441v1,hybrid,1,,39.14,2612.37441v1; 2612.37034v1; 2612.37678v1
+2612.37441v1_paraphrase,development,paraphrase,Explain how newspaper coverage of energy costs changes household and firm inflation expectations.,2612.37441v1,reranked,1,,1858.08,2612.37441v1; 2612.37459v1; 2612.28446v1
+2612.37441v1_paraphrase,development,paraphrase,Explain how newspaper coverage of energy costs changes household and firm inflation expectations.,2612.37441v1,reranked_gated,1,,1858.08,2612.37441v1; 2612.37459v1; 2612.28446v1
+2612.34878v1_paraphrase,test,paraphrase,Decompose the causes of rising cesarean delivery rates using Uruguay's national birth records.,2612.34878v1,current,1,,124.88,2612.34878v1
+2612.34878v1_paraphrase,test,paraphrase,Decompose the causes of rising cesarean delivery rates using Uruguay's national birth records.,2612.34878v1,current_bm25_boost,1,,125.61,2612.34878v1
+2612.34878v1_paraphrase,test,paraphrase,Decompose the causes of rising cesarean delivery rates using Uruguay's national birth records.,2612.34878v1,dense,1,,54.29,2612.34878v1; 2612.35564v1; 2612.37668v1
+2612.34878v1_paraphrase,test,paraphrase,Decompose the causes of rising cesarean delivery rates using Uruguay's national birth records.,2612.34878v1,bm25,1,,0.74,2612.34878v1; 2612.37523v1; 2612.37147v1
+2612.34878v1_paraphrase,test,paraphrase,Decompose the causes of rising cesarean delivery rates using Uruguay's national birth records.,2612.34878v1,hybrid,1,,55.02,2612.34878v1; 2612.35564v1; 2612.37523v1
+2612.34878v1_paraphrase,test,paraphrase,Decompose the causes of rising cesarean delivery rates using Uruguay's national birth records.,2612.34878v1,reranked,1,,1826.21,2612.34878v1; 2612.35564v1; 2612.36967v1
+2612.34878v1_paraphrase,test,paraphrase,Decompose the causes of rising cesarean delivery rates using Uruguay's national birth records.,2612.34878v1,reranked_gated,1,,1826.21,2612.34878v1; 2612.35564v1; 2612.36967v1
+2612.34847v1_paraphrase,test,paraphrase,Measure the economic complexity of services using the industries and occupations making up jobs.,2612.34847v1,current,1,,230.31,2612.34847v1
+2612.34847v1_paraphrase,test,paraphrase,Measure the economic complexity of services using the industries and occupations making up jobs.,2612.34847v1,current_bm25_boost,1,,230.92,2612.34847v1
+2612.34847v1_paraphrase,test,paraphrase,Measure the economic complexity of services using the industries and occupations making up jobs.,2612.34847v1,dense,1,,37.18,2612.34847v1
+2612.34847v1_paraphrase,test,paraphrase,Measure the economic complexity of services using the industries and occupations making up jobs.,2612.34847v1,bm25,1,,0.6,2612.34847v1; 2612.37550v1; 2612.34406v1
+2612.34847v1_paraphrase,test,paraphrase,Measure the economic complexity of services using the industries and occupations making up jobs.,2612.34847v1,hybrid,1,,37.78,2612.34847v1; 2612.37550v1; 2612.34406v1
+2612.34847v1_paraphrase,test,paraphrase,Measure the economic complexity of services using the industries and occupations making up jobs.,2612.34847v1,reranked,1,,1823.34,2612.34847v1; 2612.37550v1; 2612.34406v1
+2612.34847v1_paraphrase,test,paraphrase,Measure the economic complexity of services using the industries and occupations making up jobs.,2612.34847v1,reranked_gated,1,,1823.34,2612.34847v1; 2612.37550v1; 2612.34406v1
+2612.35564v1_paraphrase,test,paraphrase,Separate the components of interdisciplinary diversity scores to understand their different relationships with citations.,2612.35564v1,current,1,,210.52,2612.35564v1
+2612.35564v1_paraphrase,test,paraphrase,Separate the components of interdisciplinary diversity scores to understand their different relationships with citations.,2612.35564v1,current_bm25_boost,1,,211.37,2612.35564v1
+2612.35564v1_paraphrase,test,paraphrase,Separate the components of interdisciplinary diversity scores to understand their different relationships with citations.,2612.35564v1,dense,1,,52.81,2612.35564v1; 2612.36675v1; 2612.37567v1
+2612.35564v1_paraphrase,test,paraphrase,Separate the components of interdisciplinary diversity scores to understand their different relationships with citations.,2612.35564v1,bm25,1,,0.85,2612.35564v1; 2612.35282v1; 2612.37204v1
+2612.35564v1_paraphrase,test,paraphrase,Separate the components of interdisciplinary diversity scores to understand their different relationships with citations.,2612.35564v1,hybrid,1,,53.66,2612.35564v1; 2612.37567v1; 2612.35282v1
+2612.35564v1_paraphrase,test,paraphrase,Separate the components of interdisciplinary diversity scores to understand their different relationships with citations.,2612.35564v1,reranked,1,,1959.99,2612.35564v1; 2612.37567v1; 2612.37353v1
+2612.35564v1_paraphrase,test,paraphrase,Separate the components of interdisciplinary diversity scores to understand their different relationships with citations.,2612.35564v1,reranked_gated,1,,1959.99,2612.35564v1; 2612.37567v1; 2612.37353v1
+2612.31948v1_paraphrase,development,paraphrase,Estimate the earnings from an individual investor's trading labor after expenses and time spent researching.,2612.31948v1,current,1,,245.48,2612.31948v1
+2612.31948v1_paraphrase,development,paraphrase,Estimate the earnings from an individual investor's trading labor after expenses and time spent researching.,2612.31948v1,current_bm25_boost,1,,246.19,2612.31948v1
+2612.31948v1_paraphrase,development,paraphrase,Estimate the earnings from an individual investor's trading labor after expenses and time spent researching.,2612.31948v1,dense,1,,41.07,2612.31948v1; 2612.28446v1; 2612.30728v1
+2612.31948v1_paraphrase,development,paraphrase,Estimate the earnings from an individual investor's trading labor after expenses and time spent researching.,2612.31948v1,bm25,1,,0.71,2612.31948v1; 2612.37445v1; 2612.34878v1
+2612.31948v1_paraphrase,development,paraphrase,Estimate the earnings from an individual investor's trading labor after expenses and time spent researching.,2612.31948v1,hybrid,1,,41.78,2612.31948v1; 2612.37445v1; 2612.34847v1
+2612.31948v1_paraphrase,development,paraphrase,Estimate the earnings from an individual investor's trading labor after expenses and time spent researching.,2612.31948v1,reranked,1,,1836.9,2612.31948v1; 2612.34847v1; 2612.37445v1
+2612.31948v1_paraphrase,development,paraphrase,Estimate the earnings from an individual investor's trading labor after expenses and time spent researching.,2612.31948v1,reranked_gated,1,,1836.9,2612.31948v1; 2612.34847v1; 2612.37445v1
+2612.31908v1_paraphrase,development,paraphrase,Choose investment payoffs under rank dependent preferences while limiting the variance of final wealth.,2612.31908v1,current,1,,121.62,2612.31908v1
+2612.31908v1_paraphrase,development,paraphrase,Choose investment payoffs under rank dependent preferences while limiting the variance of final wealth.,2612.31908v1,current_bm25_boost,1,,122.34,2612.31908v1
+2612.31908v1_paraphrase,development,paraphrase,Choose investment payoffs under rank dependent preferences while limiting the variance of final wealth.,2612.31908v1,dense,1,,38.41,2612.31908v1; 2612.30892v1; 2612.30728v1
+2612.31908v1_paraphrase,development,paraphrase,Choose investment payoffs under rank dependent preferences while limiting the variance of final wealth.,2612.31908v1,bm25,1,,0.72,2612.31908v1; 2612.31948v1; 2612.37596v1
+2612.31908v1_paraphrase,development,paraphrase,Choose investment payoffs under rank dependent preferences while limiting the variance of final wealth.,2612.31908v1,hybrid,1,,39.13,2612.31908v1; 2612.26674v1; 2612.31948v1
+2612.31908v1_paraphrase,development,paraphrase,Choose investment payoffs under rank dependent preferences while limiting the variance of final wealth.,2612.31908v1,reranked,1,,1807.7,2612.31908v1; 2612.31948v1; 2612.26674v1
+2612.31908v1_paraphrase,development,paraphrase,Choose investment payoffs under rank dependent preferences while limiting the variance of final wealth.,2612.31908v1,reranked_gated,1,,1807.7,2612.31908v1; 2612.31948v1; 2612.26674v1
+2612.30892v1_paraphrase,development,paraphrase,Study portfolio choices under both value at risk regulations and internal expected shortfall limits.,2612.30892v1,current,1,,222.38,2612.30892v1
+2612.30892v1_paraphrase,development,paraphrase,Study portfolio choices under both value at risk regulations and internal expected shortfall limits.,2612.30892v1,current_bm25_boost,1,,223.13,2612.30892v1
+2612.30892v1_paraphrase,development,paraphrase,Study portfolio choices under both value at risk regulations and internal expected shortfall limits.,2612.30892v1,dense,1,,34.54,2612.30892v1; 2612.31908v1; 2612.31948v1
+2612.30892v1_paraphrase,development,paraphrase,Study portfolio choices under both value at risk regulations and internal expected shortfall limits.,2612.30892v1,bm25,1,,0.74,2612.30892v1; 2612.26674v1; 2612.31908v1
+2612.30892v1_paraphrase,development,paraphrase,Study portfolio choices under both value at risk regulations and internal expected shortfall limits.,2612.30892v1,hybrid,1,,35.29,2612.30892v1; 2612.31908v1; 2612.26674v1
+2612.30892v1_paraphrase,development,paraphrase,Study portfolio choices under both value at risk regulations and internal expected shortfall limits.,2612.30892v1,reranked,1,,1935.72,2612.30892v1; 2612.31908v1; 2612.26674v1
+2612.30892v1_paraphrase,development,paraphrase,Study portfolio choices under both value at risk regulations and internal expected shortfall limits.,2612.30892v1,reranked_gated,1,,1935.72,2612.30892v1; 2612.31908v1; 2612.26674v1
+2612.30728v1_paraphrase,test,paraphrase,Choose reinforcement learning methods when changing financial data can reverse the best available action.,2612.30728v1,current,1,,117.35,2612.30728v1
+2612.30728v1_paraphrase,test,paraphrase,Choose reinforcement learning methods when changing financial data can reverse the best available action.,2612.30728v1,current_bm25_boost,1,,118.26,2612.30728v1
+2612.30728v1_paraphrase,test,paraphrase,Choose reinforcement learning methods when changing financial data can reverse the best available action.,2612.30728v1,dense,1,,46.36,2612.30728v1; 2612.37301v1; 2612.33788v1
+2612.30728v1_paraphrase,test,paraphrase,Choose reinforcement learning methods when changing financial data can reverse the best available action.,2612.30728v1,bm25,1,,0.91,2612.30728v1; 2612.37681v1; 2612.33788v1
+2612.30728v1_paraphrase,test,paraphrase,Choose reinforcement learning methods when changing financial data can reverse the best available action.,2612.30728v1,hybrid,1,,47.27,2612.30728v1; 2612.33788v1; 2612.37445v1
+2612.30728v1_paraphrase,test,paraphrase,Choose reinforcement learning methods when changing financial data can reverse the best available action.,2612.30728v1,reranked,1,,1871.9,2612.30728v1; 2612.33788v1; 2612.37681v1
+2612.30728v1_paraphrase,test,paraphrase,Choose reinforcement learning methods when changing financial data can reverse the best available action.,2612.30728v1,reranked_gated,1,,1871.9,2612.30728v1; 2612.33788v1; 2612.37681v1
+2612.28446v1_paraphrase,test,paraphrase,Select products and inventory amounts when a retailer faces capacity limits and fixed stocking costs.,2612.28446v1,current,1,,129.94,2612.28446v1
+2612.28446v1_paraphrase,test,paraphrase,Select products and inventory amounts when a retailer faces capacity limits and fixed stocking costs.,2612.28446v1,current_bm25_boost,1,,130.67,2612.28446v1
+2612.28446v1_paraphrase,test,paraphrase,Select products and inventory amounts when a retailer faces capacity limits and fixed stocking costs.,2612.28446v1,dense,1,,38.17,2612.28446v1; 2612.31908v1; 2612.37445v1
+2612.28446v1_paraphrase,test,paraphrase,Select products and inventory amounts when a retailer faces capacity limits and fixed stocking costs.,2612.28446v1,bm25,1,,0.73,2612.28446v1; 2612.37466v1; 2612.37459v1
+2612.28446v1_paraphrase,test,paraphrase,Select products and inventory amounts when a retailer faces capacity limits and fixed stocking costs.,2612.28446v1,hybrid,1,,38.89,2612.28446v1; 2612.37459v1; 2612.31948v1
+2612.28446v1_paraphrase,test,paraphrase,Select products and inventory amounts when a retailer faces capacity limits and fixed stocking costs.,2612.28446v1,reranked,1,,1846.43,2612.28446v1; 2612.37466v1; 2612.37744v1
+2612.28446v1_paraphrase,test,paraphrase,Select products and inventory amounts when a retailer faces capacity limits and fixed stocking costs.,2612.28446v1,reranked_gated,1,,1846.43,2612.28446v1; 2612.37466v1; 2612.37744v1
+2612.26674v1_paraphrase,test,paraphrase,Reduce fragile portfolio risk concentration caused by correlated prediction errors in trading signals.,2612.26674v1,current,1,,121.06,2612.26674v1
+2612.26674v1_paraphrase,test,paraphrase,Reduce fragile portfolio risk concentration caused by correlated prediction errors in trading signals.,2612.26674v1,current_bm25_boost,1,,121.86,2612.26674v1
+2612.26674v1_paraphrase,test,paraphrase,Reduce fragile portfolio risk concentration caused by correlated prediction errors in trading signals.,2612.26674v1,dense,1,,47.33,2612.26674v1; 2612.30728v1; 2612.31948v1
+2612.26674v1_paraphrase,test,paraphrase,Reduce fragile portfolio risk concentration caused by correlated prediction errors in trading signals.,2612.26674v1,bm25,1,,0.79,2612.26674v1; 2612.30892v1; 2612.37718v1
+2612.26674v1_paraphrase,test,paraphrase,Reduce fragile portfolio risk concentration caused by correlated prediction errors in trading signals.,2612.26674v1,hybrid,1,,48.12,2612.26674v1; 2612.30892v1; 2612.31948v1
+2612.26674v1_paraphrase,test,paraphrase,Reduce fragile portfolio risk concentration caused by correlated prediction errors in trading signals.,2612.26674v1,reranked,1,,2122.15,2612.26674v1; 2612.30892v1; 2612.37718v1
+2612.26674v1_paraphrase,test,paraphrase,Reduce fragile portfolio risk concentration caused by correlated prediction errors in trading signals.,2612.26674v1,reranked_gated,1,,2122.15,2612.26674v1; 2612.30892v1; 2612.37718v1
+2612.36921v1_paraphrase,development,paraphrase,"Predict earthquake shaking by separating source, propagation path and seismic station response in a graph network.",2612.36921v1,current,1,,134.06,2612.36921v1
+2612.36921v1_paraphrase,development,paraphrase,"Predict earthquake shaking by separating source, propagation path and seismic station response in a graph network.",2612.36921v1,current_bm25_boost,1,,134.79,2612.36921v1
+2612.36921v1_paraphrase,development,paraphrase,"Predict earthquake shaking by separating source, propagation path and seismic station response in a graph network.",2612.36921v1,dense,1,,43.06,2612.36921v1; 2612.36171v1; 2612.36822v1
+2612.36921v1_paraphrase,development,paraphrase,"Predict earthquake shaking by separating source, propagation path and seismic station response in a graph network.",2612.36921v1,bm25,1,,0.72,2612.36921v1; 2612.36822v1; 2612.36171v1
+2612.36921v1_paraphrase,development,paraphrase,"Predict earthquake shaking by separating source, propagation path and seismic station response in a graph network.",2612.36921v1,hybrid,1,,43.78,2612.36921v1; 2612.36171v1; 2612.36822v1
+2612.36921v1_paraphrase,development,paraphrase,"Predict earthquake shaking by separating source, propagation path and seismic station response in a graph network.",2612.36921v1,reranked,1,,2088.75,2612.36921v1; 2612.36822v1; 2612.36171v1
+2612.36921v1_paraphrase,development,paraphrase,"Predict earthquake shaking by separating source, propagation path and seismic station response in a graph network.",2612.36921v1,reranked_gated,1,,2088.75,2612.36921v1; 2612.36822v1; 2612.36171v1
+2612.36822v1_paraphrase,development,paraphrase,Approximate three dimensional earthquake wave propagation over complex terrain with a fast neural operator.,2612.36822v1,current,1,,113.4,2612.36822v1
+2612.36822v1_paraphrase,development,paraphrase,Approximate three dimensional earthquake wave propagation over complex terrain with a fast neural operator.,2612.36822v1,current_bm25_boost,1,,114.3,2612.36822v1
+2612.36822v1_paraphrase,development,paraphrase,Approximate three dimensional earthquake wave propagation over complex terrain with a fast neural operator.,2612.36822v1,dense,1,,38.05,2612.36822v1; 2612.36921v1; 2612.36171v1
+2612.36822v1_paraphrase,development,paraphrase,Approximate three dimensional earthquake wave propagation over complex terrain with a fast neural operator.,2612.36822v1,bm25,1,,0.9,2612.36822v1; 2612.37340v1; 2612.35446v1
+2612.36822v1_paraphrase,development,paraphrase,Approximate three dimensional earthquake wave propagation over complex terrain with a fast neural operator.,2612.36822v1,hybrid,1,,38.95,2612.36822v1; 2612.36921v1; 2612.37705v1
+2612.36822v1_paraphrase,development,paraphrase,Approximate three dimensional earthquake wave propagation over complex terrain with a fast neural operator.,2612.36822v1,reranked,1,,1849.13,2612.36822v1; 2612.37340v1; 2612.36921v1
+2612.36822v1_paraphrase,development,paraphrase,Approximate three dimensional earthquake wave propagation over complex terrain with a fast neural operator.,2612.36822v1,reranked_gated,1,,1849.13,2612.36822v1; 2612.37340v1; 2612.36921v1
+2612.36171v1_paraphrase,development,paraphrase,Preserve uncertain seismic arrivals so they can be combined across stations for better event and tomography decisions.,2612.36171v1,current,1,,126.55,2612.36171v1
+2612.36171v1_paraphrase,development,paraphrase,Preserve uncertain seismic arrivals so they can be combined across stations for better event and tomography decisions.,2612.36171v1,current_bm25_boost,1,,127.35,2612.36171v1
+2612.36171v1_paraphrase,development,paraphrase,Preserve uncertain seismic arrivals so they can be combined across stations for better event and tomography decisions.,2612.36171v1,dense,1,,49.67,2612.36171v1; 2612.36921v1; 2612.36822v1
+2612.36171v1_paraphrase,development,paraphrase,Preserve uncertain seismic arrivals so they can be combined across stations for better event and tomography decisions.,2612.36171v1,bm25,1,,0.79,2612.36171v1; 2612.36921v1; 2612.36822v1
+2612.36171v1_paraphrase,development,paraphrase,Preserve uncertain seismic arrivals so they can be combined across stations for better event and tomography decisions.,2612.36171v1,hybrid,1,,50.46,2612.36171v1; 2612.36921v1; 2612.36822v1
+2612.36171v1_paraphrase,development,paraphrase,Preserve uncertain seismic arrivals so they can be combined across stations for better event and tomography decisions.,2612.36171v1,reranked,1,,2271.64,2612.36171v1; 2612.36921v1; 2612.36822v1
+2612.36171v1_paraphrase,development,paraphrase,Preserve uncertain seismic arrivals so they can be combined across stations for better event and tomography decisions.,2612.36171v1,reranked_gated,1,,2271.64,2612.36171v1; 2612.36921v1; 2612.36822v1
+2612.35446v1_paraphrase,test,paraphrase,Accelerate evaluation of gravity and magnetic fields at irregular points using spherical harmonic expansions.,2612.35446v1,current,1,,129.12,2612.35446v1
+2612.35446v1_paraphrase,test,paraphrase,Accelerate evaluation of gravity and magnetic fields at irregular points using spherical harmonic expansions.,2612.35446v1,current_bm25_boost,1,,129.84,2612.35446v1
+2612.35446v1_paraphrase,test,paraphrase,Accelerate evaluation of gravity and magnetic fields at irregular points using spherical harmonic expansions.,2612.35446v1,dense,1,,36.62,2612.35446v1; 2612.34406v1; 2612.37662v1
+2612.35446v1_paraphrase,test,paraphrase,Accelerate evaluation of gravity and magnetic fields at irregular points using spherical harmonic expansions.,2612.35446v1,bm25,1,,0.72,2612.35446v1; 2612.37340v1; 2612.34406v1
+2612.35446v1_paraphrase,test,paraphrase,Accelerate evaluation of gravity and magnetic fields at irregular points using spherical harmonic expansions.,2612.35446v1,hybrid,1,,37.34,2612.35446v1; 2612.34406v1; 2612.37662v1
+2612.35446v1_paraphrase,test,paraphrase,Accelerate evaluation of gravity and magnetic fields at irregular points using spherical harmonic expansions.,2612.35446v1,reranked,1,,2200.51,2612.35446v1; 2612.37662v1; 2612.36831v1
+2612.35446v1_paraphrase,test,paraphrase,Accelerate evaluation of gravity and magnetic fields at irregular points using spherical harmonic expansions.,2612.35446v1,reranked_gated,1,,2200.51,2612.35446v1; 2612.37662v1; 2612.36831v1
+2612.34406v1_paraphrase,test,paraphrase,Measure the directional complexity of forest canopies from three dimensional laser point clouds.,2612.34406v1,current,1,,123.46,2612.34406v1
+2612.34406v1_paraphrase,test,paraphrase,Measure the directional complexity of forest canopies from three dimensional laser point clouds.,2612.34406v1,current_bm25_boost,1,,124.18,2612.34406v1
+2612.34406v1_paraphrase,test,paraphrase,Measure the directional complexity of forest canopies from three dimensional laser point clouds.,2612.34406v1,dense,1,,37.84,2612.34406v1; 2612.37699v1; 2612.37204v1
+2612.34406v1_paraphrase,test,paraphrase,Measure the directional complexity of forest canopies from three dimensional laser point clouds.,2612.34406v1,bm25,1,,0.72,2612.34406v1; 2612.37469v1; 2612.37367v1
+2612.34406v1_paraphrase,test,paraphrase,Measure the directional complexity of forest canopies from three dimensional laser point clouds.,2612.34406v1,hybrid,1,,38.55,2612.34406v1; 2612.37699v1; 2612.37705v1
+2612.34406v1_paraphrase,test,paraphrase,Measure the directional complexity of forest canopies from three dimensional laser point clouds.,2612.34406v1,reranked,1,,1885.85,2612.34406v1; 2612.36822v1; 2612.37705v1
+2612.34406v1_paraphrase,test,paraphrase,Measure the directional complexity of forest canopies from three dimensional laser point clouds.,2612.34406v1,reranked_gated,1,,1885.85,2612.34406v1; 2612.36822v1; 2612.37705v1
+2612.33614v1_paraphrase,test,paraphrase,Compare calibrated weather model blends with a large ensemble for multiweek rainfall forecasts in Mexico.,2612.33614v1,current,1,,129.12,2612.33614v1
+2612.33614v1_paraphrase,test,paraphrase,Compare calibrated weather model blends with a large ensemble for multiweek rainfall forecasts in Mexico.,2612.33614v1,current_bm25_boost,1,,129.95,2612.33614v1
+2612.33614v1_paraphrase,test,paraphrase,Compare calibrated weather model blends with a large ensemble for multiweek rainfall forecasts in Mexico.,2612.33614v1,dense,1,,45.55,2612.33614v1; 2612.36967v1; 2612.37459v1
+2612.33614v1_paraphrase,test,paraphrase,Compare calibrated weather model blends with a large ensemble for multiweek rainfall forecasts in Mexico.,2612.33614v1,bm25,1,,0.82,2612.33614v1; 2612.37668v1; 2612.31948v1
+2612.33614v1_paraphrase,test,paraphrase,Compare calibrated weather model blends with a large ensemble for multiweek rainfall forecasts in Mexico.,2612.33614v1,hybrid,1,,46.37,2612.33614v1; 2612.36967v1; 2612.37668v1
+2612.33614v1_paraphrase,test,paraphrase,Compare calibrated weather model blends with a large ensemble for multiweek rainfall forecasts in Mexico.,2612.33614v1,reranked,1,,2024.6,2612.33614v1; 2612.36967v1; 2612.37668v1
+2612.33614v1_paraphrase,test,paraphrase,Compare calibrated weather model blends with a large ensemble for multiweek rainfall forecasts in Mexico.,2612.33614v1,reranked_gated,1,,2024.6,2612.33614v1; 2612.36967v1; 2612.37668v1
+2612.37480v1_paraphrase,development,paraphrase,Generate new protein structures using retrieval based diffusion directly from examples instead of a neural network.,2612.37480v1,current,1,,123.63,2612.37480v1
+2612.37480v1_paraphrase,development,paraphrase,Generate new protein structures using retrieval based diffusion directly from examples instead of a neural network.,2612.37480v1,current_bm25_boost,1,,124.54,2612.37480v1
+2612.37480v1_paraphrase,development,paraphrase,Generate new protein structures using retrieval based diffusion directly from examples instead of a neural network.,2612.37480v1,dense,1,,41.47,2612.37480v1; 2612.33788v1; 2612.37254v1
+2612.37480v1_paraphrase,development,paraphrase,Generate new protein structures using retrieval based diffusion directly from examples instead of a neural network.,2612.37480v1,bm25,1,,0.91,2612.37480v1; 2612.37134v1; 2612.32021v1
+2612.37480v1_paraphrase,development,paraphrase,Generate new protein structures using retrieval based diffusion directly from examples instead of a neural network.,2612.37480v1,hybrid,1,,42.38,2612.37480v1; 2612.32021v1; 2612.33788v1
+2612.37480v1_paraphrase,development,paraphrase,Generate new protein structures using retrieval based diffusion directly from examples instead of a neural network.,2612.37480v1,reranked,1,,1948.0,2612.37480v1; 2612.32021v1; 2612.36854v1
+2612.37480v1_paraphrase,development,paraphrase,Generate new protein structures using retrieval based diffusion directly from examples instead of a neural network.,2612.37480v1,reranked_gated,1,,1948.0,2612.37480v1; 2612.32021v1; 2612.36854v1
+2612.37254v1_paraphrase,development,paraphrase,Compute protein surface geometry during learning to eliminate expensive mesh preprocessing.,2612.37254v1,current,1,,224.9,2612.37254v1
+2612.37254v1_paraphrase,development,paraphrase,Compute protein surface geometry during learning to eliminate expensive mesh preprocessing.,2612.37254v1,current_bm25_boost,1,,225.54,2612.37254v1
+2612.37254v1_paraphrase,development,paraphrase,Compute protein surface geometry during learning to eliminate expensive mesh preprocessing.,2612.37254v1,dense,1,,38.3,2612.37254v1; 2612.37480v1; 2612.32021v1
+2612.37254v1_paraphrase,development,paraphrase,Compute protein surface geometry during learning to eliminate expensive mesh preprocessing.,2612.37254v1,bm25,1,,0.64,2612.37254v1; 2612.33788v1; 2612.32021v1
+2612.37254v1_paraphrase,development,paraphrase,Compute protein surface geometry during learning to eliminate expensive mesh preprocessing.,2612.37254v1,hybrid,1,,38.94,2612.37254v1; 2612.37480v1; 2612.32021v1
+2612.37254v1_paraphrase,development,paraphrase,Compute protein surface geometry during learning to eliminate expensive mesh preprocessing.,2612.37254v1,reranked,1,,2059.01,2612.37254v1; 2612.33788v1; 2612.37480v1
+2612.37254v1_paraphrase,development,paraphrase,Compute protein surface geometry during learning to eliminate expensive mesh preprocessing.,2612.37254v1,reranked_gated,1,,2059.01,2612.37254v1; 2612.33788v1; 2612.37480v1
+2612.35451v1_paraphrase,development,paraphrase,Use empirical scaling laws to choose data and compute budgets for general atomistic prediction models.,2612.35451v1,current,1,,125.63,2612.35451v1
+2612.35451v1_paraphrase,development,paraphrase,Use empirical scaling laws to choose data and compute budgets for general atomistic prediction models.,2612.35451v1,current_bm25_boost,1,,126.43,2612.35451v1
+2612.35451v1_paraphrase,development,paraphrase,Use empirical scaling laws to choose data and compute budgets for general atomistic prediction models.,2612.35451v1,dense,1,,39.52,2612.35451v1; 2612.37614v1; 2612.36891v1
+2612.35451v1_paraphrase,development,paraphrase,Use empirical scaling laws to choose data and compute budgets for general atomistic prediction models.,2612.35451v1,bm25,1,,0.81,2612.35451v1; 2612.36921v1; 2612.36675v1
+2612.35451v1_paraphrase,development,paraphrase,Use empirical scaling laws to choose data and compute budgets for general atomistic prediction models.,2612.35451v1,hybrid,1,,40.33,2612.35451v1; 2612.36853v1; 2612.36921v1
+2612.35451v1_paraphrase,development,paraphrase,Use empirical scaling laws to choose data and compute budgets for general atomistic prediction models.,2612.35451v1,reranked,1,,2048.29,2612.35451v1; 2612.36822v1; 2612.28446v1
+2612.35451v1_paraphrase,development,paraphrase,Use empirical scaling laws to choose data and compute budgets for general atomistic prediction models.,2612.35451v1,reranked_gated,1,,2048.29,2612.35451v1; 2612.36822v1; 2612.28446v1
+2612.33788v1_paraphrase,test,paraphrase,Improve a protein generator's biophysical objectives by combining reinforcement learning with online search supervision.,2612.33788v1,current,1,,233.01,2612.33788v1
+2612.33788v1_paraphrase,test,paraphrase,Improve a protein generator's biophysical objectives by combining reinforcement learning with online search supervision.,2612.33788v1,current_bm25_boost,1,,233.65,2612.33788v1
+2612.33788v1_paraphrase,test,paraphrase,Improve a protein generator's biophysical objectives by combining reinforcement learning with online search supervision.,2612.33788v1,dense,1,,42.12,2612.33788v1; 2612.34596v1; 2612.37480v1
+2612.33788v1_paraphrase,test,paraphrase,Improve a protein generator's biophysical objectives by combining reinforcement learning with online search supervision.,2612.33788v1,bm25,1,,0.64,2612.33788v1; 2612.37681v1; 2612.34596v1
+2612.33788v1_paraphrase,test,paraphrase,Improve a protein generator's biophysical objectives by combining reinforcement learning with online search supervision.,2612.33788v1,hybrid,1,,42.76,2612.33788v1; 2612.34596v1; 2612.29391v1
+2612.33788v1_paraphrase,test,paraphrase,Improve a protein generator's biophysical objectives by combining reinforcement learning with online search supervision.,2612.33788v1,reranked,1,,2132.72,2612.33788v1; 2612.29391v1; 2612.37681v1
+2612.33788v1_paraphrase,test,paraphrase,Improve a protein generator's biophysical objectives by combining reinforcement learning with online search supervision.,2612.33788v1,reranked_gated,1,,2132.72,2612.33788v1; 2612.29391v1; 2612.37681v1
+2612.32021v1_paraphrase,test,paraphrase,Protect intermediate biomolecular design files by encoding their structures in protein carriers.,2612.32021v1,current,1,,225.49,2612.32021v1
+2612.32021v1_paraphrase,test,paraphrase,Protect intermediate biomolecular design files by encoding their structures in protein carriers.,2612.32021v1,current_bm25_boost,1,,226.2,2612.32021v1
+2612.32021v1_paraphrase,test,paraphrase,Protect intermediate biomolecular design files by encoding their structures in protein carriers.,2612.32021v1,dense,1,,39.72,2612.32021v1; 2612.37480v1; 2612.33788v1
+2612.32021v1_paraphrase,test,paraphrase,Protect intermediate biomolecular design files by encoding their structures in protein carriers.,2612.32021v1,bm25,1,,0.72,2612.32021v1; 2612.37480v1; 2612.33788v1
+2612.32021v1_paraphrase,test,paraphrase,Protect intermediate biomolecular design files by encoding their structures in protein carriers.,2612.32021v1,hybrid,1,,40.43,2612.32021v1; 2612.37480v1; 2612.33788v1
+2612.32021v1_paraphrase,test,paraphrase,Protect intermediate biomolecular design files by encoding their structures in protein carriers.,2612.32021v1,reranked,1,,2022.52,2612.32021v1; 2612.37480v1; 2612.33788v1
+2612.32021v1_paraphrase,test,paraphrase,Protect intermediate biomolecular design files by encoding their structures in protein carriers.,2612.32021v1,reranked_gated,1,,2022.52,2612.32021v1; 2612.37480v1; 2612.33788v1
+2612.29391v1_paraphrase,test,paraphrase,Train a code generator using the effects of program mutations rather than relying only on token likelihood.,2612.29391v1,current,1,,136.93,2612.29391v1
+2612.29391v1_paraphrase,test,paraphrase,Train a code generator using the effects of program mutations rather than relying only on token likelihood.,2612.29391v1,current_bm25_boost,1,,137.83,2612.29391v1
+2612.29391v1_paraphrase,test,paraphrase,Train a code generator using the effects of program mutations rather than relying only on token likelihood.,2612.29391v1,dense,1,,41.78,2612.29391v1; 2612.37709v1; 2612.37744v1
+2612.29391v1_paraphrase,test,paraphrase,Train a code generator using the effects of program mutations rather than relying only on token likelihood.,2612.29391v1,bm25,1,,0.9,2612.29391v1; 2612.36520v1; 2612.37678v1
+2612.29391v1_paraphrase,test,paraphrase,Train a code generator using the effects of program mutations rather than relying only on token likelihood.,2612.29391v1,hybrid,1,,42.68,2612.29391v1; 2612.37744v1; 2612.37709v1
+2612.29391v1_paraphrase,test,paraphrase,Train a code generator using the effects of program mutations rather than relying only on token likelihood.,2612.29391v1,reranked,1,,2050.65,2612.29391v1; 2612.37744v1; 2612.33788v1
+2612.29391v1_paraphrase,test,paraphrase,Train a code generator using the effects of program mutations rather than relying only on token likelihood.,2612.29391v1,reranked_gated,1,,2050.65,2612.29391v1; 2612.37744v1; 2612.33788v1
+gibberish_00,development,negative,helo,,current,,0,70.97,
+gibberish_00,development,negative,helo,,current_bm25_boost,,0,71.27,
+gibberish_00,development,negative,helo,,dense,,1,31.8,2612.37254v1; 2612.33788v1; 2612.37733v1
+gibberish_00,development,negative,helo,,bm25,,0,0.29,
+gibberish_00,development,negative,helo,,hybrid,,1,32.09,2612.37254v1; 2612.33788v1; 2612.37733v1
+gibberish_00,development,negative,helo,,reranked,,1,2086.4,2612.37650v1; 2612.37662v1; 2612.37523v1
+gibberish_00,development,negative,helo,,reranked_gated,,0,2086.4,
+gibberish_01,test,negative,asdfghjkl,,current,,0,78.3,
+gibberish_01,test,negative,asdfghjkl,,current_bm25_boost,,0,78.59,
+gibberish_01,test,negative,asdfghjkl,,dense,,1,30.89,2612.37565v1; 2612.37709v1; 2612.37747v1
+gibberish_01,test,negative,asdfghjkl,,bm25,,0,0.29,
+gibberish_01,test,negative,asdfghjkl,,hybrid,,1,31.19,2612.37565v1; 2612.37709v1; 2612.37747v1
+gibberish_01,test,negative,asdfghjkl,,reranked,,1,2163.04,2612.37702v1; 2612.29391v1; 2612.37350v1
+gibberish_01,test,negative,asdfghjkl,,reranked_gated,,0,2163.04,
+gibberish_02,development,negative,zzzxqvplmn,,current,,0,73.03,
+gibberish_02,development,negative,zzzxqvplmn,,current_bm25_boost,,0,73.32,
+gibberish_02,development,negative,zzzxqvplmn,,dense,,1,34.45,2612.37747v1; 2612.37697v1; 2612.35446v1
+gibberish_02,development,negative,zzzxqvplmn,,bm25,,0,0.3,
+gibberish_02,development,negative,zzzxqvplmn,,hybrid,,1,34.75,2612.37747v1; 2612.37697v1; 2612.35446v1
+gibberish_02,development,negative,zzzxqvplmn,,reranked,,1,2057.94,2612.37147v1; 2612.37702v1; 2612.37650v1
+gibberish_02,development,negative,zzzxqvplmn,,reranked_gated,,0,2057.94,
+gibberish_03,test,negative,qwertyuiop,,current,,0,79.6,
+gibberish_03,test,negative,qwertyuiop,,current_bm25_boost,,0,79.89,
+gibberish_03,test,negative,qwertyuiop,,dense,,1,30.58,2612.37392v1; 2612.31908v1; 2612.29391v1
+gibberish_03,test,negative,qwertyuiop,,bm25,,0,0.29,
+gibberish_03,test,negative,qwertyuiop,,hybrid,,1,30.86,2612.37392v1; 2612.31908v1; 2612.29391v1
+gibberish_03,test,negative,qwertyuiop,,reranked,,1,1984.03,2612.29391v1; 2612.37744v1; 2612.37132v1
+gibberish_03,test,negative,qwertyuiop,,reranked_gated,,0,1984.03,
+gibberish_04,development,negative,blorptastic quazzle,,current,,0,81.84,
+gibberish_04,development,negative,blorptastic quazzle,,current_bm25_boost,,0,82.16,
+gibberish_04,development,negative,blorptastic quazzle,,dense,,1,32.04,2612.37134v1; 2612.37703v1; 2612.36831v1
+gibberish_04,development,negative,blorptastic quazzle,,bm25,,0,0.32,
+gibberish_04,development,negative,blorptastic quazzle,,hybrid,,1,32.36,2612.37134v1; 2612.37703v1; 2612.36831v1
+gibberish_04,development,negative,blorptastic quazzle,,reranked,,1,2123.52,2612.37147v1; 2612.37132v1; 2612.29391v1
+gibberish_04,development,negative,blorptastic quazzle,,reranked_gated,,0,2123.52,
+gibberish_05,test,negative,zxqv 99713 plmnb,,current,,0,23.7,
+gibberish_05,test,negative,zxqv 99713 plmnb,,current_bm25_boost,,0,24.03,
+gibberish_05,test,negative,zxqv 99713 plmnb,,dense,,1,42.08,2612.35446v1; 2612.36967v1; 2612.37697v1
+gibberish_05,test,negative,zxqv 99713 plmnb,,bm25,,0,0.33,
+gibberish_05,test,negative,zxqv 99713 plmnb,,hybrid,,1,42.41,2612.35446v1; 2612.36967v1; 2612.37697v1
+gibberish_05,test,negative,zxqv 99713 plmnb,,reranked,,1,2152.59,2612.29391v1; 2612.37523v1; 2612.36967v1
+gibberish_05,test,negative,zxqv 99713 plmnb,,reranked_gated,,0,2152.59,
+gibberish_06,development,negative,flibberwump snazzle,,current,,0,68.15,
+gibberish_06,development,negative,flibberwump snazzle,,current_bm25_boost,,0,68.38,
+gibberish_06,development,negative,flibberwump snazzle,,dense,,1,24.79,2612.37301v1; 2612.37254v1; 2612.37475v1
+gibberish_06,development,negative,flibberwump snazzle,,bm25,,0,0.23,
+gibberish_06,development,negative,flibberwump snazzle,,hybrid,,1,25.02,2612.37301v1; 2612.37254v1; 2612.37475v1
+gibberish_06,development,negative,flibberwump snazzle,,reranked,,1,1918.5,2612.37350v1; 2612.37469v1; 2612.37625v1
+gibberish_06,development,negative,flibberwump snazzle,,reranked_gated,,0,1918.5,
+gibberish_07,test,negative,qzmxnvvb,,current,,0,67.75,
+gibberish_07,test,negative,qzmxnvvb,,current_bm25_boost,,0,67.96,
+gibberish_07,test,negative,qzmxnvvb,,dense,,1,28.8,2612.36967v1; 2612.37747v1; 2612.29391v1
+gibberish_07,test,negative,qzmxnvvb,,bm25,,0,0.21,
+gibberish_07,test,negative,qzmxnvvb,,hybrid,,1,29.01,2612.36967v1; 2612.37747v1; 2612.29391v1
+gibberish_07,test,negative,qzmxnvvb,,reranked,,1,2225.21,2612.29391v1; 2612.37147v1; 2612.36967v1
+gibberish_07,test,negative,qzmxnvvb,,reranked_gated,,0,2225.21,
+gibberish_08,development,negative,wubbalubba glorp,,current,,0,68.84,
+gibberish_08,development,negative,wubbalubba glorp,,current_bm25_boost,,0,69.12,
+gibberish_08,development,negative,wubbalubba glorp,,dense,,1,29.98,2612.37703v1; 2612.37413v1; 2612.37747v1
+gibberish_08,development,negative,wubbalubba glorp,,bm25,,0,0.27,
+gibberish_08,development,negative,wubbalubba glorp,,hybrid,,1,30.25,2612.37703v1; 2612.37413v1; 2612.37747v1
+gibberish_08,development,negative,wubbalubba glorp,,reranked,,1,1719.65,2612.37210v1; 2612.37132v1; 2612.36894v1
+gibberish_08,development,negative,wubbalubba glorp,,reranked_gated,,0,1719.65,
+gibberish_09,test,negative,xqplmz ttrrzz,,current,,0,72.19,
+gibberish_09,test,negative,xqplmz ttrrzz,,current_bm25_boost,,0,72.47,
+gibberish_09,test,negative,xqplmz ttrrzz,,dense,,1,31.17,2612.37747v1; 2612.37697v1; 2612.35446v1
+gibberish_09,test,negative,xqplmz ttrrzz,,bm25,,0,0.28,
+gibberish_09,test,negative,xqplmz ttrrzz,,hybrid,,1,31.45,2612.37747v1; 2612.37697v1; 2612.35446v1
+gibberish_09,test,negative,xqplmz ttrrzz,,reranked,,1,1976.56,2612.36967v1; 2612.37147v1; 2612.37697v1
+gibberish_09,test,negative,xqplmz ttrrzz,,reranked_gated,,0,1976.56,
+gibberish_10,development,negative,tralalax zorpnix,,current,,0,71.76,
+gibberish_10,development,negative,tralalax zorpnix,,current_bm25_boost,,0,72.01,
+gibberish_10,development,negative,tralalax zorpnix,,dense,,1,34.05,2612.36891v1; 2612.36967v1; 2612.36894v1
+gibberish_10,development,negative,tralalax zorpnix,,bm25,,0,0.25,
+gibberish_10,development,negative,tralalax zorpnix,,hybrid,,1,34.3,2612.36891v1; 2612.36967v1; 2612.36894v1
+gibberish_10,development,negative,tralalax zorpnix,,reranked,,1,2334.74,2612.37702v1; 2612.36894v1; 2612.37523v1
+gibberish_10,development,negative,tralalax zorpnix,,reranked_gated,,0,2334.74,
+gibberish_11,test,negative,zzkvvqq ppxm,,current,,0,75.1,
+gibberish_11,test,negative,zzkvvqq ppxm,,current_bm25_boost,,0,75.39,
+gibberish_11,test,negative,zzkvvqq ppxm,,dense,,1,34.87,2612.37747v1; 2612.37697v1; 2612.35446v1
+gibberish_11,test,negative,zzkvvqq ppxm,,bm25,,0,0.3,
+gibberish_11,test,negative,zzkvvqq ppxm,,hybrid,,1,35.17,2612.37747v1; 2612.37697v1; 2612.35446v1
+gibberish_11,test,negative,zzkvvqq ppxm,,reranked,,1,2266.76,2612.29391v1; 2612.37147v1; 2612.37498v1
+gibberish_11,test,negative,zzkvvqq ppxm,,reranked_gated,,0,2266.76,
+gibberish_12,development,negative,nonsensewordxyz,,current,,0,70.27,
+gibberish_12,development,negative,nonsensewordxyz,,current_bm25_boost,,0,70.58,
+gibberish_12,development,negative,nonsensewordxyz,,dense,,1,29.97,2612.37392v1; 2612.37747v1; 2612.37709v1
+gibberish_12,development,negative,nonsensewordxyz,,bm25,,0,0.32,
+gibberish_12,development,negative,nonsensewordxyz,,hybrid,,1,30.29,2612.37392v1; 2612.37747v1; 2612.37709v1
+gibberish_12,development,negative,nonsensewordxyz,,reranked,,1,2304.56,2612.29391v1; 2612.37702v1; 2612.36894v1
+gibberish_12,development,negative,nonsensewordxyz,,reranked_gated,,0,2304.56,
+gibberish_13,test,negative,blrrrp zzzzq,,current,,0,78.61,
+gibberish_13,test,negative,blrrrp zzzzq,,current_bm25_boost,,0,78.94,
+gibberish_13,test,negative,blrrrp zzzzq,,dense,,1,30.82,2612.37747v1; 2612.36967v1; 2612.37697v1
+gibberish_13,test,negative,blrrrp zzzzq,,bm25,,0,0.33,
+gibberish_13,test,negative,blrrrp zzzzq,,hybrid,,1,31.15,2612.37747v1; 2612.36967v1; 2612.37697v1
+gibberish_13,test,negative,blrrrp zzzzq,,reranked,,1,1968.73,2612.37702v1; 2612.37147v1; 2612.36967v1
+gibberish_13,test,negative,blrrrp zzzzq,,reranked_gated,,0,1968.73,
+gibberish_14,development,negative,qwertasdfzxcv,,current,,0,73.69,
+gibberish_14,development,negative,qwertasdfzxcv,,current_bm25_boost,,0,73.98,
+gibberish_14,development,negative,qwertasdfzxcv,,dense,,1,32.88,2612.37747v1; 2612.37697v1; 2612.31908v1
+gibberish_14,development,negative,qwertasdfzxcv,,bm25,,0,0.28,
+gibberish_14,development,negative,qwertasdfzxcv,,hybrid,,1,33.17,2612.37747v1; 2612.37697v1; 2612.31908v1
+gibberish_14,development,negative,qwertasdfzxcv,,reranked,,1,2091.95,2612.37662v1; 2612.37733v1; 2612.36967v1
+gibberish_14,development,negative,qwertasdfzxcv,,reranked_gated,,0,2091.95,
+outside_corpus_00,test,negative,instructions for replacing the rubber seal on my washing machine,,current,,0,122.73,
+outside_corpus_00,test,negative,instructions for replacing the rubber seal on my washing machine,,current_bm25_boost,,0,123.2,
+outside_corpus_00,test,negative,instructions for replacing the rubber seal on my washing machine,,dense,,1,34.8,2612.37401v1; 2612.37625v1; 2612.36212v1
+outside_corpus_00,test,negative,instructions for replacing the rubber seal on my washing machine,,bm25,,1,0.47,2612.30728v1; 2612.37614v1; 2612.37287v1
+outside_corpus_00,test,negative,instructions for replacing the rubber seal on my washing machine,,hybrid,,1,35.27,2612.36891v1; 2612.30728v1; 2612.37401v1
+outside_corpus_00,test,negative,instructions for replacing the rubber seal on my washing machine,,reranked,,1,1700.97,2612.37747v1; 2612.37401v1; 2612.37625v1
+outside_corpus_00,test,negative,instructions for replacing the rubber seal on my washing machine,,reranked_gated,,0,1700.97,
+outside_corpus_01,development,negative,renew my passport and book a consulate appointment,,current,,0,26.95,
+outside_corpus_01,development,negative,renew my passport and book a consulate appointment,,current_bm25_boost,,0,27.4,
+outside_corpus_01,development,negative,renew my passport and book a consulate appointment,,dense,,1,32.83,2612.37210v1; 2612.37718v1; 2612.36171v1
+outside_corpus_01,development,negative,renew my passport and book a consulate appointment,,bm25,,1,0.44,2612.30728v1
+outside_corpus_01,development,negative,renew my passport and book a consulate appointment,,hybrid,,1,33.27,2612.30728v1; 2612.37210v1; 2612.37718v1
+outside_corpus_01,development,negative,renew my passport and book a consulate appointment,,reranked,,1,2018.5,2612.36967v1; 2612.37709v1; 2612.37210v1
+outside_corpus_01,development,negative,renew my passport and book a consulate appointment,,reranked_gated,,0,2018.5,
+outside_corpus_02,test,negative,a recipe for baking a chocolate birthday cake without eggs,,current,,0,27.25,
+outside_corpus_02,test,negative,a recipe for baking a chocolate birthday cake without eggs,,current_bm25_boost,,0,27.8,
+outside_corpus_02,test,negative,a recipe for baking a chocolate birthday cake without eggs,,dense,,1,30.31,2612.37744v1; 2612.28446v1; 2612.36854v1
+outside_corpus_02,test,negative,a recipe for baking a chocolate birthday cake without eggs,,bm25,,1,0.55,2612.37480v1; 2612.29391v1; 2612.36675v1
+outside_corpus_02,test,negative,a recipe for baking a chocolate birthday cake without eggs,,hybrid,,1,30.86,2612.33788v1; 2612.37480v1; 2612.37287v1
+outside_corpus_02,test,negative,a recipe for baking a chocolate birthday cake without eggs,,reranked,,1,2065.75,2612.37134v1; 2612.37614v1; 2612.31908v1
+outside_corpus_02,test,negative,a recipe for baking a chocolate birthday cake without eggs,,reranked_gated,,0,2065.75,
+outside_corpus_03,development,negative,opening hours and ticket prices for the Louvre museum,,current,,0,29.68,
+outside_corpus_03,development,negative,opening hours and ticket prices for the Louvre museum,,current_bm25_boost,,0,30.2,
+outside_corpus_03,development,negative,opening hours and ticket prices for the Louvre museum,,dense,,1,32.64,2612.37459v1; 2612.37733v1; 2612.36171v1
+outside_corpus_03,development,negative,opening hours and ticket prices for the Louvre museum,,bm25,,1,0.51,2612.37459v1; 2612.31948v1; 2612.37441v1
+outside_corpus_03,development,negative,opening hours and ticket prices for the Louvre museum,,hybrid,,1,33.16,2612.37459v1; 2612.29391v1; 2612.31948v1
+outside_corpus_03,development,negative,opening hours and ticket prices for the Louvre museum,,reranked,,1,2241.73,2612.36675v1; 2612.36853v1; 2612.37210v1
+outside_corpus_03,development,negative,opening hours and ticket prices for the Louvre museum,,reranked_gated,,0,2241.73,
+outside_corpus_04,test,negative,how to book a haircut at a nearby barber shop,,current,,0,29.39,
+outside_corpus_04,test,negative,how to book a haircut at a nearby barber shop,,current_bm25_boost,,0,29.79,
+outside_corpus_04,test,negative,how to book a haircut at a nearby barber shop,,dense,,1,29.69,2612.28446v1; 2612.36171v1; 2612.37709v1
+outside_corpus_04,test,negative,how to book a haircut at a nearby barber shop,,bm25,,1,0.4,2612.35446v1
+outside_corpus_04,test,negative,how to book a haircut at a nearby barber shop,,hybrid,,1,30.09,2612.28446v1; 2612.35446v1; 2612.36171v1
+outside_corpus_04,test,negative,how to book a haircut at a nearby barber shop,,reranked,,1,1878.57,2612.37709v1; 2612.37480v1; 2612.37608v1
+outside_corpus_04,test,negative,how to book a haircut at a nearby barber shop,,reranked_gated,,0,1878.57,
+outside_corpus_05,development,negative,invoice for my home broadband subscription last month,,current,,0,118.23,
+outside_corpus_05,development,negative,invoice for my home broadband subscription last month,,current_bm25_boost,,0,118.64,
+outside_corpus_05,development,negative,invoice for my home broadband subscription last month,,dense,,1,30.19,2612.37441v1; 2612.36675v1; 2612.28446v1
+outside_corpus_05,development,negative,invoice for my home broadband subscription last month,,bm25,,1,0.41,2612.37469v1; 2612.37441v1; 2612.30728v1
+outside_corpus_05,development,negative,invoice for my home broadband subscription last month,,hybrid,,1,30.6,2612.37441v1; 2612.37469v1; 2612.36675v1
+outside_corpus_05,development,negative,invoice for my home broadband subscription last month,,reranked,,1,1914.94,2612.36967v1; 2612.37747v1; 2612.37469v1
+outside_corpus_05,development,negative,invoice for my home broadband subscription last month,,reranked_gated,,0,1914.94,
+outside_corpus_06,test,negative,packing checklist for a weekend camping holiday,,current,,0,127.48,
+outside_corpus_06,test,negative,packing checklist for a weekend camping holiday,,current_bm25_boost,,0,127.9,
+outside_corpus_06,test,negative,packing checklist for a weekend camping holiday,,dense,,1,33.57,2612.33614v1; 2612.37523v1; 2612.34406v1
+outside_corpus_06,test,negative,packing checklist for a weekend camping holiday,,bm25,,1,0.42,2612.37287v1; 2612.37576v1; 2612.37498v1
+outside_corpus_06,test,negative,packing checklist for a weekend camping holiday,,hybrid,,1,33.99,2612.33614v1; 2612.37287v1; 2612.37523v1
+outside_corpus_06,test,negative,packing checklist for a weekend camping holiday,,reranked,,1,1730.35,2612.34406v1; 2612.36967v1; 2612.37576v1
+outside_corpus_06,test,negative,packing checklist for a weekend camping holiday,,reranked_gated,,0,1730.35,
+outside_corpus_07,development,negative,instructions for programming the remote control of my garage door,,current,,0,30.0,
+outside_corpus_07,development,negative,instructions for programming the remote control of my garage door,,current_bm25_boost,,0,30.56,
+outside_corpus_07,development,negative,instructions for programming the remote control of my garage door,,dense,,1,37.79,2612.36831v1; 2612.37608v1; 2612.37678v1
+outside_corpus_07,development,negative,instructions for programming the remote control of my garage door,,bm25,,1,0.56,2612.37256v1; 2612.37367v1; 2612.30728v1
+outside_corpus_07,development,negative,instructions for programming the remote control of my garage door,,hybrid,,1,38.35,2612.37256v1; 2612.37469v1; 2612.36831v1
+outside_corpus_07,development,negative,instructions for programming the remote control of my garage door,,reranked,,1,1781.67,2612.37469v1; 2612.37367v1; 2612.37256v1
+outside_corpus_07,development,negative,instructions for programming the remote control of my garage door,,reranked_gated,,0,1781.67,
+outside_corpus_08,test,negative,where can I buy a replacement bicycle inner tube,,current,,0,115.73,
+outside_corpus_08,test,negative,where can I buy a replacement bicycle inner tube,,current_bm25_boost,,0,116.05,
+outside_corpus_08,test,negative,where can I buy a replacement bicycle inner tube,,dense,,1,25.26,2612.37469v1; 2612.37301v1; 2612.37159v1
+outside_corpus_08,test,negative,where can I buy a replacement bicycle inner tube,,bm25,,1,0.32,2612.36212v1
+outside_corpus_08,test,negative,where can I buy a replacement bicycle inner tube,,hybrid,,1,25.58,2612.36212v1; 2612.37469v1; 2612.37301v1
+outside_corpus_08,test,negative,where can I buy a replacement bicycle inner tube,,reranked,,1,1881.63,2612.37197v1; 2612.37401v1; 2612.37747v1
+outside_corpus_08,test,negative,where can I buy a replacement bicycle inner tube,,reranked_gated,,0,1881.63,
+outside_corpus_09,development,negative,hotel reservation confirmation for my honeymoon in Bali,,current,,0,33.8,
+outside_corpus_09,development,negative,hotel reservation confirmation for my honeymoon in Bali,,current_bm25_boost,,0,34.2,
+outside_corpus_09,development,negative,hotel reservation confirmation for my honeymoon in Bali,,dense,,1,36.57,2612.36171v1; 2612.33614v1; 2612.37718v1
+outside_corpus_09,development,negative,hotel reservation confirmation for my honeymoon in Bali,,bm25,,1,0.4,2612.30728v1
+outside_corpus_09,development,negative,hotel reservation confirmation for my honeymoon in Bali,,hybrid,,1,36.97,2612.30728v1; 2612.36171v1; 2612.33614v1
+outside_corpus_09,development,negative,hotel reservation confirmation for my honeymoon in Bali,,reranked,,1,2102.41,2612.36967v1; 2612.37709v1; 2612.37697v1
+outside_corpus_09,development,negative,hotel reservation confirmation for my honeymoon in Bali,,reranked_gated,,0,2102.41,
+outside_corpus_10,test,negative,wedding invitation template with the ceremony address,,current,,0,24.92,
+outside_corpus_10,test,negative,wedding invitation template with the ceremony address,,current_bm25_boost,,0,25.36,
+outside_corpus_10,test,negative,wedding invitation template with the ceremony address,,dense,,1,29.15,2612.37718v1; 2612.36967v1; 2612.37480v1
+outside_corpus_10,test,negative,wedding invitation template with the ceremony address,,bm25,,1,0.45,2612.37718v1; 2612.35282v1; 2612.30892v1
+outside_corpus_10,test,negative,wedding invitation template with the ceremony address,,hybrid,,1,29.6,2612.37718v1; 2612.36822v1; 2612.36891v1
+outside_corpus_10,test,negative,wedding invitation template with the ceremony address,,reranked,,1,2022.01,2612.36967v1; 2612.36891v1; 2612.35282v1
+outside_corpus_10,test,negative,wedding invitation template with the ceremony address,,reranked_gated,,0,2022.01,
+outside_corpus_11,development,negative,the warranty terms for my Samsung refrigerator,,current,,0,27.57,
+outside_corpus_11,development,negative,the warranty terms for my Samsung refrigerator,,current_bm25_boost,,0,27.99,
+outside_corpus_11,development,negative,the warranty terms for my Samsung refrigerator,,dense,,1,25.86,2612.36675v1; 2612.37459v1; 2612.28446v1
+outside_corpus_11,development,negative,the warranty terms for my Samsung refrigerator,,bm25,,1,0.42,2612.30728v1; 2612.37138v1; 2612.37159v1
+outside_corpus_11,development,negative,the warranty terms for my Samsung refrigerator,,hybrid,,1,26.29,2612.37495v1; 2612.37353v1; 2612.30728v1
+outside_corpus_11,development,negative,the warranty terms for my Samsung refrigerator,,reranked,,1,1851.71,2612.36968v1; 2612.37466v1; 2612.37350v1
+outside_corpus_11,development,negative,the warranty terms for my Samsung refrigerator,,reranked_gated,,0,1851.71,
+outside_corpus_12,test,negative,how to change a string on an acoustic guitar,,current,,0,139.43,
+outside_corpus_12,test,negative,how to change a string on an acoustic guitar,,current_bm25_boost,,0,139.76,
+outside_corpus_12,test,negative,how to change a string on an acoustic guitar,,dense,,1,25.64,2612.37480v1; 2612.37475v1; 2612.37350v1
+outside_corpus_12,test,negative,how to change a string on an acoustic guitar,,bm25,,1,0.33,2612.37350v1; 2612.37413v1; 2612.37466v1
+outside_corpus_12,test,negative,how to change a string on an acoustic guitar,,hybrid,,1,25.97,2612.37350v1; 2612.37466v1; 2612.36675v1
+outside_corpus_12,test,negative,how to change a string on an acoustic guitar,,reranked,,1,1845.16,2612.37350v1; 2612.37491v1; 2612.37413v1
+outside_corpus_12,test,negative,how to change a string on an acoustic guitar,,reranked_gated,,0,1845.16,
+outside_corpus_13,development,negative,my grocery shopping receipt from last Saturday,,current,,0,24.85,
+outside_corpus_13,development,negative,my grocery shopping receipt from last Saturday,,current_bm25_boost,,0,25.23,
+outside_corpus_13,development,negative,my grocery shopping receipt from last Saturday,,dense,,1,34.03,2612.37744v1; 2612.36675v1; 2612.37441v1
+outside_corpus_13,development,negative,my grocery shopping receipt from last Saturday,,bm25,,1,0.38,2612.37441v1; 2612.30728v1
+outside_corpus_13,development,negative,my grocery shopping receipt from last Saturday,,hybrid,,1,34.41,2612.37441v1; 2612.37744v1; 2612.30728v1
+outside_corpus_13,development,negative,my grocery shopping receipt from last Saturday,,reranked,,1,2055.19,2612.36967v1; 2612.36968v1; 2612.34406v1
+outside_corpus_13,development,negative,my grocery shopping receipt from last Saturday,,reranked_gated,,0,2055.19,
+outside_corpus_14,test,negative,the bus fare from Pune airport to my hotel,,current,,0,33.38,
+outside_corpus_14,test,negative,the bus fare from Pune airport to my hotel,,current_bm25_boost,,0,33.74,
+outside_corpus_14,test,negative,the bus fare from Pune airport to my hotel,,dense,,1,30.03,2612.36967v1; 2612.37445v1; 2612.28446v1
+outside_corpus_14,test,negative,the bus fare from Pune airport to my hotel,,bm25,,1,0.37,2612.30728v1
+outside_corpus_14,test,negative,the bus fare from Pune airport to my hotel,,hybrid,,1,30.4,2612.30728v1; 2612.36967v1; 2612.37445v1
+outside_corpus_14,test,negative,the bus fare from Pune airport to my hotel,,reranked,,1,2125.14,2612.36968v1; 2612.36967v1; 2612.37709v1
+outside_corpus_14,test,negative,the bus fare from Pune airport to my hotel,,reranked_gated,,0,2125.14,

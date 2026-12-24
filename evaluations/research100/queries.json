@@ -1,0 +1,2102 @@
+[
+  {
+    "id": "2612.37744v1_title",
+    "field": "machine_learning",
+    "target": "2612.37744v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37744v1_paraphrase",
+    "field": "machine_learning",
+    "target": "2612.37744v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "How can one mixture of experts checkpoint support devices with different memory capacities?",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37718v1_title",
+    "field": "machine_learning",
+    "target": "2612.37718v1",
+    "kind": "title",
+    "split": "development",
+    "query": "DReg: Distributional Registration for Dynamic Risk Prediction with an Unknown Time Origin",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37718v1_paraphrase",
+    "field": "machine_learning",
+    "target": "2612.37718v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Predict disease risk when the recorded onset time is uncertain using biomarker histories.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37709v1_title",
+    "field": "machine_learning",
+    "target": "2612.37709v1",
+    "kind": "title",
+    "split": "development",
+    "query": "FuseSpec: Draft and Verify in Parallel with a Unified Model for Efficient Self-Speculative Decoding",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37709v1_paraphrase",
+    "field": "machine_learning",
+    "target": "2612.37709v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Speed up language generation by drafting the next tokens while checking the current proposal.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37697v1_title",
+    "field": "machine_learning",
+    "target": "2612.37697v1",
+    "kind": "title",
+    "split": "test",
+    "query": "VoxWM: A Self-Evolving Voxel World Model",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37697v1_paraphrase",
+    "field": "machine_learning",
+    "target": "2612.37697v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Keep an editable three dimensional environment consistent when a viewer leaves and returns.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37681v1_title",
+    "field": "machine_learning",
+    "target": "2612.37681v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Learning Conditional and Joint Transmitter Placement from City Maps",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37681v1_paraphrase",
+    "field": "machine_learning",
+    "target": "2612.37681v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Choose interacting radio transmitter locations directly from a city layout without an expensive search.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37678v1_title",
+    "field": "machine_learning",
+    "target": "2612.37678v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Source-Relative Conditioning for Learning Solution Operators in Heterogeneous Media",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37678v1_paraphrase",
+    "field": "machine_learning",
+    "target": "2612.37678v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Tell a convolutional surrogate where a moving heat source lies in a nonuniform material.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37670v1_title",
+    "field": "machine_learning",
+    "target": "2612.37670v1",
+    "kind": "title",
+    "split": "test",
+    "query": "OTLA: Weighted Layer Alignment via Optimal Transport for Model Transfer Across Depths",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37670v1_paraphrase",
+    "field": "machine_learning",
+    "target": "2612.37670v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Transfer learned task weight changes between neural networks that have different numbers of layers.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37705v1_title",
+    "field": "electrical_engineering",
+    "target": "2612.37705v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Propagation-Guided Residual Learning from Sparse Measurements for Indoor Path-Loss Maps across Unseen Frequencies and Antennas",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37705v1_paraphrase",
+    "field": "electrical_engineering",
+    "target": "2612.37705v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Adapt indoor radio attenuation predictions to unfamiliar antennas using a few measured locations.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37699v1_title",
+    "field": "electrical_engineering",
+    "target": "2612.37699v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Shape from Radar: Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37699v1_paraphrase",
+    "field": "electrical_engineering",
+    "target": "2612.37699v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Recover scene geometry from hundreds of rotating millimeter wave radar views in bad weather.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37491v1_title",
+    "field": "electrical_engineering",
+    "target": "2612.37491v1",
+    "kind": "title",
+    "split": "development",
+    "query": "One-Bit Modulo Fold-Flag Architecture for Band-Limited Signal Reconstruction",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37491v1_paraphrase",
+    "field": "electrical_engineering",
+    "target": "2612.37491v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Distinguish zero crossings from folding events when reconstructing signals using a one bit converter.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37445v1_title",
+    "field": "electrical_engineering",
+    "target": "2612.37445v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Learning Bundle Auctions for KV-Cache Trading Across Handovers in Vehicular Edge LLM Services",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37445v1_paraphrase",
+    "field": "electrical_engineering",
+    "target": "2612.37445v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Price language model cache memory bundles as vehicles move between edge computing servers.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37367v1_title",
+    "field": "electrical_engineering",
+    "target": "2612.37367v1",
+    "kind": "title",
+    "split": "test",
+    "query": "A Novel Low-Complexity ISAC Beamforming for Multiuser Massive MIMO",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37367v1_paraphrase",
+    "field": "electrical_engineering",
+    "target": "2612.37367v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Reduce the computation needed to steer massive antenna arrays for simultaneous radar and communications.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37353v1_title",
+    "field": "electrical_engineering",
+    "target": "2612.37353v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Target Detection using Denoising Score Matching",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37353v1_paraphrase",
+    "field": "electrical_engineering",
+    "target": "2612.37353v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Detect weak targets in hyperspectral images by learning the background distribution with a diffusion score model.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37256v1_title",
+    "field": "electrical_engineering",
+    "target": "2612.37256v1",
+    "kind": "title",
+    "split": "test",
+    "query": "On the Performance of Joint Power Control and Distributed MMSE Design in Uplink Cell-Free Massive MIMO",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37256v1_paraphrase",
+    "field": "electrical_engineering",
+    "target": "2612.37256v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Reduce interference and transmission power by jointly optimizing distributed uplink receivers and user powers.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37751v1_title",
+    "field": "astronomy",
+    "target": "2612.37751v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Two Space Telescopes, Three Detection Methods, and a Pair of Transiting Brown Dwarfs on Eccentric 100-Day Orbits",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37751v1_paraphrase",
+    "field": "astronomy",
+    "target": "2612.37751v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Confirm long period eclipsing brown dwarfs by combining transit observations with stellar motion measurements.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37733v1_title",
+    "field": "astronomy",
+    "target": "2612.37733v1",
+    "kind": "title",
+    "split": "development",
+    "query": "$\\textit{Roman Space Telescope}$ Characterization of Distant Activity in Comet C/2024 R4 (PANSTARRS) at 5.3 au",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37733v1_paraphrase",
+    "field": "astronomy",
+    "target": "2612.37733v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Observe how an icy comet releases material while it is still more than five astronomical units from the Sun.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37695v1_title",
+    "field": "astronomy",
+    "target": "2612.37695v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Validating Gaia's Cold Jupiters around Hot Stars with Pulsation Timing",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37695v1_paraphrase",
+    "field": "astronomy",
+    "target": "2612.37695v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Check giant planet candidates around pulsating hot stars using changes in the timing of their pulsations.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37662v1_title",
+    "field": "astronomy",
+    "target": "2612.37662v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Exoplanet atmospheric characterization with ELT/MICADO through simulated long-slit spectroscopy of AF Lep b",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37662v1_paraphrase",
+    "field": "astronomy",
+    "target": "2612.37662v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Simulate how a very large telescope can measure the atmosphere of the directly imaged planet AF Lep b.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37650v1_title",
+    "field": "astronomy",
+    "target": "2612.37650v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Eccentricities of the Gaia DR4 Gold Sample: Evidence for Distinct Giant and Super-Giant Planet Populations",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37650v1_paraphrase",
+    "field": "astronomy",
+    "target": "2612.37650v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Use stellar astrometry to distinguish eccentricity populations of giant planets with different masses.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37523v1_title",
+    "field": "astronomy",
+    "target": "2612.37523v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Prospects for Exoplanet Atmospheric Characterization with the Proposed 13.7 m National Large Optical-Infrared Telescope (NLOT)",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37523v1_paraphrase",
+    "field": "astronomy",
+    "target": "2612.37523v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Assess whether a large telescope in Hanle can detect molecules in exoplanet atmospheres using high resolution spectra.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37210v1_title",
+    "field": "astronomy",
+    "target": "2612.37210v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Linear and KAM stability of spatial three-body orbits, and their continuation to unequal masses",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37210v1_paraphrase",
+    "field": "astronomy",
+    "target": "2612.37210v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Find stable spatial three body configurations that survive when the bodies have unequal masses.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37747v1_title",
+    "field": "materials_science",
+    "target": "2612.37747v1",
+    "kind": "title",
+    "split": "development",
+    "query": "The Non-Abelian Quantum Geometry of the Intrinsic Spin Hall Effect",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37747v1_paraphrase",
+    "field": "materials_science",
+    "target": "2612.37747v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Explain conserved spin transport using non Abelian geometry in the spin Hall effect.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37614v1_title",
+    "field": "materials_science",
+    "target": "2612.37614v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Multimodal Autonomous Exploration of the Time-Temperature Parameter Space for Thin-Film Solid-State Metal Dealloying",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37614v1_paraphrase",
+    "field": "materials_science",
+    "target": "2612.37614v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Let X ray measurements autonomously select heating times and temperatures for metal thin film dealloying.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37576v1_title",
+    "field": "materials_science",
+    "target": "2612.37576v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Ferroelectric hysteresis measurements: the good, the bad, the ugly",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37576v1_paraphrase",
+    "field": "materials_science",
+    "target": "2612.37576v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "How can measurements distinguish genuine ferroelectric switching from misleading electrical hysteresis loops?",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37498v1_title",
+    "field": "materials_science",
+    "target": "2612.37498v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Shape Matters: Effects of Molecular Weight Distribution on Phase Selection in Disperse Diblock Copolymers",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37498v1_paraphrase",
+    "field": "materials_science",
+    "target": "2612.37498v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Explain how the shape of polymer chain length distributions selects different spherical crystal packings.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37475v1_title",
+    "field": "materials_science",
+    "target": "2612.37475v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Handedness-odd photoinjection from coherent phonon rotation in BaTiO$_3$",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37475v1_paraphrase",
+    "field": "materials_science",
+    "target": "2612.37475v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Detect opposite directions of ionic rotation through light induced electrical currents in barium titanate.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37301v1_title",
+    "field": "materials_science",
+    "target": "2612.37301v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Reusing Stochastic Models: Path Experts, Their Interaction, and Competing Instantons",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37301v1_paraphrase",
+    "field": "materials_science",
+    "target": "2612.37301v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Combine stochastic models of the same process to estimate interacting rare event pathways.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37287v1_title",
+    "field": "materials_science",
+    "target": "2612.37287v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Model-Free Stability Rules in Intermetallics from Simple Geometrical Packing",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37287v1_paraphrase",
+    "field": "materials_science",
+    "target": "2612.37287v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Predict stable intermetallic crystal structures using simple atomic geometry without fitting a learned model.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37625v1_title",
+    "field": "fluid_dynamics",
+    "target": "2612.37625v1",
+    "kind": "title",
+    "split": "development",
+    "query": "A Multidimensional Kinetic-Continuum Framework for Sessile-Droplet Evaporation with Interfacial Temperature Discontinuity",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37625v1_paraphrase",
+    "field": "fluid_dynamics",
+    "target": "2612.37625v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Why can the temperature jump across an evaporating droplet interface have either sign?",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37495v1_title",
+    "field": "fluid_dynamics",
+    "target": "2612.37495v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Gauge-invariant hydrodynamic theory of premixed flames beyond the Markstein approximation",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37495v1_paraphrase",
+    "field": "fluid_dynamics",
+    "target": "2612.37495v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Describe how flame front diffusion stabilizes short wavelength disturbances in premixed combustion.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37450v1_title",
+    "field": "fluid_dynamics",
+    "target": "2612.37450v1",
+    "kind": "title",
+    "split": "development",
+    "query": "From confined active rotors to vortex tripoles, self-rotating droplets with edge currents, and gyromers",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37450v1_paraphrase",
+    "field": "fluid_dynamics",
+    "target": "2612.37450v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Explain spontaneously rotating and elongated active droplets with currents along their boundaries.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37401v1_title",
+    "field": "fluid_dynamics",
+    "target": "2612.37401v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Measurement of elastohydrodynamic adhesion in normal lubrication",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37401v1_paraphrase",
+    "field": "fluid_dynamics",
+    "target": "2612.37401v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Measure the viscous adhesion between a hard sphere and a deformable surface in liquid.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37350v1_title",
+    "field": "fluid_dynamics",
+    "target": "2612.37350v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Acoustic perturbation equations with a variable-density operator for single-source analysis of combustion noise",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37350v1_paraphrase",
+    "field": "fluid_dynamics",
+    "target": "2612.37350v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Correct low frequency combustion sound predictions by changing the density operator in acoustic equations.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37147v1_title",
+    "field": "fluid_dynamics",
+    "target": "2612.37147v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Rotational symmetry and optimal shear dispersion in multiple-relaxation-time regularized lattice Boltzmann models on D3Q27",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37147v1_paraphrase",
+    "field": "fluid_dynamics",
+    "target": "2612.37147v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Tune lattice Boltzmann relaxation parameters to reduce directional errors in shear diffusion.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37116v1_title",
+    "field": "fluid_dynamics",
+    "target": "2612.37116v1",
+    "kind": "title",
+    "split": "test",
+    "query": "A ternary phase-field model for evaporation-induced salt precipitation: Sharp-interface asymptotics and numerical verification",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37116v1_paraphrase",
+    "field": "fluid_dynamics",
+    "target": "2612.37116v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Model salt crystals forming in pores as liquid evaporates and blocks passages between grains.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37469v1_title",
+    "field": "optics",
+    "target": "2612.37469v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Broadband Mid-Infrared Silicon 3-dB Directional Coupler with FAQUAD Mode Evolution and Compact Euler Access Bends",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37469v1_paraphrase",
+    "field": "optics",
+    "target": "2612.37469v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Design a compact silicon component that divides mid infrared light evenly over a wide wavelength range.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37340v1_title",
+    "field": "optics",
+    "target": "2612.37340v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Boundary Conditions as Architectural Priors for Data-Efficient Neural Surrogate Modeling of Metasurface Near Fields",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37340v1_paraphrase",
+    "field": "optics",
+    "target": "2612.37340v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Predict electromagnetic fields near patterned surfaces with less training data by choosing physical boundary padding.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37159v1_title",
+    "field": "optics",
+    "target": "2612.37159v1",
+    "kind": "title",
+    "split": "development",
+    "query": "From photonic crystal to differential geometry: metric-free discrete electrodynamics of a cylindrical fiber Bragg grating",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37159v1_paraphrase",
+    "field": "optics",
+    "target": "2612.37159v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Use a geometric discrete formulation of Maxwell equations to calculate modes of a cylindrical optical grating.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37138v1_title",
+    "field": "optics",
+    "target": "2612.37138v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Quantum Fisher information description of decoherence and fluctuation forces",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37138v1_paraphrase",
+    "field": "optics",
+    "target": "2612.37138v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Connect loss of quantum coherence and thermal electromagnetic forces to information stored in the environment.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37134v1_title",
+    "field": "optics",
+    "target": "2612.37134v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Physics-informed neural modeling of confocal point spread functions for image formation and deconvolution",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37134v1_paraphrase",
+    "field": "optics",
+    "target": "2612.37134v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Learn the blur of a confocal microscope using the wave equation and use it to deconvolve images.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37132v1_title",
+    "field": "optics",
+    "target": "2612.37132v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Heralded Spontaneous Raman Spectroscopy",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37132v1_paraphrase",
+    "field": "optics",
+    "target": "2612.37132v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Suppress noise in molecular Raman measurements by correlating Stokes and anti Stokes photon pairs.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37034v1_title",
+    "field": "optics",
+    "target": "2612.37034v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Topological Reversals in Poynting-Vector Skyrmions Driven by Spin-Orbit Interaction",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37034v1_paraphrase",
+    "field": "optics",
+    "target": "2612.37034v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Reverse topological charge in optical energy flow by combining structured light and spin orbit interaction.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37721v1_title",
+    "field": "medical_physics",
+    "target": "2612.37721v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Development and Validation of an Ex Vivo Porcine Uterine Model for Hysteroscopic Myomectomy",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37721v1_paraphrase",
+    "field": "medical_physics",
+    "target": "2612.37721v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Assess a pig uterus preparation for realistic surgical fibroid removal training and instrument evaluation.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37702v1_title",
+    "field": "medical_physics",
+    "target": "2612.37702v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Self-gated free-running 3-D zero-echo-time cardiac MRI in mice",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37702v1_paraphrase",
+    "field": "medical_physics",
+    "target": "2612.37702v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Obtain three dimensional images of a mouse heart without implanted electrocardiogram timing needles.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37565v1_title",
+    "field": "medical_physics",
+    "target": "2612.37565v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Rethinking Isotropic Resampling: Training-Free Native-Grid Segmentation of Thick-Slice Brain Tumor MRI",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37565v1_paraphrase",
+    "field": "medical_physics",
+    "target": "2612.37565v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Apply a pretrained brain tumor segmentation network directly to scans with thick slices without resampling.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37197v1_title",
+    "field": "medical_physics",
+    "target": "2612.37197v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Logarithmic Bias at Low First-Harmonic SNR in X-ray Grating Interferometry",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37197v1_paraphrase",
+    "field": "medical_physics",
+    "target": "2612.37197v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Quantify bias in dark field X ray measurements when fringe visibility approaches the noise level.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36520v1_title",
+    "field": "medical_physics",
+    "target": "2612.36520v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Investigation on the radiobiological effects of BNCT for the construction of an accelerator-based BNCT facility",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36520v1_paraphrase",
+    "field": "medical_physics",
+    "target": "2612.36520v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Simulate cellular DNA damage from boron neutron capture irradiation for a proposed accelerator facility.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36212v1_title",
+    "field": "medical_physics",
+    "target": "2612.36212v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Anatomical--Functional Perforator Correspondence Measurement by Multimodal DIRT--CTA Fusion in DIEP Flap Planning",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36212v1_paraphrase",
+    "field": "medical_physics",
+    "target": "2612.36212v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Match surface thermal hotspots to blood vessels on angiography images when planning a tissue flap.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36164v1_title",
+    "field": "medical_physics",
+    "target": "2612.36164v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Analytical Modeling of Effective Aperture in Implanted Antennas for Wireless Powering Assessment",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36164v1_paraphrase",
+    "field": "medical_physics",
+    "target": "2612.36164v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Estimate radio frequency power received by a buried medical antenna while accounting for tissue depth.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37634v1_title",
+    "field": "neuroscience",
+    "target": "2612.37634v1",
+    "kind": "title",
+    "split": "development",
+    "query": "From Semblions to Language in the Motivated Emotional Mind Model",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37634v1_paraphrase",
+    "field": "neuroscience",
+    "target": "2612.37634v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Simulate how embodied agents develop simple communication using emotional motivation and associative memories.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37608v1_title",
+    "field": "neuroscience",
+    "target": "2612.37608v1",
+    "kind": "title",
+    "split": "development",
+    "query": "A witness of nonclassical information integration in artificial and living systems",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37608v1_paraphrase",
+    "field": "neuroscience",
+    "target": "2612.37608v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Design an experimental witness that distinguishes classical from quantum information integration in neural systems.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37466v1_title",
+    "field": "neuroscience",
+    "target": "2612.37466v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Plasticity, dynamical stability, and criticality as distinct coordinates of change",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37466v1_paraphrase",
+    "field": "neuroscience",
+    "target": "2612.37466v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Separate the roles of plasticity, dynamical stability and criticality in a system's capacity to change.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37413v1_title",
+    "field": "neuroscience",
+    "target": "2612.37413v1",
+    "kind": "title",
+    "split": "test",
+    "query": "The other side of plasticity: when change turns inside",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37413v1_paraphrase",
+    "field": "neuroscience",
+    "target": "2612.37413v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Explain how weakened coupling can create internal alternatives while a collective state remains stable.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37392v1_title",
+    "field": "neuroscience",
+    "target": "2612.37392v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Correlation structures in English through the lens of large language models",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37392v1_paraphrase",
+    "field": "neuroscience",
+    "target": "2612.37392v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Measure how the uncertainty of English characters decreases as language models observe longer contexts.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37204v1_title",
+    "field": "neuroscience",
+    "target": "2612.37204v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Probing the Representational Structure of Food and Social Craving in the Human Brain",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37204v1_paraphrase",
+    "field": "neuroscience",
+    "target": "2612.37204v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Compare brain representations of food after fasting and social interaction after isolation.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36894v1_title",
+    "field": "neuroscience",
+    "target": "2612.36894v1",
+    "kind": "title",
+    "split": "test",
+    "query": "A systems-level perspective on C. elegans sensorium through entropy triangles and concept lattices",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36894v1_paraphrase",
+    "field": "neuroscience",
+    "target": "2612.36894v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Explain how a worm's sensory neurons encode chemical identity and intensity with distributed responses.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37596v1_title",
+    "field": "ecology",
+    "target": "2612.37596v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Structuring contact matrices only by age biases epidemic model outcomes",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37596v1_paraphrase",
+    "field": "ecology",
+    "target": "2612.37596v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Why do epidemic models become biased when contact matrices ignore individual differences within age groups?",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37104v1_title",
+    "field": "ecology",
+    "target": "2612.37104v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Brief Announcement: On the Linearity of the Number of Mediators of Co-dependent Microbial Consortia",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37104v1_paraphrase",
+    "field": "ecology",
+    "target": "2612.37104v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Determine how many chemical mediators are needed to sustain mutually dependent microbial strains.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.35821v1_title",
+    "field": "ecology",
+    "target": "2612.35821v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Minimal kernel for nonlocal pattern formation in population dynamics",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.35821v1_paraphrase",
+    "field": "ecology",
+    "target": "2612.35821v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Study traveling population patterns using a competition kernel with three localized interactions.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.35282v1_title",
+    "field": "ecology",
+    "target": "2612.35282v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Interspecies Taxis Promotes Diversity",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.35282v1_paraphrase",
+    "field": "ecology",
+    "target": "2612.35282v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "How do organisms moving toward prey or away from predators maintain species diversity?",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.34596v1_title",
+    "field": "ecology",
+    "target": "2612.34596v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Navigating Molecular Fitness Landscapes: Epistatic Barriers, Mutation Operators, and Assay-Limited Search",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.34596v1_paraphrase",
+    "field": "ecology",
+    "target": "2612.34596v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Explore how mutation choices and limited experimental assays constrain directed molecular evolution.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.34395v1_title",
+    "field": "ecology",
+    "target": "2612.34395v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Phase transitions in stochastic evolutionary games with heterogeneous players and quenched disorder",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.34395v1_paraphrase",
+    "field": "ecology",
+    "target": "2612.34395v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Find phase transitions in spatial evolutionary games with fixed disorder and heterogeneous players.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.33813v1_title",
+    "field": "ecology",
+    "target": "2612.33813v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Fractals and mirrors in evolutionary kaleidoscopes",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.33813v1_paraphrase",
+    "field": "ecology",
+    "target": "2612.33813v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Explain fractal invasion fronts and mirror symmetries in spatial cooperation games.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37703v1_title",
+    "field": "chemistry",
+    "target": "2612.37703v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Economised open path integrals for nuclear momentum distributions",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37703v1_paraphrase",
+    "field": "chemistry",
+    "target": "2612.37703v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Calculate nuclear momentum distributions with reduced cost path integrals for confined water and hydrogen bonds.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37226v1_title",
+    "field": "chemistry",
+    "target": "2612.37226v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Single-particle energy renormalization limits coupled-cluster theory for metals",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37226v1_paraphrase",
+    "field": "chemistry",
+    "target": "2612.37226v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Explain why renormalized single electron energies limit coupled cluster calculations for metallic systems.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37047v1_title",
+    "field": "chemistry",
+    "target": "2612.37047v1",
+    "kind": "title",
+    "split": "development",
+    "query": "What is the best density functional for adsorption? Assessment on CADS36",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37047v1_paraphrase",
+    "field": "chemistry",
+    "target": "2612.37047v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Compare density functional approximations for molecules binding to surfaces using adsorption reference energies.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36891v1_title",
+    "field": "chemistry",
+    "target": "2612.36891v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Explicit Long-Range Electrostatics in GRACE via Learned Born Effective Charges",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36891v1_paraphrase",
+    "field": "chemistry",
+    "target": "2612.36891v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Add long distance electrostatic forces to a learned atomic potential to recover polar phonon splitting.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36854v1_title",
+    "field": "chemistry",
+    "target": "2612.36854v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Accurate fermion nodes in diffusion Monte Carlo from a thousand parameters",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36854v1_paraphrase",
+    "field": "chemistry",
+    "target": "2612.36854v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Build accurate electron wavefunction nodal surfaces using simple pair correlations in diffusion Monte Carlo.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36853v1_title",
+    "field": "chemistry",
+    "target": "2612.36853v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Scaling Hessian Interatomic Potentials via Self-Distillation",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36853v1_paraphrase",
+    "field": "chemistry",
+    "target": "2612.36853v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Predict molecular energy second derivatives at large atom counts using self distillation.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36831v1_title",
+    "field": "chemistry",
+    "target": "2612.36831v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Efficient Orientation Averaging of Proton-Induced Molecular Excitation Cross Sections",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36831v1_paraphrase",
+    "field": "chemistry",
+    "target": "2612.36831v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Reduce the collision trajectories required to average proton induced molecular excitation over orientations.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37668v1_title",
+    "field": "statistics",
+    "target": "2612.37668v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Gene-level burden of hypomorphic variation in rare-disease cohorts with external controls: a Bayesian hurdle model with calibrated within-cohort evidence",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37668v1_paraphrase",
+    "field": "statistics",
+    "target": "2612.37668v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Distinguish rare disease genetic burden from cohort differences using a Bayesian hurdle model and family transmissions.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37459v1_title",
+    "field": "statistics",
+    "target": "2612.37459v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Forecasting Electricity Prices via a Smooth Transition Regression Model",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37459v1_paraphrase",
+    "field": "statistics",
+    "target": "2612.37459v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Forecast day ahead power prices with an interpretable regression that changes smoothly between market regimes.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37371v1_title",
+    "field": "statistics",
+    "target": "2612.37371v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Monte Carlo Estimation of Earliest Activation Sites and Scar Assessment in Electrocardiographic Imaging",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37371v1_paraphrase",
+    "field": "statistics",
+    "target": "2612.37371v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Infer how many cardiac activation sites exist and where scars lie using electrocardiographic imaging.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36968v1_title",
+    "field": "statistics",
+    "target": "2612.36968v1",
+    "kind": "title",
+    "split": "test",
+    "query": "A doubly contaminated normal distribution and its finite mixture model",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36968v1_paraphrase",
+    "field": "statistics",
+    "target": "2612.36968v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Cluster heavy tailed multivariate observations while separating different kinds of contamination.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36967v1_title",
+    "field": "statistics",
+    "target": "2612.36967v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Modeling Zeros, Positive values, and Heavy Tails: A Zero-Adjusted Gamma-Pareto Regression Approach",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36967v1_paraphrase",
+    "field": "statistics",
+    "target": "2612.36967v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Correct precipitation forecasts that contain many zero values and occasional extreme positive rainfall.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36675v1_title",
+    "field": "statistics",
+    "target": "2612.36675v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Relational Hyperevent Stochastic Blockmodels for Temporal Hypergraphs",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36675v1_paraphrase",
+    "field": "statistics",
+    "target": "2612.36675v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Model timed group interactions while separating latent community membership from historical network effects.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37567v1_title",
+    "field": "economics",
+    "target": "2612.37567v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Measuring Disruptive Innovation with Semantic Links",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37567v1_paraphrase",
+    "field": "economics",
+    "target": "2612.37567v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Measure how disruptive patents are using semantic links instead of differences in citation behavior.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37550v1_title",
+    "field": "economics",
+    "target": "2612.37550v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Who Controls Global Production? Production and Ownership Networks in the Electronics Sector",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37550v1_paraphrase",
+    "field": "economics",
+    "target": "2612.37550v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Compare where electronics are manufactured with which countries own the companies controlling production.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37441v1_title",
+    "field": "economics",
+    "target": "2612.37441v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Beyond the Price at the Pump: Energy News and Inflation Expectations",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37441v1_paraphrase",
+    "field": "economics",
+    "target": "2612.37441v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Explain how newspaper coverage of energy costs changes household and firm inflation expectations.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.34878v1_title",
+    "field": "economics",
+    "target": "2612.34878v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Accounting for the cesarean section surge in Uruguay (2002-2024): decomposition evidence from a national birth registry",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.34878v1_paraphrase",
+    "field": "economics",
+    "target": "2612.34878v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Decompose the causes of rising cesarean delivery rates using Uruguay's national birth records.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.34847v1_title",
+    "field": "economics",
+    "target": "2612.34847v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Estimating the Economic Complexity of Services through the Organization of Work",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.34847v1_paraphrase",
+    "field": "economics",
+    "target": "2612.34847v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Measure the economic complexity of services using the industries and occupations making up jobs.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.35564v1_title",
+    "field": "economics",
+    "target": "2612.35564v1",
+    "kind": "title",
+    "split": "test",
+    "query": "What Interdisciplinarity Scores Hide: Decomposing Rao-Stirling Diversity and Its Association with Citations",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.35564v1_paraphrase",
+    "field": "economics",
+    "target": "2612.35564v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Separate the components of interdisciplinary diversity scores to understand their different relationships with citations.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.31948v1_title",
+    "field": "finance",
+    "target": "2612.31948v1",
+    "kind": "title",
+    "split": "development",
+    "query": "How Much Do You Earn as a Stock Trader? Investment Performance, Trading Costs, and the Implicit Wage of Individual Investors",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.31948v1_paraphrase",
+    "field": "finance",
+    "target": "2612.31948v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Estimate the earnings from an individual investor's trading labor after expenses and time spent researching.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.31908v1_title",
+    "field": "finance",
+    "target": "2612.31908v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Rank-dependent utility maximization under a variance constraint",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.31908v1_paraphrase",
+    "field": "finance",
+    "target": "2612.31908v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Choose investment payoffs under rank dependent preferences while limiting the variance of final wealth.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.30892v1_title",
+    "field": "finance",
+    "target": "2612.30892v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Beyond regulatory VaR: The impact of internal ES on portfolio selection",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.30892v1_paraphrase",
+    "field": "finance",
+    "target": "2612.30892v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Study portfolio choices under both value at risk regulations and internal expected shortfall limits.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.30728v1_title",
+    "field": "finance",
+    "target": "2612.30728v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Building AI Agents for Nonstationary Environments in Finance and Beyond",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.30728v1_paraphrase",
+    "field": "finance",
+    "target": "2612.30728v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Choose reinforcement learning methods when changing financial data can reverse the best available action.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.28446v1_title",
+    "field": "finance",
+    "target": "2612.28446v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Conic Reformulations and Lagrangian Decomposition for the Multiproduct Newsvendor Problem with a Fixed-Cost Budget Constraint",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.28446v1_paraphrase",
+    "field": "finance",
+    "target": "2612.28446v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Select products and inventory amounts when a retailer faces capacity limits and fixed stocking costs.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.26674v1_title",
+    "field": "finance",
+    "target": "2612.26674v1",
+    "kind": "title",
+    "split": "test",
+    "query": "On the Geometry of Signal-Driven Allocations: Between Mean-Variance and Isotropy",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.26674v1_paraphrase",
+    "field": "finance",
+    "target": "2612.26674v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Reduce fragile portfolio risk concentration caused by correlated prediction errors in trading signals.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36921v1_title",
+    "field": "geophysics",
+    "target": "2612.36921v1",
+    "kind": "title",
+    "split": "development",
+    "query": "A Heterogeneous Graph Neural Network for Nonergodic Ground-Motion Prediction: Resolving Station Response and Its Deep-Basin Signature",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36921v1_paraphrase",
+    "field": "geophysics",
+    "target": "2612.36921v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Predict earthquake shaking by separating source, propagation path and seismic station response in a graph network.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36822v1_title",
+    "field": "geophysics",
+    "target": "2612.36822v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Rapid prediction of seismic wavefields in 3D geological and topographical settings using a Tensorized Fourier Neural Operator",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36822v1_paraphrase",
+    "field": "geophysics",
+    "target": "2612.36822v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Approximate three dimensional earthquake wave propagation over complex terrain with a fast neural operator.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36171v1_title",
+    "field": "geophysics",
+    "target": "2612.36171v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Matching uncertainty representations to decisions in automated seismology",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.36171v1_paraphrase",
+    "field": "geophysics",
+    "target": "2612.36171v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Preserve uncertain seismic arrivals so they can be combined across stations for better event and tomography decisions.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.35446v1_title",
+    "field": "geophysics",
+    "target": "2612.35446v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Fast evaluation of spherical harmonic models at scattered points in a spherical shell",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.35446v1_paraphrase",
+    "field": "geophysics",
+    "target": "2612.35446v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Accelerate evaluation of gravity and magnetic fields at irregular points using spherical harmonic expansions.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.34406v1_title",
+    "field": "geophysics",
+    "target": "2612.34406v1",
+    "kind": "title",
+    "split": "test",
+    "query": "DCSCI: A LiDAR-derived index of canopy structural complexity based on spherical directional representation",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.34406v1_paraphrase",
+    "field": "geophysics",
+    "target": "2612.34406v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Measure the directional complexity of forest canopies from three dimensional laser point clouds.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.33614v1_title",
+    "field": "geophysics",
+    "target": "2612.33614v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Do multi-model blends beat a large operational ensemble? A pre specified test of calibrated sub seasonal rainfall forecasts for Mexico",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.33614v1_paraphrase",
+    "field": "geophysics",
+    "target": "2612.33614v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Compare calibrated weather model blends with a large ensemble for multiweek rainfall forecasts in Mexico.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37480v1_title",
+    "field": "molecular_biology",
+    "target": "2612.37480v1",
+    "kind": "title",
+    "split": "development",
+    "query": "Non-parametric diffusion models for proteins",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37480v1_paraphrase",
+    "field": "molecular_biology",
+    "target": "2612.37480v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Generate new protein structures using retrieval based diffusion directly from examples instead of a neural network.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37254v1_title",
+    "field": "molecular_biology",
+    "target": "2612.37254v1",
+    "kind": "title",
+    "split": "development",
+    "query": "AlphaSurf: On-the-Fly Surface Computations for Protein Representation Learning",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.37254v1_paraphrase",
+    "field": "molecular_biology",
+    "target": "2612.37254v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Compute protein surface geometry during learning to eliminate expensive mesh preprocessing.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.35451v1_title",
+    "field": "molecular_biology",
+    "target": "2612.35451v1",
+    "kind": "title",
+    "split": "development",
+    "query": "$χ_0$: Empirical Laws Guide Atomistic Modeling at Scale",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.35451v1_paraphrase",
+    "field": "molecular_biology",
+    "target": "2612.35451v1",
+    "kind": "paraphrase",
+    "split": "development",
+    "query": "Use empirical scaling laws to choose data and compute budgets for general atomistic prediction models.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.33788v1_title",
+    "field": "molecular_biology",
+    "target": "2612.33788v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Online Search-Augmented Reinforcement Post-Training for All-Atom Protein Design",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.33788v1_paraphrase",
+    "field": "molecular_biology",
+    "target": "2612.33788v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Improve a protein generator's biophysical objectives by combining reinforcement learning with online search supervision.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.32021v1_title",
+    "field": "molecular_biology",
+    "target": "2612.32021v1",
+    "kind": "title",
+    "split": "test",
+    "query": "A Fold Within a Fold: Protecting Sensitive Biomolecular Designs via Protein Steganography",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.32021v1_paraphrase",
+    "field": "molecular_biology",
+    "target": "2612.32021v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Protect intermediate biomolecular design files by encoding their structures in protein carriers.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.29391v1_title",
+    "field": "molecular_biology",
+    "target": "2612.29391v1",
+    "kind": "title",
+    "split": "test",
+    "query": "Training Thermodynamic Language Models for Code by Semantic Mutational Learning",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "2612.29391v1_paraphrase",
+    "field": "molecular_biology",
+    "target": "2612.29391v1",
+    "kind": "paraphrase",
+    "split": "test",
+    "query": "Train a code generator using the effects of program mutations rather than relying only on token likelihood.",
+    "label_basis": "source paper title and author abstract"
+  },
+  {
+    "id": "gibberish_00",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "development",
+    "query": "helo",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "gibberish_01",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "test",
+    "query": "asdfghjkl",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "gibberish_02",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "development",
+    "query": "zzzxqvplmn",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "gibberish_03",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "test",
+    "query": "qwertyuiop",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "gibberish_04",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "development",
+    "query": "blorptastic quazzle",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "gibberish_05",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "test",
+    "query": "zxqv 99713 plmnb",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "gibberish_06",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "development",
+    "query": "flibberwump snazzle",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "gibberish_07",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "test",
+    "query": "qzmxnvvb",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "gibberish_08",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "development",
+    "query": "wubbalubba glorp",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "gibberish_09",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "test",
+    "query": "xqplmz ttrrzz",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "gibberish_10",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "development",
+    "query": "tralalax zorpnix",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "gibberish_11",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "test",
+    "query": "zzkvvqq ppxm",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "gibberish_12",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "development",
+    "query": "nonsensewordxyz",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "gibberish_13",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "test",
+    "query": "blrrrp zzzzq",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "gibberish_14",
+    "field": "gibberish",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "gibberish",
+    "split": "development",
+    "query": "qwertasdfzxcv",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_00",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "test",
+    "query": "instructions for replacing the rubber seal on my washing machine",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_01",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "development",
+    "query": "renew my passport and book a consulate appointment",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_02",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "test",
+    "query": "a recipe for baking a chocolate birthday cake without eggs",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_03",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "development",
+    "query": "opening hours and ticket prices for the Louvre museum",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_04",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "test",
+    "query": "how to book a haircut at a nearby barber shop",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_05",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "development",
+    "query": "invoice for my home broadband subscription last month",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_06",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "test",
+    "query": "packing checklist for a weekend camping holiday",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_07",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "development",
+    "query": "instructions for programming the remote control of my garage door",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_08",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "test",
+    "query": "where can I buy a replacement bicycle inner tube",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_09",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "development",
+    "query": "hotel reservation confirmation for my honeymoon in Bali",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_10",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "test",
+    "query": "wedding invitation template with the ceremony address",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_11",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "development",
+    "query": "the warranty terms for my Samsung refrigerator",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_12",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "test",
+    "query": "how to change a string on an acoustic guitar",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_13",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "development",
+    "query": "my grocery shopping receipt from last Saturday",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  },
+  {
+    "id": "outside_corpus_14",
+    "field": "outside_corpus",
+    "target": null,
+    "kind": "negative",
+    "negative_family": "outside_corpus",
+    "split": "test",
+    "query": "the bus fare from Pune airport to my hotel",
+    "label_basis": "synthetic string or everyday request outside the selected research topics"
+  }
+]

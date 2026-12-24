@@ -1,0 +1,1759 @@
+{
+  "method": "Actual ODF search with FTS5 opening-text rerank",
+  "summary": {
+    "development": {
+      "rank1": 45,
+      "top10": 45,
+      "positive_total": 45,
+      "negative_returns": 0,
+      "negative_total": 15,
+      "median_ms": 105.0
+    },
+    "test": {
+      "rank1": 54,
+      "top10": 55,
+      "positive_total": 55,
+      "negative_returns": 0,
+      "negative_total": 15,
+      "median_ms": 104.2
+    }
+  },
+  "queries": [
+    {
+      "id": "2612.37744v1_paraphrase",
+      "query": "How can one mixture of experts checkpoint support devices with different memory capacities?",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37744v1",
+      "actual": [
+        "2612.37744v1"
+      ],
+      "previous": [
+        "2612.37744v1"
+      ],
+      "elapsed_ms": 425.2
+    },
+    {
+      "id": "2612.37718v1_paraphrase",
+      "query": "Predict disease risk when the recorded onset time is uncertain using biomarker histories.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37718v1",
+      "actual": [
+        "2612.37718v1"
+      ],
+      "previous": [
+        "2612.37718v1"
+      ],
+      "elapsed_ms": 189.3
+    },
+    {
+      "id": "2612.37709v1_paraphrase",
+      "query": "Speed up language generation by drafting the next tokens while checking the current proposal.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37709v1",
+      "actual": [
+        "2612.37709v1",
+        "2612.29391v1"
+      ],
+      "previous": [
+        "2612.37709v1",
+        "2612.29391v1"
+      ],
+      "elapsed_ms": 168.9
+    },
+    {
+      "id": "2612.37697v1_paraphrase",
+      "query": "Keep an editable three dimensional environment consistent when a viewer leaves and returns.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37697v1",
+      "actual": [
+        "2612.37697v1"
+      ],
+      "previous": [
+        "2612.37697v1"
+      ],
+      "elapsed_ms": 165.5
+    },
+    {
+      "id": "2612.37681v1_paraphrase",
+      "query": "Choose interacting radio transmitter locations directly from a city layout without an expensive search.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37681v1",
+      "actual": [
+        "2612.37681v1"
+      ],
+      "previous": [
+        "2612.37681v1"
+      ],
+      "elapsed_ms": 191.2
+    },
+    {
+      "id": "2612.37678v1_paraphrase",
+      "query": "Tell a convolutional surrogate where a moving heat source lies in a nonuniform material.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37678v1",
+      "actual": [
+        "2612.37678v1"
+      ],
+      "previous": [
+        "2612.37678v1"
+      ],
+      "elapsed_ms": 212.1
+    },
+    {
+      "id": "2612.37670v1_paraphrase",
+      "query": "Transfer learned task weight changes between neural networks that have different numbers of layers.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37670v1",
+      "actual": [
+        "2612.37670v1",
+        "2612.37634v1",
+        "2612.37705v1",
+        "2612.37744v1"
+      ],
+      "previous": [
+        "2612.37670v1",
+        "2612.37634v1",
+        "2612.37705v1",
+        "2612.37744v1"
+      ],
+      "elapsed_ms": 148.9
+    },
+    {
+      "id": "2612.37705v1_paraphrase",
+      "query": "Adapt indoor radio attenuation predictions to unfamiliar antennas using a few measured locations.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37705v1",
+      "actual": [
+        "2612.37705v1"
+      ],
+      "previous": [
+        "2612.37705v1"
+      ],
+      "elapsed_ms": 168.5
+    },
+    {
+      "id": "2612.37699v1_paraphrase",
+      "query": "Recover scene geometry from hundreds of rotating millimeter wave radar views in bad weather.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37699v1",
+      "actual": [
+        "2612.37699v1"
+      ],
+      "previous": [
+        "2612.37699v1"
+      ],
+      "elapsed_ms": 173.9
+    },
+    {
+      "id": "2612.37491v1_paraphrase",
+      "query": "Distinguish zero crossings from folding events when reconstructing signals using a one bit converter.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37491v1",
+      "actual": [
+        "2612.37491v1"
+      ],
+      "previous": [
+        "2612.37491v1"
+      ],
+      "elapsed_ms": 169.1
+    },
+    {
+      "id": "2612.37445v1_paraphrase",
+      "query": "Price language model cache memory bundles as vehicles move between edge computing servers.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37445v1",
+      "actual": [
+        "2612.37445v1"
+      ],
+      "previous": [
+        "2612.37445v1"
+      ],
+      "elapsed_ms": 113.2
+    },
+    {
+      "id": "2612.37367v1_paraphrase",
+      "query": "Reduce the computation needed to steer massive antenna arrays for simultaneous radar and communications.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37367v1",
+      "actual": [
+        "2612.37367v1"
+      ],
+      "previous": [
+        "2612.37367v1"
+      ],
+      "elapsed_ms": 119.6
+    },
+    {
+      "id": "2612.37353v1_paraphrase",
+      "query": "Detect weak targets in hyperspectral images by learning the background distribution with a diffusion score model.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37353v1",
+      "actual": [
+        "2612.37353v1"
+      ],
+      "previous": [
+        "2612.37353v1"
+      ],
+      "elapsed_ms": 168.3
+    },
+    {
+      "id": "2612.37256v1_paraphrase",
+      "query": "Reduce interference and transmission power by jointly optimizing distributed uplink receivers and user powers.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37256v1",
+      "actual": [
+        "2612.37256v1"
+      ],
+      "previous": [
+        "2612.37256v1"
+      ],
+      "elapsed_ms": 156.4
+    },
+    {
+      "id": "2612.37751v1_paraphrase",
+      "query": "Confirm long period eclipsing brown dwarfs by combining transit observations with stellar motion measurements.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37751v1",
+      "actual": [
+        "2612.37751v1"
+      ],
+      "previous": [
+        "2612.37751v1"
+      ],
+      "elapsed_ms": 248.1
+    },
+    {
+      "id": "2612.37733v1_paraphrase",
+      "query": "Observe how an icy comet releases material while it is still more than five astronomical units from the Sun.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37733v1",
+      "actual": [
+        "2612.37733v1"
+      ],
+      "previous": [
+        "2612.37733v1"
+      ],
+      "elapsed_ms": 266.7
+    },
+    {
+      "id": "2612.37695v1_paraphrase",
+      "query": "Check giant planet candidates around pulsating hot stars using changes in the timing of their pulsations.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37695v1",
+      "actual": [
+        "2612.37695v1"
+      ],
+      "previous": [
+        "2612.37695v1"
+      ],
+      "elapsed_ms": 227.2
+    },
+    {
+      "id": "2612.37662v1_paraphrase",
+      "query": "Simulate how a very large telescope can measure the atmosphere of the directly imaged planet AF Lep b.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37662v1",
+      "actual": [
+        "2612.37662v1",
+        "2612.37523v1"
+      ],
+      "previous": [
+        "2612.37662v1",
+        "2612.37523v1"
+      ],
+      "elapsed_ms": 205.5
+    },
+    {
+      "id": "2612.37650v1_paraphrase",
+      "query": "Use stellar astrometry to distinguish eccentricity populations of giant planets with different masses.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37650v1",
+      "actual": [
+        "2612.37650v1"
+      ],
+      "previous": [
+        "2612.37650v1"
+      ],
+      "elapsed_ms": 276.1
+    },
+    {
+      "id": "2612.37523v1_paraphrase",
+      "query": "Assess whether a large telescope in Hanle can detect molecules in exoplanet atmospheres using high resolution spectra.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37523v1",
+      "actual": [
+        "2612.37523v1"
+      ],
+      "previous": [
+        "2612.37523v1"
+      ],
+      "elapsed_ms": 222.0
+    },
+    {
+      "id": "2612.37210v1_paraphrase",
+      "query": "Find stable spatial three body configurations that survive when the bodies have unequal masses.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37210v1",
+      "actual": [
+        "2612.37210v1"
+      ],
+      "previous": [
+        "2612.37210v1"
+      ],
+      "elapsed_ms": 122.0
+    },
+    {
+      "id": "2612.37747v1_paraphrase",
+      "query": "Explain conserved spin transport using non Abelian geometry in the spin Hall effect.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37747v1",
+      "actual": [
+        "2612.37747v1"
+      ],
+      "previous": [
+        "2612.37747v1"
+      ],
+      "elapsed_ms": 145.5
+    },
+    {
+      "id": "2612.37614v1_paraphrase",
+      "query": "Let X ray measurements autonomously select heating times and temperatures for metal thin film dealloying.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37614v1",
+      "actual": [
+        "2612.37614v1"
+      ],
+      "previous": [
+        "2612.37614v1"
+      ],
+      "elapsed_ms": 122.9
+    },
+    {
+      "id": "2612.37576v1_paraphrase",
+      "query": "How can measurements distinguish genuine ferroelectric switching from misleading electrical hysteresis loops?",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37576v1",
+      "actual": [
+        "2612.37576v1"
+      ],
+      "previous": [
+        "2612.37576v1"
+      ],
+      "elapsed_ms": 117.1
+    },
+    {
+      "id": "2612.37498v1_paraphrase",
+      "query": "Explain how the shape of polymer chain length distributions selects different spherical crystal packings.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37498v1",
+      "actual": [
+        "2612.37498v1"
+      ],
+      "previous": [
+        "2612.37498v1"
+      ],
+      "elapsed_ms": 136.8
+    },
+    {
+      "id": "2612.37475v1_paraphrase",
+      "query": "Detect opposite directions of ionic rotation through light induced electrical currents in barium titanate.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37475v1",
+      "actual": [
+        "2612.37475v1"
+      ],
+      "previous": [
+        "2612.37475v1"
+      ],
+      "elapsed_ms": 198.3
+    },
+    {
+      "id": "2612.37301v1_paraphrase",
+      "query": "Combine stochastic models of the same process to estimate interacting rare event pathways.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37301v1",
+      "actual": [
+        "2612.36675v1",
+        "2612.37301v1",
+        "2612.37668v1",
+        "2612.33788v1"
+      ],
+      "previous": [
+        "2612.36675v1",
+        "2612.37301v1",
+        "2612.37668v1",
+        "2612.33788v1"
+      ],
+      "elapsed_ms": 139.1
+    },
+    {
+      "id": "2612.37287v1_paraphrase",
+      "query": "Predict stable intermetallic crystal structures using simple atomic geometry without fitting a learned model.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37287v1",
+      "actual": [
+        "2612.37287v1",
+        "2612.36891v1",
+        "2612.35451v1"
+      ],
+      "previous": [
+        "2612.37287v1",
+        "2612.35451v1",
+        "2612.36891v1"
+      ],
+      "elapsed_ms": 118.4
+    },
+    {
+      "id": "2612.37625v1_paraphrase",
+      "query": "Why can the temperature jump across an evaporating droplet interface have either sign?",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37625v1",
+      "actual": [
+        "2612.37625v1"
+      ],
+      "previous": [
+        "2612.37625v1"
+      ],
+      "elapsed_ms": 221.2
+    },
+    {
+      "id": "2612.37495v1_paraphrase",
+      "query": "Describe how flame front diffusion stabilizes short wavelength disturbances in premixed combustion.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37495v1",
+      "actual": [
+        "2612.37495v1",
+        "2612.37350v1"
+      ],
+      "previous": [
+        "2612.37350v1",
+        "2612.37495v1"
+      ],
+      "elapsed_ms": 118.3
+    },
+    {
+      "id": "2612.37450v1_paraphrase",
+      "query": "Explain spontaneously rotating and elongated active droplets with currents along their boundaries.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37450v1",
+      "actual": [
+        "2612.37450v1"
+      ],
+      "previous": [
+        "2612.37450v1"
+      ],
+      "elapsed_ms": 115.3
+    },
+    {
+      "id": "2612.37401v1_paraphrase",
+      "query": "Measure the viscous adhesion between a hard sphere and a deformable surface in liquid.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37401v1",
+      "actual": [
+        "2612.37401v1"
+      ],
+      "previous": [
+        "2612.37401v1"
+      ],
+      "elapsed_ms": 111.4
+    },
+    {
+      "id": "2612.37350v1_paraphrase",
+      "query": "Correct low frequency combustion sound predictions by changing the density operator in acoustic equations.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37350v1",
+      "actual": [
+        "2612.37350v1"
+      ],
+      "previous": [
+        "2612.37350v1"
+      ],
+      "elapsed_ms": 104.6
+    },
+    {
+      "id": "2612.37147v1_paraphrase",
+      "query": "Tune lattice Boltzmann relaxation parameters to reduce directional errors in shear diffusion.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37147v1",
+      "actual": [
+        "2612.37147v1"
+      ],
+      "previous": [
+        "2612.37147v1"
+      ],
+      "elapsed_ms": 130.8
+    },
+    {
+      "id": "2612.37116v1_paraphrase",
+      "query": "Model salt crystals forming in pores as liquid evaporates and blocks passages between grains.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37116v1",
+      "actual": [
+        "2612.37116v1"
+      ],
+      "previous": [
+        "2612.37116v1"
+      ],
+      "elapsed_ms": 130.0
+    },
+    {
+      "id": "2612.37469v1_paraphrase",
+      "query": "Design a compact silicon component that divides mid infrared light evenly over a wide wavelength range.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37469v1",
+      "actual": [
+        "2612.37469v1",
+        "2612.37159v1"
+      ],
+      "previous": [
+        "2612.37469v1",
+        "2612.37159v1"
+      ],
+      "elapsed_ms": 100.9
+    },
+    {
+      "id": "2612.37340v1_paraphrase",
+      "query": "Predict electromagnetic fields near patterned surfaces with less training data by choosing physical boundary padding.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37340v1",
+      "actual": [
+        "2612.37340v1"
+      ],
+      "previous": [
+        "2612.37340v1"
+      ],
+      "elapsed_ms": 180.2
+    },
+    {
+      "id": "2612.37159v1_paraphrase",
+      "query": "Use a geometric discrete formulation of Maxwell equations to calculate modes of a cylindrical optical grating.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37159v1",
+      "actual": [
+        "2612.37159v1"
+      ],
+      "previous": [
+        "2612.37159v1"
+      ],
+      "elapsed_ms": 107.5
+    },
+    {
+      "id": "2612.37138v1_paraphrase",
+      "query": "Connect loss of quantum coherence and thermal electromagnetic forces to information stored in the environment.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37138v1",
+      "actual": [
+        "2612.37138v1"
+      ],
+      "previous": [
+        "2612.37138v1"
+      ],
+      "elapsed_ms": 148.8
+    },
+    {
+      "id": "2612.37134v1_paraphrase",
+      "query": "Learn the blur of a confocal microscope using the wave equation and use it to deconvolve images.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37134v1",
+      "actual": [
+        "2612.37134v1"
+      ],
+      "previous": [
+        "2612.37134v1"
+      ],
+      "elapsed_ms": 170.4
+    },
+    {
+      "id": "2612.37132v1_paraphrase",
+      "query": "Suppress noise in molecular Raman measurements by correlating Stokes and anti Stokes photon pairs.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37132v1",
+      "actual": [
+        "2612.37132v1"
+      ],
+      "previous": [
+        "2612.37132v1"
+      ],
+      "elapsed_ms": 173.4
+    },
+    {
+      "id": "2612.37034v1_paraphrase",
+      "query": "Reverse topological charge in optical energy flow by combining structured light and spin orbit interaction.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37034v1",
+      "actual": [
+        "2612.37034v1"
+      ],
+      "previous": [
+        "2612.37034v1"
+      ],
+      "elapsed_ms": 143.7
+    },
+    {
+      "id": "2612.37721v1_paraphrase",
+      "query": "Assess a pig uterus preparation for realistic surgical fibroid removal training and instrument evaluation.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37721v1",
+      "actual": [
+        "2612.37721v1"
+      ],
+      "previous": [
+        "2612.37721v1"
+      ],
+      "elapsed_ms": 161.3
+    },
+    {
+      "id": "2612.37702v1_paraphrase",
+      "query": "Obtain three dimensional images of a mouse heart without implanted electrocardiogram timing needles.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37702v1",
+      "actual": [
+        "2612.37702v1"
+      ],
+      "previous": [
+        "2612.37702v1"
+      ],
+      "elapsed_ms": 91.8
+    },
+    {
+      "id": "2612.37565v1_paraphrase",
+      "query": "Apply a pretrained brain tumor segmentation network directly to scans with thick slices without resampling.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37565v1",
+      "actual": [
+        "2612.37565v1"
+      ],
+      "previous": [
+        "2612.37565v1"
+      ],
+      "elapsed_ms": 98.2
+    },
+    {
+      "id": "2612.37197v1_paraphrase",
+      "query": "Quantify bias in dark field X ray measurements when fringe visibility approaches the noise level.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37197v1",
+      "actual": [
+        "2612.37197v1"
+      ],
+      "previous": [
+        "2612.37197v1"
+      ],
+      "elapsed_ms": 96.3
+    },
+    {
+      "id": "2612.36520v1_paraphrase",
+      "query": "Simulate cellular DNA damage from boron neutron capture irradiation for a proposed accelerator facility.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.36520v1",
+      "actual": [
+        "2612.36520v1"
+      ],
+      "previous": [
+        "2612.36520v1"
+      ],
+      "elapsed_ms": 91.5
+    },
+    {
+      "id": "2612.36212v1_paraphrase",
+      "query": "Match surface thermal hotspots to blood vessels on angiography images when planning a tissue flap.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.36212v1",
+      "actual": [
+        "2612.36212v1"
+      ],
+      "previous": [
+        "2612.36212v1"
+      ],
+      "elapsed_ms": 164.0
+    },
+    {
+      "id": "2612.36164v1_paraphrase",
+      "query": "Estimate radio frequency power received by a buried medical antenna while accounting for tissue depth.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.36164v1",
+      "actual": [
+        "2612.36164v1"
+      ],
+      "previous": [
+        "2612.36164v1"
+      ],
+      "elapsed_ms": 95.1
+    },
+    {
+      "id": "2612.37634v1_paraphrase",
+      "query": "Simulate how embodied agents develop simple communication using emotional motivation and associative memories.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37634v1",
+      "actual": [
+        "2612.37634v1"
+      ],
+      "previous": [
+        "2612.37634v1"
+      ],
+      "elapsed_ms": 104.3
+    },
+    {
+      "id": "2612.37608v1_paraphrase",
+      "query": "Design an experimental witness that distinguishes classical from quantum information integration in neural systems.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37608v1",
+      "actual": [
+        "2612.37608v1"
+      ],
+      "previous": [
+        "2612.37608v1"
+      ],
+      "elapsed_ms": 108.7
+    },
+    {
+      "id": "2612.37466v1_paraphrase",
+      "query": "Separate the roles of plasticity, dynamical stability and criticality in a system's capacity to change.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37466v1",
+      "actual": [
+        "2612.37466v1"
+      ],
+      "previous": [
+        "2612.37466v1"
+      ],
+      "elapsed_ms": 98.4
+    },
+    {
+      "id": "2612.37413v1_paraphrase",
+      "query": "Explain how weakened coupling can create internal alternatives while a collective state remains stable.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37413v1",
+      "actual": [
+        "2612.37413v1",
+        "2612.37466v1"
+      ],
+      "previous": [
+        "2612.37466v1",
+        "2612.37413v1"
+      ],
+      "elapsed_ms": 101.3
+    },
+    {
+      "id": "2612.37392v1_paraphrase",
+      "query": "Measure how the uncertainty of English characters decreases as language models observe longer contexts.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37392v1",
+      "actual": [
+        "2612.37392v1"
+      ],
+      "previous": [
+        "2612.37392v1"
+      ],
+      "elapsed_ms": 104.2
+    },
+    {
+      "id": "2612.37204v1_paraphrase",
+      "query": "Compare brain representations of food after fasting and social interaction after isolation.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.37204v1",
+      "actual": [
+        "2612.37204v1"
+      ],
+      "previous": [
+        "2612.37204v1"
+      ],
+      "elapsed_ms": 103.7
+    },
+    {
+      "id": "2612.36894v1_paraphrase",
+      "query": "Explain how a worm's sensory neurons encode chemical identity and intensity with distributed responses.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.36894v1",
+      "actual": [
+        "2612.36894v1"
+      ],
+      "previous": [
+        "2612.36894v1"
+      ],
+      "elapsed_ms": 166.2
+    },
+    {
+      "id": "2612.37596v1_paraphrase",
+      "query": "Why do epidemic models become biased when contact matrices ignore individual differences within age groups?",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37596v1",
+      "actual": [
+        "2612.37596v1"
+      ],
+      "previous": [
+        "2612.37596v1"
+      ],
+      "elapsed_ms": 91.5
+    },
+    {
+      "id": "2612.37104v1_paraphrase",
+      "query": "Determine how many chemical mediators are needed to sustain mutually dependent microbial strains.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37104v1",
+      "actual": [
+        "2612.37104v1"
+      ],
+      "previous": [
+        "2612.37104v1"
+      ],
+      "elapsed_ms": 94.1
+    },
+    {
+      "id": "2612.35821v1_paraphrase",
+      "query": "Study traveling population patterns using a competition kernel with three localized interactions.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.35821v1",
+      "actual": [
+        "2612.35821v1",
+        "2612.35282v1",
+        "2612.37596v1",
+        "2612.36675v1"
+      ],
+      "previous": [
+        "2612.35821v1",
+        "2612.37596v1",
+        "2612.35282v1",
+        "2612.36675v1"
+      ],
+      "elapsed_ms": 26.8
+    },
+    {
+      "id": "2612.35282v1_paraphrase",
+      "query": "How do organisms moving toward prey or away from predators maintain species diversity?",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.35282v1",
+      "actual": [
+        "2612.35282v1"
+      ],
+      "previous": [
+        "2612.35282v1"
+      ],
+      "elapsed_ms": 157.3
+    },
+    {
+      "id": "2612.34596v1_paraphrase",
+      "query": "Explore how mutation choices and limited experimental assays constrain directed molecular evolution.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.34596v1",
+      "actual": [
+        "2612.34596v1"
+      ],
+      "previous": [
+        "2612.34596v1"
+      ],
+      "elapsed_ms": 95.6
+    },
+    {
+      "id": "2612.34395v1_paraphrase",
+      "query": "Find phase transitions in spatial evolutionary games with fixed disorder and heterogeneous players.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.34395v1",
+      "actual": [
+        "2612.34395v1"
+      ],
+      "previous": [
+        "2612.34395v1"
+      ],
+      "elapsed_ms": 99.7
+    },
+    {
+      "id": "2612.33813v1_paraphrase",
+      "query": "Explain fractal invasion fronts and mirror symmetries in spatial cooperation games.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.33813v1",
+      "actual": [
+        "2612.33813v1"
+      ],
+      "previous": [
+        "2612.33813v1"
+      ],
+      "elapsed_ms": 92.4
+    },
+    {
+      "id": "2612.37703v1_paraphrase",
+      "query": "Calculate nuclear momentum distributions with reduced cost path integrals for confined water and hydrogen bonds.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37703v1",
+      "actual": [
+        "2612.37703v1"
+      ],
+      "previous": [
+        "2612.37703v1"
+      ],
+      "elapsed_ms": 94.0
+    },
+    {
+      "id": "2612.37226v1_paraphrase",
+      "query": "Explain why renormalized single electron energies limit coupled cluster calculations for metallic systems.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37226v1",
+      "actual": [
+        "2612.37226v1"
+      ],
+      "previous": [
+        "2612.37226v1"
+      ],
+      "elapsed_ms": 91.2
+    },
+    {
+      "id": "2612.37047v1_paraphrase",
+      "query": "Compare density functional approximations for molecules binding to surfaces using adsorption reference energies.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37047v1",
+      "actual": [
+        "2612.37047v1"
+      ],
+      "previous": [
+        "2612.37047v1"
+      ],
+      "elapsed_ms": 96.5
+    },
+    {
+      "id": "2612.36891v1_paraphrase",
+      "query": "Add long distance electrostatic forces to a learned atomic potential to recover polar phonon splitting.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.36891v1",
+      "actual": [
+        "2612.36891v1",
+        "2612.36853v1"
+      ],
+      "previous": [
+        "2612.36891v1",
+        "2612.36853v1"
+      ],
+      "elapsed_ms": 107.5
+    },
+    {
+      "id": "2612.36854v1_paraphrase",
+      "query": "Build accurate electron wavefunction nodal surfaces using simple pair correlations in diffusion Monte Carlo.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.36854v1",
+      "actual": [
+        "2612.36854v1"
+      ],
+      "previous": [
+        "2612.36854v1"
+      ],
+      "elapsed_ms": 103.2
+    },
+    {
+      "id": "2612.36853v1_paraphrase",
+      "query": "Predict molecular energy second derivatives at large atom counts using self distillation.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.36853v1",
+      "actual": [
+        "2612.36853v1",
+        "2612.35451v1"
+      ],
+      "previous": [
+        "2612.35451v1",
+        "2612.36853v1"
+      ],
+      "elapsed_ms": 99.0
+    },
+    {
+      "id": "2612.36831v1_paraphrase",
+      "query": "Reduce the collision trajectories required to average proton induced molecular excitation over orientations.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.36831v1",
+      "actual": [
+        "2612.36831v1"
+      ],
+      "previous": [
+        "2612.36831v1"
+      ],
+      "elapsed_ms": 91.2
+    },
+    {
+      "id": "2612.37668v1_paraphrase",
+      "query": "Distinguish rare disease genetic burden from cohort differences using a Bayesian hurdle model and family transmissions.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37668v1",
+      "actual": [
+        "2612.37668v1"
+      ],
+      "previous": [
+        "2612.37668v1"
+      ],
+      "elapsed_ms": 94.1
+    },
+    {
+      "id": "2612.37459v1_paraphrase",
+      "query": "Forecast day ahead power prices with an interpretable regression that changes smoothly between market regimes.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37459v1",
+      "actual": [
+        "2612.37459v1"
+      ],
+      "previous": [
+        "2612.37459v1"
+      ],
+      "elapsed_ms": 97.2
+    },
+    {
+      "id": "2612.37371v1_paraphrase",
+      "query": "Infer how many cardiac activation sites exist and where scars lie using electrocardiographic imaging.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37371v1",
+      "actual": [
+        "2612.37371v1"
+      ],
+      "previous": [
+        "2612.37371v1"
+      ],
+      "elapsed_ms": 160.9
+    },
+    {
+      "id": "2612.36968v1_paraphrase",
+      "query": "Cluster heavy tailed multivariate observations while separating different kinds of contamination.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.36968v1",
+      "actual": [
+        "2612.36968v1"
+      ],
+      "previous": [
+        "2612.36968v1"
+      ],
+      "elapsed_ms": 87.5
+    },
+    {
+      "id": "2612.36967v1_paraphrase",
+      "query": "Correct precipitation forecasts that contain many zero values and occasional extreme positive rainfall.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.36967v1",
+      "actual": [
+        "2612.36967v1"
+      ],
+      "previous": [
+        "2612.36967v1"
+      ],
+      "elapsed_ms": 93.1
+    },
+    {
+      "id": "2612.36675v1_paraphrase",
+      "query": "Model timed group interactions while separating latent community membership from historical network effects.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.36675v1",
+      "actual": [
+        "2612.36675v1"
+      ],
+      "previous": [
+        "2612.36675v1"
+      ],
+      "elapsed_ms": 94.4
+    },
+    {
+      "id": "2612.37567v1_paraphrase",
+      "query": "Measure how disruptive patents are using semantic links instead of differences in citation behavior.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37567v1",
+      "actual": [
+        "2612.37567v1"
+      ],
+      "previous": [
+        "2612.37567v1"
+      ],
+      "elapsed_ms": 160.5
+    },
+    {
+      "id": "2612.37550v1_paraphrase",
+      "query": "Compare where electronics are manufactured with which countries own the companies controlling production.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37550v1",
+      "actual": [
+        "2612.37550v1"
+      ],
+      "previous": [
+        "2612.37550v1"
+      ],
+      "elapsed_ms": 151.3
+    },
+    {
+      "id": "2612.37441v1_paraphrase",
+      "query": "Explain how newspaper coverage of energy costs changes household and firm inflation expectations.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37441v1",
+      "actual": [
+        "2612.37441v1"
+      ],
+      "previous": [
+        "2612.37441v1"
+      ],
+      "elapsed_ms": 157.5
+    },
+    {
+      "id": "2612.34878v1_paraphrase",
+      "query": "Decompose the causes of rising cesarean delivery rates using Uruguay's national birth records.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.34878v1",
+      "actual": [
+        "2612.34878v1"
+      ],
+      "previous": [
+        "2612.34878v1"
+      ],
+      "elapsed_ms": 104.9
+    },
+    {
+      "id": "2612.34847v1_paraphrase",
+      "query": "Measure the economic complexity of services using the industries and occupations making up jobs.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.34847v1",
+      "actual": [
+        "2612.34847v1"
+      ],
+      "previous": [
+        "2612.34847v1"
+      ],
+      "elapsed_ms": 153.5
+    },
+    {
+      "id": "2612.35564v1_paraphrase",
+      "query": "Separate the components of interdisciplinary diversity scores to understand their different relationships with citations.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.35564v1",
+      "actual": [
+        "2612.35564v1"
+      ],
+      "previous": [
+        "2612.35564v1"
+      ],
+      "elapsed_ms": 156.2
+    },
+    {
+      "id": "2612.31948v1_paraphrase",
+      "query": "Estimate the earnings from an individual investor's trading labor after expenses and time spent researching.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.31948v1",
+      "actual": [
+        "2612.31948v1"
+      ],
+      "previous": [
+        "2612.31948v1"
+      ],
+      "elapsed_ms": 169.4
+    },
+    {
+      "id": "2612.31908v1_paraphrase",
+      "query": "Choose investment payoffs under rank dependent preferences while limiting the variance of final wealth.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.31908v1",
+      "actual": [
+        "2612.31908v1"
+      ],
+      "previous": [
+        "2612.31908v1"
+      ],
+      "elapsed_ms": 95.0
+    },
+    {
+      "id": "2612.30892v1_paraphrase",
+      "query": "Study portfolio choices under both value at risk regulations and internal expected shortfall limits.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.30892v1",
+      "actual": [
+        "2612.30892v1"
+      ],
+      "previous": [
+        "2612.30892v1"
+      ],
+      "elapsed_ms": 171.4
+    },
+    {
+      "id": "2612.30728v1_paraphrase",
+      "query": "Choose reinforcement learning methods when changing financial data can reverse the best available action.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.30728v1",
+      "actual": [
+        "2612.30728v1"
+      ],
+      "previous": [
+        "2612.30728v1"
+      ],
+      "elapsed_ms": 95.1
+    },
+    {
+      "id": "2612.28446v1_paraphrase",
+      "query": "Select products and inventory amounts when a retailer faces capacity limits and fixed stocking costs.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.28446v1",
+      "actual": [
+        "2612.28446v1"
+      ],
+      "previous": [
+        "2612.28446v1"
+      ],
+      "elapsed_ms": 96.2
+    },
+    {
+      "id": "2612.26674v1_paraphrase",
+      "query": "Reduce fragile portfolio risk concentration caused by correlated prediction errors in trading signals.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.26674v1",
+      "actual": [
+        "2612.26674v1"
+      ],
+      "previous": [
+        "2612.26674v1"
+      ],
+      "elapsed_ms": 100.6
+    },
+    {
+      "id": "2612.36921v1_paraphrase",
+      "query": "Predict earthquake shaking by separating source, propagation path and seismic station response in a graph network.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.36921v1",
+      "actual": [
+        "2612.36921v1"
+      ],
+      "previous": [
+        "2612.36921v1"
+      ],
+      "elapsed_ms": 105.8
+    },
+    {
+      "id": "2612.36822v1_paraphrase",
+      "query": "Approximate three dimensional earthquake wave propagation over complex terrain with a fast neural operator.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.36822v1",
+      "actual": [
+        "2612.36822v1"
+      ],
+      "previous": [
+        "2612.36822v1"
+      ],
+      "elapsed_ms": 97.2
+    },
+    {
+      "id": "2612.36171v1_paraphrase",
+      "query": "Preserve uncertain seismic arrivals so they can be combined across stations for better event and tomography decisions.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.36171v1",
+      "actual": [
+        "2612.36171v1"
+      ],
+      "previous": [
+        "2612.36171v1"
+      ],
+      "elapsed_ms": 106.4
+    },
+    {
+      "id": "2612.35446v1_paraphrase",
+      "query": "Accelerate evaluation of gravity and magnetic fields at irregular points using spherical harmonic expansions.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.35446v1",
+      "actual": [
+        "2612.35446v1"
+      ],
+      "previous": [
+        "2612.35446v1"
+      ],
+      "elapsed_ms": 103.2
+    },
+    {
+      "id": "2612.34406v1_paraphrase",
+      "query": "Measure the directional complexity of forest canopies from three dimensional laser point clouds.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.34406v1",
+      "actual": [
+        "2612.34406v1"
+      ],
+      "previous": [
+        "2612.34406v1"
+      ],
+      "elapsed_ms": 94.0
+    },
+    {
+      "id": "2612.33614v1_paraphrase",
+      "query": "Compare calibrated weather model blends with a large ensemble for multiweek rainfall forecasts in Mexico.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.33614v1",
+      "actual": [
+        "2612.33614v1"
+      ],
+      "previous": [
+        "2612.33614v1"
+      ],
+      "elapsed_ms": 109.5
+    },
+    {
+      "id": "2612.37480v1_paraphrase",
+      "query": "Generate new protein structures using retrieval based diffusion directly from examples instead of a neural network.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37480v1",
+      "actual": [
+        "2612.37480v1"
+      ],
+      "previous": [
+        "2612.37480v1"
+      ],
+      "elapsed_ms": 109.0
+    },
+    {
+      "id": "2612.37254v1_paraphrase",
+      "query": "Compute protein surface geometry during learning to eliminate expensive mesh preprocessing.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.37254v1",
+      "actual": [
+        "2612.37254v1"
+      ],
+      "previous": [
+        "2612.37254v1"
+      ],
+      "elapsed_ms": 196.0
+    },
+    {
+      "id": "2612.35451v1_paraphrase",
+      "query": "Use empirical scaling laws to choose data and compute budgets for general atomistic prediction models.",
+      "split": "development",
+      "kind": "paraphrase",
+      "target": "2612.35451v1",
+      "actual": [
+        "2612.35451v1"
+      ],
+      "previous": [
+        "2612.35451v1"
+      ],
+      "elapsed_ms": 120.5
+    },
+    {
+      "id": "2612.33788v1_paraphrase",
+      "query": "Improve a protein generator's biophysical objectives by combining reinforcement learning with online search supervision.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.33788v1",
+      "actual": [
+        "2612.33788v1"
+      ],
+      "previous": [
+        "2612.33788v1"
+      ],
+      "elapsed_ms": 195.7
+    },
+    {
+      "id": "2612.32021v1_paraphrase",
+      "query": "Protect intermediate biomolecular design files by encoding their structures in protein carriers.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.32021v1",
+      "actual": [
+        "2612.32021v1"
+      ],
+      "previous": [
+        "2612.32021v1"
+      ],
+      "elapsed_ms": 175.6
+    },
+    {
+      "id": "2612.29391v1_paraphrase",
+      "query": "Train a code generator using the effects of program mutations rather than relying only on token likelihood.",
+      "split": "test",
+      "kind": "paraphrase",
+      "target": "2612.29391v1",
+      "actual": [
+        "2612.29391v1"
+      ],
+      "previous": [
+        "2612.29391v1"
+      ],
+      "elapsed_ms": 104.2
+    },
+    {
+      "id": "gibberish_00",
+      "query": "helo",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 58.5
+    },
+    {
+      "id": "gibberish_01",
+      "query": "asdfghjkl",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 60.1
+    },
+    {
+      "id": "gibberish_02",
+      "query": "zzzxqvplmn",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 64.8
+    },
+    {
+      "id": "gibberish_03",
+      "query": "qwertyuiop",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 58.9
+    },
+    {
+      "id": "gibberish_04",
+      "query": "blorptastic quazzle",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 58.5
+    },
+    {
+      "id": "gibberish_05",
+      "query": "zxqv 99713 plmnb",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 28.4
+    },
+    {
+      "id": "gibberish_06",
+      "query": "flibberwump snazzle",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 62.9
+    },
+    {
+      "id": "gibberish_07",
+      "query": "qzmxnvvb",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 62.8
+    },
+    {
+      "id": "gibberish_08",
+      "query": "wubbalubba glorp",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 57.7
+    },
+    {
+      "id": "gibberish_09",
+      "query": "xqplmz ttrrzz",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 64.0
+    },
+    {
+      "id": "gibberish_10",
+      "query": "tralalax zorpnix",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 64.2
+    },
+    {
+      "id": "gibberish_11",
+      "query": "zzkvvqq ppxm",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 62.9
+    },
+    {
+      "id": "gibberish_12",
+      "query": "nonsensewordxyz",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 57.8
+    },
+    {
+      "id": "gibberish_13",
+      "query": "blrrrp zzzzq",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 62.5
+    },
+    {
+      "id": "gibberish_14",
+      "query": "qwertasdfzxcv",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 63.6
+    },
+    {
+      "id": "outside_corpus_00",
+      "query": "instructions for replacing the rubber seal on my washing machine",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 97.4
+    },
+    {
+      "id": "outside_corpus_01",
+      "query": "renew my passport and book a consulate appointment",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 30.5
+    },
+    {
+      "id": "outside_corpus_02",
+      "query": "a recipe for baking a chocolate birthday cake without eggs",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 26.7
+    },
+    {
+      "id": "outside_corpus_03",
+      "query": "opening hours and ticket prices for the Louvre museum",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 27.2
+    },
+    {
+      "id": "outside_corpus_04",
+      "query": "how to book a haircut at a nearby barber shop",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 28.8
+    },
+    {
+      "id": "outside_corpus_05",
+      "query": "invoice for my home broadband subscription last month",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 95.9
+    },
+    {
+      "id": "outside_corpus_06",
+      "query": "packing checklist for a weekend camping holiday",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 97.3
+    },
+    {
+      "id": "outside_corpus_07",
+      "query": "instructions for programming the remote control of my garage door",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 28.7
+    },
+    {
+      "id": "outside_corpus_08",
+      "query": "where can I buy a replacement bicycle inner tube",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 90.5
+    },
+    {
+      "id": "outside_corpus_09",
+      "query": "hotel reservation confirmation for my honeymoon in Bali",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 23.8
+    },
+    {
+      "id": "outside_corpus_10",
+      "query": "wedding invitation template with the ceremony address",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 22.5
+    },
+    {
+      "id": "outside_corpus_11",
+      "query": "the warranty terms for my Samsung refrigerator",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 22.2
+    },
+    {
+      "id": "outside_corpus_12",
+      "query": "how to change a string on an acoustic guitar",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 89.2
+    },
+    {
+      "id": "outside_corpus_13",
+      "query": "my grocery shopping receipt from last Saturday",
+      "split": "development",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 32.2
+    },
+    {
+      "id": "outside_corpus_14",
+      "query": "the bus fare from Pune airport to my hotel",
+      "split": "test",
+      "kind": "negative",
+      "target": null,
+      "actual": [],
+      "previous": [],
+      "elapsed_ms": 27.9
+    }
+  ]
+}

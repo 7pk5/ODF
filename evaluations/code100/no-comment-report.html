@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ODF comment-free code retrieval</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;background:#101827;color:#eaf1ff;max-width:950px;margin:auto;padding:32px}
+h1,h2{line-height:1.2}.muted{color:#aab9d2}.card{background:#1a273a;border:1px solid #344459;border-radius:12px;padding:24px;margin:20px 0}
+.row{display:grid;grid-template-columns:230px 1fr 65px;align-items:center;gap:12px;margin:14px 0}
+.track{background:#354358;border-radius:8px;overflow:hidden;height:26px}.bar{height:100%;background:#51c5ac}.old{background:#f5a34e}
+table{border-collapse:collapse;width:100%}th,td{padding:10px;border-bottom:1px solid #344459;text-align:left}th{color:#cddcf4}
+a{color:#75caff}strong{color:#fff}@media(max-width:600px){body{padding:16px}.row{grid-template-columns:1fr 45px}.track{grid-column:1}}
+</style>
+<h1>Searching code without comments</h1>
+<p class="muted">100 synthetic source files · 20 programming languages · 4.31 MB · local ODF BGE search</p>
+<div class="card"><h2>Intended file at rank one</h2>
+<div class="row"><span>Previous source chunks</span><div class="track"><div class="bar old" style="width:1%"></div></div><strong>1/100</strong></div>
+<div class="row"><span>With identifier phrases</span><div class="track"><div class="bar" style="width:72%"></div></div><strong>72/100</strong></div>
+<h2>Intended file in top ten</h2>
+<div class="row"><span>Previous source chunks</span><div class="track"><div class="bar old" style="width:1%"></div></div><strong>1/100</strong></div>
+<div class="row"><span>With identifier phrases</span><div class="track"><div class="bar" style="width:90%"></div></div><strong>90/100</strong></div></div>
+<div class="card"><h2>By target position</h2><table><tr><th>Location</th><th>Rank 1 before</th><th>Rank 1 after</th><th>Top 10 after</th></tr>
+<tr><td>Opening (20)</td><td>0</td><td>13</td><td>18</td></tr>
+<tr><td>Middle (60)</td><td>1</td><td>40</td><td>52</td></tr>
+<tr><td>After 100,000 characters (20)</td><td>0</td><td>19</td><td>20</td></tr></table>
+<p>Exact tail identifiers: 10/20 rank one before, 20/20 after. Unrelated queries returning any file: 0/20 in both runs.</p></div>
+<div class="card"><h2>What this measures</h2><p>The update splits descriptive names such as <code>reconcile_delayed_inventory_updates</code> into searchable words. It does not generate an explanation of the algorithm. On eight real Python modules with comments and docstrings removed, both versions found 7/8 intended modules at rank one. The missed behavior was expressed mainly through code logic.</p>
+<p>These synthetic files use descriptive names and repetitive helper code. The numbers show a regression improvement on this fixture, not an estimate of accuracy across arbitrary projects. Retrieval still needs work for opaque names and behavior only visible in control flow.</p></div>
+<p><a href="REPORT.md">Method and limitations</a> · <a href="no_comment_results.json">Before: all queries</a> · <a href="no_comment_enhanced_results.json">After: all queries</a> · <a href="real_no_comments_symbols_results.json">Real-code check</a></p>
+</html>

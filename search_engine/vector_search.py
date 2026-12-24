@@ -7,10 +7,34 @@ import chromadb
 import os
 import logging
 import sqlite3
+import re
+import math
 from search_engine.embedder import Embedder
 
 
 class VectorSearch:
+    # Raw cosine cutoffs: short queries need stronger evidence than full questions.
+    MIN_RAW_COSINE = 0.70
+    SHORT_QUERY_MIN_RAW_COSINE = 0.80
+    MAX_SEMANTIC_GAP = 0.04
+    SHORT_PASSAGE_MIN_COSINE = 0.60
+    OVERVIEW_RANK_WEIGHT = 2
+
+    FILENAME_QUERY = re.compile(r"^[^/\\\n]{1,255}\.[A-Za-z][A-Za-z0-9]{0,9}$")
+
+    @staticmethod
+    def _tokens(text):
+        return re.findall(r"[^\W_]+", text.casefold())
+
+    @classmethod
+    def _contains_phrase(cls, text, terms):
+        if not terms:
+            return False
+        words = cls._tokens(text)
+        width = len(terms)
+        return any(words[start:start + width] == terms
+                   for start in range(len(words) - width + 1))
+
     def __init__(self, db_path: str):
         """Initialize the vector search engine with ChromaDB at given path."""
         self.embedder = Embedder()
@@ -125,12 +149,49 @@ class VectorSearch:
     @staticmethod
     def _candidate(chunk_id, metadata, content, similarity, query):
         filename = metadata.get("filename", "Unknown")
-        boost = 0.25 if query in filename.lower() else 0
-        if query in content.lower():
-            boost += 0.15
+        terms = VectorSearch._tokens(query)
+        filename_match = VectorSearch._contains_phrase(filename, terms)
+        passage_match = VectorSearch._contains_phrase(content, terms)
+        boost = (0.25 if filename_match else 0) + (0.15 if passage_match else 0)
         return dict(id=chunk_id, similarity=max(0., min(1., float(similarity + boost))),
-                    base_score=similarity, boosted=bool(boost), content=content,
+                    base_score=similarity, boosted=bool(boost),
+                    exact_filename=filename_match, exact_passage=passage_match,
+                    content=content, query=query,
                     metadata=metadata, file_path=metadata.get("source"), filename=filename)
+
+    def _accepted(self, items, query):
+        """Keep strong semantic matches and exact query text matches.
+
+        The boosted display score is not a confidence estimate. Reject using
+        the unmodified cosine score, while preserving whole-word phrase hits.
+        """
+        terms = self._tokens(query)
+        if not terms:
+            return []
+        cutoff = self.SHORT_QUERY_MIN_RAW_COSINE if len(terms) <= 2 else self.MIN_RAW_COSINE
+        accepted = []
+        for item in items:
+            if item["exact_filename"]:
+                item["match_reason"] = "Exact filename words"
+            elif item["exact_passage"]:
+                item["match_reason"] = "Exact words in passage"
+            elif item["base_score"] >= cutoff:
+                item["match_reason"] = "Strong semantic match"
+            else:
+                continue
+            accepted.append(item)
+        if not accepted:
+            return []
+        for item in accepted:
+            if item["metadata"].get("chunk_kind") == "symbol" and not item["exact_filename"]:
+                item["match_reason"] = "Identifier terms"
+        strongest = max(item["base_score"] for item in accepted)
+        return [item for item in accepted
+                if item["exact_filename"]
+                or (item["exact_passage"] and (len(terms) >= 3
+                    or any(char.isdigit() for char in query)))
+                or (item["base_score"] >= strongest - self.MAX_SEMANTIC_GAP
+                    and (len(terms) >= 3 or item["base_score"] >= self.SHORT_PASSAGE_MIN_COSINE))]
 
     def _visible(self, candidates):
         manifest = getattr(self, "manifest", None)
@@ -155,16 +216,45 @@ class VectorSearch:
             visible.append(item)
         return visible
 
+    def _rerank_accepted(self, accepted, query):
+        """Use opening-text BM25 only to reorder already accepted files."""
+        manifest = getattr(self, "manifest", None)
+        if len(accepted) < 2 or manifest is None:
+            return accepted
+        overview = manifest.overview_ranks(query, limit=10)
+        if not overview:
+            return accepted
+        positions = {path: rank for rank, path in enumerate(overview, 1)}
+        def rank_score(index, item):
+            value = 1 / (60 + index + 1)
+            if item["file_path"] in positions:
+                value += self.OVERVIEW_RANK_WEIGHT / (60 + positions[item["file_path"]])
+            return value
+        return [item for _, item in sorted(enumerate(accepted),
+                                           key=lambda pair: (-rank_score(*pair), pair[0]))]
+
     def search(self, query, top_k=10, filter_metadata=None, *, group_by_file=False):
         """Reuse one query embedding and expand only when files crowd out other hits."""
         try:
             size = self.collection.count()
             if not size or top_k <= 0 or not query.strip():
                 return []
+            filename = query.strip()
+            if self.FILENAME_QUERY.fullmatch(filename) and getattr(self, "manifest", None):
+                return self._exact_filename_results(filename, top_k, filter_metadata)
             embedding = self.embedder.embed_text(query).tolist()
             term = query.lower().strip()
             limit = min(size, top_k * 3)
             where = filter_metadata
+            terms = self._tokens(query)
+            if len(terms) <= 2 and not any(char.isdigit() for char in query):
+                opening_or_other_file = {"$or": [
+                    {"chunk_index": {"$lte": 5}},
+                    {"type": {"$ne": ".pdf"}},
+                ]}
+                where = ({"$and": [filter_metadata, opening_or_other_file]}
+                         if filter_metadata else opening_or_other_file)
+            base_where = where
             candidates = {}
             excluded = set()
             for _ in range(top_k):
@@ -187,28 +277,28 @@ class VectorSearch:
                     break
                 excluded.update(new_paths)
                 omit = {"source": {"$nin": sorted(excluded)}}
-                where = {"$and": [filter_metadata, omit]} if filter_metadata else omit
+                where = {"$and": [base_where, omit]} if base_where else omit
 
             ranked = sorted(candidates.values(), key=lambda item: item["similarity"], reverse=True)
             if not group_by_file:
-                return ranked[:top_k]
+                return self._accepted(ranked[:top_k], term)
             best = {}
             for item in ranked:
                 best.setdefault(item["file_path"] or item["id"], item)
             manifest = getattr(self, "manifest", None)
             if manifest is None:
-                return list(best.values())[:top_k]
+                return self._accepted(list(best.values())[:top_k], term)
             try:
                 ids = manifest.lexical_hits(term, limit)
             except sqlite3.Error:
                 logging.exception("Full-text search unavailable")
-                return list(best.values())[:top_k]
+                return self._rerank_accepted(self._accepted(list(best.values())[:top_k], term), term)
             if not ids:
-                return list(best.values())[:top_k]
+                return self._rerank_accepted(self._accepted(list(best.values())[:top_k], term), term)
             missing = [cid for cid in ids if cid not in candidates]
             by_id = candidates.copy()
             if missing:
-                by_id.update(self._fetch_lexical(missing, filter_metadata, term))
+                by_id.update(self._fetch_lexical(missing, base_where, term, embedding))
             # Reciprocal rank fusion gives each file one vote per retrieval channel.
             scores = {path: 1 / (60 + rank) for rank, path in enumerate(best, 1)}
             seen = set()
@@ -223,16 +313,49 @@ class VectorSearch:
                 scores[path] = scores.get(path, 0) + 1 / (60 + len(seen))
                 if path not in best or (item["boosted"] and not best[path]["boosted"]):
                     best[path] = candidates.get(cid, item)
-            return [best[path] for path in sorted(scores, key=scores.get, reverse=True)[:top_k]]
+            accepted = self._accepted([best[path] for path in
+                                       sorted(scores, key=scores.get, reverse=True)[:top_k]], term)
+            return self._rerank_accepted(accepted, term)
         except Exception:
             logging.exception("Search failed")
             return []
 
-    def _fetch_lexical(self, ids, where, query):
-        matches = self.collection.get(ids=ids, where=where)
-        rows = zip(matches["ids"], matches["metadatas"], matches["documents"])
-        lexical = [self._candidate(cid, meta, body, 0., query) for cid, meta, body in rows]
+    def _fetch_lexical(self, ids, where, query, query_embedding):
+        matches = self.collection.get(ids=ids, where=where,
+                                      include=["metadatas", "documents", "embeddings"])
+        rows = zip(matches["ids"], matches["metadatas"], matches["documents"],
+                   matches["embeddings"])
+        query_norm = math.sqrt(sum(value * value for value in query_embedding))
+        lexical = []
+        for cid, meta, body, vector in rows:
+            norm = math.sqrt(sum(value * value for value in vector))
+            similarity = (sum(a * b for a, b in zip(query_embedding, vector)) /
+                          (query_norm * norm)) if query_norm and norm else 0.
+            lexical.append(self._candidate(cid, meta, body, similarity, query))
         return {item["id"]: item for item in self._visible(lexical)}
+
+    def _exact_filename_results(self, filename, top_k, filter_metadata):
+        manifest = getattr(self, "manifest", None)
+        if manifest is None:
+            return []
+        matches = manifest.matching_filename(filename, max(50, top_k * 5))
+        if not matches:
+            return []
+        ids = [f"{doc_id}_chunk_0" for _, doc_id in matches]
+        rows = self.collection.get(ids=ids, where=filter_metadata,
+                                   include=["documents", "metadatas"])
+        found = {cid: (body, meta or {}) for cid, body, meta in
+                 zip(rows["ids"], rows["documents"], rows["metadatas"])}
+        candidates = []
+        for path, doc_id in matches:
+            cid = f"{doc_id}_chunk_0"
+            if cid not in found or not os.path.isfile(path):
+                continue
+            body, meta = found[cid]
+            item = self._candidate(cid, meta, body or "", 1.0, filename.casefold())
+            item["match_reason"] = "Exact filename"
+            candidates.append(item)
+        return self._visible(candidates)[:top_k]
 
     def get_stats(self):
         """Get database statistics."""

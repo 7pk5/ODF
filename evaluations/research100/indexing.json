@@ -1,0 +1,651 @@
+{
+  "commit": "4bfda36b9ee2db640189615ccb2f3a26f709fbb8",
+  "platform": "Linux-6.17.0-40-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpus": 12,
+  "extraction_workers": 8,
+  "batch_size": 64,
+  "model": {
+    "model_name": "BAAI/bge-small-en-v1.5",
+    "embedding_dimension": 384,
+    "library": "fastembed"
+  },
+  "extraction_mode": "Cached output of unchanged production PDFMiner extraction in four processes",
+  "embedding_mode": "Cached corpus embeddings from three parallel release encoder instances, batch size 32",
+  "model_load_s": 1.8708194760000652,
+  "publication_s": 88.36397118899981,
+  "wall_s_including_cache_wait": 1220.0650849849999,
+  "files": 100,
+  "chunks": 9956,
+  "stats": {
+    "machine_learning": {
+      "new": 7,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 7
+    },
+    "electrical_engineering": {
+      "new": 7,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 7
+    },
+    "astronomy": {
+      "new": 7,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 7
+    },
+    "materials_science": {
+      "new": 7,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 7
+    },
+    "fluid_dynamics": {
+      "new": 7,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 7
+    },
+    "optics": {
+      "new": 7,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 7
+    },
+    "medical_physics": {
+      "new": 7,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 7
+    },
+    "neuroscience": {
+      "new": 7,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 7
+    },
+    "ecology": {
+      "new": 7,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 7
+    },
+    "chemistry": {
+      "new": 7,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 7
+    },
+    "statistics": {
+      "new": 6,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 6
+    },
+    "economics": {
+      "new": 6,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 6
+    },
+    "finance": {
+      "new": 6,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 6
+    },
+    "geophysics": {
+      "new": 6,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 6
+    },
+    "molecular_biology": {
+      "new": 6,
+      "modified": 0,
+      "deleted": 0,
+      "unchanged": 0,
+      "errors": 0,
+      "processed": 6
+    }
+  },
+  "extraction": {
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/machine_learning/2612.37718v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.019697166000014477,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/machine_learning/2612.37709v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.013550137000038376,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/machine_learning/2612.37681v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.016113978000021234,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/machine_learning/2612.37670v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.025398084000016752,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/machine_learning/2612.37678v1.pdf": {
+      "characters": 52027,
+      "extraction_s": 0.022859621000066,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/machine_learning/2612.37697v1.pdf": {
+      "characters": 86332,
+      "extraction_s": 0.010016055000050983,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/machine_learning/2612.37744v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.012718668000047728,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/electrical_engineering/2612.37705v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.00771102399994561,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/electrical_engineering/2612.37367v1.pdf": {
+      "characters": 29627,
+      "extraction_s": 0.000647436999997808,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/electrical_engineering/2612.37445v1.pdf": {
+      "characters": 66097,
+      "extraction_s": 0.0008051709999108425,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/electrical_engineering/2612.37353v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.01585135999994236,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/electrical_engineering/2612.37699v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.011241600999937873,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/electrical_engineering/2612.37491v1.pdf": {
+      "characters": 23289,
+      "extraction_s": 0.019373809999933655,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/electrical_engineering/2612.37256v1.pdf": {
+      "characters": 25869,
+      "extraction_s": 0.020662668999989364,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/astronomy/2612.37662v1.pdf": {
+      "characters": 91074,
+      "extraction_s": 0.0010383430000047156,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/astronomy/2612.37695v1.pdf": {
+      "characters": 41232,
+      "extraction_s": 0.0008118650000596972,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/astronomy/2612.37523v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.0008386770000470278,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/astronomy/2612.37733v1.pdf": {
+      "characters": 73246,
+      "extraction_s": 0.013480576000006295,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/astronomy/2612.37751v1.pdf": {
+      "characters": 28741,
+      "extraction_s": 0.015622179000047254,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/astronomy/2612.37650v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.01545133700005863,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/astronomy/2612.37210v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.01658837900004073,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/materials_science/2612.37475v1.pdf": {
+      "characters": 84264,
+      "extraction_s": 0.0022143769999729557,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/materials_science/2612.37614v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.0059056000000055064,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/materials_science/2612.37747v1.pdf": {
+      "characters": 80659,
+      "extraction_s": 0.026077015000055326,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/materials_science/2612.37301v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.023396957000045404,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/materials_science/2612.37287v1.pdf": {
+      "characters": 59440,
+      "extraction_s": 0.027630518999899323,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/materials_science/2612.37498v1.pdf": {
+      "characters": 50942,
+      "extraction_s": 0.029433494000045357,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/materials_science/2612.37576v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.031069526000010228,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/fluid_dynamics/2612.37350v1.pdf": {
+      "characters": 74968,
+      "extraction_s": 0.004435937000039303,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/fluid_dynamics/2612.37116v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.007086289999961082,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/fluid_dynamics/2612.37450v1.pdf": {
+      "characters": 39885,
+      "extraction_s": 0.010775565000017195,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/fluid_dynamics/2612.37495v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.024545117000002392,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/fluid_dynamics/2612.37625v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.017928259999962393,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/fluid_dynamics/2612.37147v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.021213340000031167,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/fluid_dynamics/2612.37401v1.pdf": {
+      "characters": 31306,
+      "extraction_s": 0.011105889000077696,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/optics/2612.37138v1.pdf": {
+      "characters": 35940,
+      "extraction_s": 0.0010145199998987664,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/optics/2612.37034v1.pdf": {
+      "characters": 32288,
+      "extraction_s": 0.0007983850000528037,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/optics/2612.37159v1.pdf": {
+      "characters": 70286,
+      "extraction_s": 0.00628783599995586,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/optics/2612.37132v1.pdf": {
+      "characters": 37945,
+      "extraction_s": 0.004112672000019302,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/optics/2612.37134v1.pdf": {
+      "characters": 94836,
+      "extraction_s": 0.004700427999978274,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/optics/2612.37340v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.00810544699993443,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/optics/2612.37469v1.pdf": {
+      "characters": 58239,
+      "extraction_s": 0.009092560999988564,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/medical_physics/2612.36520v1.pdf": {
+      "characters": 58756,
+      "extraction_s": 0.0011164860000008048,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/medical_physics/2612.36212v1.pdf": {
+      "characters": 81388,
+      "extraction_s": 0.001339474000133123,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/medical_physics/2612.37721v1.pdf": {
+      "characters": 28980,
+      "extraction_s": 0.004801282000016727,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/medical_physics/2612.36164v1.pdf": {
+      "characters": 36542,
+      "extraction_s": 0.0018407420000130514,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/medical_physics/2612.37565v1.pdf": {
+      "characters": 80392,
+      "extraction_s": 0.013741624999966007,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/medical_physics/2612.37197v1.pdf": {
+      "characters": 63009,
+      "extraction_s": 0.015248506000034467,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/medical_physics/2612.37702v1.pdf": {
+      "characters": 52768,
+      "extraction_s": 0.46473891300001924,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/neuroscience/2612.37634v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.005891192000035517,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/neuroscience/2612.37392v1.pdf": {
+      "characters": 61933,
+      "extraction_s": 0.0028914519998579635,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/neuroscience/2612.37204v1.pdf": {
+      "characters": 24124,
+      "extraction_s": 0.0254693080000834,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/neuroscience/2612.37608v1.pdf": {
+      "characters": 71954,
+      "extraction_s": 0.025869521999993594,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/neuroscience/2612.37466v1.pdf": {
+      "characters": 89098,
+      "extraction_s": 0.02958376100013993,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/neuroscience/2612.37413v1.pdf": {
+      "characters": 34687,
+      "extraction_s": 0.027819296999950893,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/neuroscience/2612.36894v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.04276838700002372,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/ecology/2612.34596v1.pdf": {
+      "characters": 31492,
+      "extraction_s": 0.000927167999861922,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/ecology/2612.37104v1.pdf": {
+      "characters": 22135,
+      "extraction_s": 0.0007600270000693854,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/ecology/2612.34395v1.pdf": {
+      "characters": 30319,
+      "extraction_s": 0.002739894999876924,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/ecology/2612.33813v1.pdf": {
+      "characters": 59879,
+      "extraction_s": 0.002257465999946362,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/ecology/2612.37596v1.pdf": {
+      "characters": 73262,
+      "extraction_s": 0.0035689369999545306,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/ecology/2612.35282v1.pdf": {
+      "characters": 72581,
+      "extraction_s": 0.009942328000079215,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/ecology/2612.35821v1.pdf": {
+      "characters": 40125,
+      "extraction_s": 0.0016638029999285209,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/chemistry/2612.37703v1.pdf": {
+      "characters": 40805,
+      "extraction_s": 0.00145143999998254,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/chemistry/2612.37226v1.pdf": {
+      "characters": 88371,
+      "extraction_s": 0.0017712809999466117,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/chemistry/2612.36891v1.pdf": {
+      "characters": 81544,
+      "extraction_s": 0.0013079859998015309,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/chemistry/2612.36853v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.001429884000117454,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/chemistry/2612.37047v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.004715974999953687,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/chemistry/2612.36831v1.pdf": {
+      "characters": 91180,
+      "extraction_s": 0.012297486000079516,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/chemistry/2612.36854v1.pdf": {
+      "characters": 65108,
+      "extraction_s": 0.012437357000180782,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/statistics/2612.36675v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.004341193000072963,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/statistics/2612.37668v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.015674417999889556,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/statistics/2612.37371v1.pdf": {
+      "characters": 94844,
+      "extraction_s": 0.020564553999975033,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/statistics/2612.37459v1.pdf": {
+      "characters": 88149,
+      "extraction_s": 0.02629255200008629,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/statistics/2612.36968v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.02200537099997746,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/statistics/2612.36967v1.pdf": {
+      "characters": 87517,
+      "extraction_s": 0.015417675999970015,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/economics/2612.34878v1.pdf": {
+      "characters": 65622,
+      "extraction_s": 0.0014472870000190596,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/economics/2612.35564v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.001223707999997714,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/economics/2612.37567v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.0009798000000955653,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/economics/2612.34847v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.009372293000069476,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/economics/2612.37441v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.011047241000142094,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/economics/2612.37550v1.pdf": {
+      "characters": 70066,
+      "extraction_s": 0.011806162000084441,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/finance/2612.31908v1.pdf": {
+      "characters": 58725,
+      "extraction_s": 0.001684001999819884,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/finance/2612.28446v1.pdf": {
+      "characters": 80981,
+      "extraction_s": 0.0016057319999163155,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/finance/2612.26674v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.0023611449998952594,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/finance/2612.30892v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.001767124000025433,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/finance/2612.30728v1.pdf": {
+      "characters": 50296,
+      "extraction_s": 0.011119215000007898,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/finance/2612.31948v1.pdf": {
+      "characters": 44437,
+      "extraction_s": 0.01050753499998791,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/geophysics/2612.36171v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.006170620000148119,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/geophysics/2612.36822v1.pdf": {
+      "characters": 85104,
+      "extraction_s": 0.006376108000040404,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/geophysics/2612.33614v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.02238056099986352,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/geophysics/2612.34406v1.pdf": {
+      "characters": 94420,
+      "extraction_s": 0.02058664600008342,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/geophysics/2612.36921v1.pdf": {
+      "characters": 70304,
+      "extraction_s": 0.02088963000005606,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/geophysics/2612.35446v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.029779463000068063,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/molecular_biology/2612.35451v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.0042760450000969286,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/molecular_biology/2612.33788v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.004585657000006904,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/molecular_biology/2612.37480v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.008749931000011202,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/molecular_biology/2612.37254v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.008682713000098374,
+      "at_100k_cap": true
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/molecular_biology/2612.32021v1.pdf": {
+      "characters": 74195,
+      "extraction_s": 0.013074779999897146,
+      "at_100k_cap": false
+    },
+    "/home/om/Desktop/odf/ODF/evaluations/research100/papers/molecular_biology/2612.29391v1.pdf": {
+      "characters": 100000,
+      "extraction_s": 0.008412182000029134,
+      "at_100k_cap": true
+    }
+  },
+  "versions": {
+    "chromadb": "1.5.9",
+    "fastembed": "0.9.0",
+    "onnxruntime": "1.31.0",
+    "pdfminer.six": "20260107"
+  },
+  "peak_rss_mib": 442.71484375
+}

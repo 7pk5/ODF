@@ -11,6 +11,7 @@ from watchdog.events import FileSystemEventHandler, FileSystemEvent
 import logging
 
 from .event_processor import EventProcessor
+from .file_indexer import FileIndexer
 
 logger = logging.getLogger(__name__)
 
@@ -20,16 +21,17 @@ class FolderEventHandler(FileSystemEventHandler):
         self.folder_id = folder_id
         self.processor = processor
         self.ignore_patterns = ignore_patterns
-        self.supported_exts = {'.pdf', '.docx', '.txt'}
+        self.file_indexer = FileIndexer()
 
     def _should_process(self, path: str) -> bool:
         # Skip directories
         if os.path.isdir(path):
             return False
-        # Check extension
-        _, ext = os.path.splitext(path.lower())
-        if ext not in self.supported_exts:
-            return False
+        if not self.file_indexer.is_supported_file(path, allow_missing=True):
+            indexer = getattr(self.processor, 'indexer', None)
+            manifest = getattr(indexer, 'manifest', None)
+            if manifest is None or manifest.get(path) is None:
+                return False
         # Check ignore patterns
         name = os.path.basename(path)
         for pattern in self.ignore_patterns:

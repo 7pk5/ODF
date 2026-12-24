@@ -8,10 +8,25 @@ import ttkbootstrap as ttk
 from ttkbootstrap.constants import *
 from typing import Callable, Optional, List, Dict, Any
 import logging
+import re
 
 from .theme import get_font_family, get_font_sizes, get_colors
 
 logger = logging.getLogger(__name__)
+
+
+def passage_snippet(content: str, query: str, limit: int = 170) -> str:
+    """Show the query evidence in the passage when words are present."""
+    passage = re.sub(r"\s+", " ", content or "").strip()
+    if len(passage) <= limit:
+        return passage
+    terms = sorted(set(re.findall(r"[^\W_]+", query or "")), key=len, reverse=True)
+    match = next((found for term in terms
+                  if (found := re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)",
+                                         passage, re.IGNORECASE))), None)
+    start = max(0, match.start() - 50) if match else 0
+    end = min(len(passage), start + limit)
+    return ("…" if start else "") + passage[start:end] + ("…" if end < len(passage) else "")
 
 
 class SearchBar(ttk.Frame):
@@ -23,6 +38,7 @@ class SearchBar(ttk.Frame):
         query_var: tk.StringVar,
         on_type: Callable,
         on_escape: Callable,
+        on_voice_toggle: Callable,
         *args,
         **kwargs
     ):
@@ -57,6 +73,14 @@ class SearchBar(ttk.Frame):
         self.entry.bind("<Escape>", lambda e: on_escape())
         self.entry.focus()
 
+        self.voice_button = ttk.Button(
+            self,
+            text="Mic",
+            width=6,
+            command=on_voice_toggle,
+        )
+        self.voice_button.pack(side=RIGHT, padx=(6, 4))
+
         # ESC hint
         self.esc_label = ttk.Label(
             self,
@@ -76,6 +100,11 @@ class SearchBar(ttk.Frame):
 
     def focus(self):
         self.entry.focus_set()
+
+    def set_voice_state(self, state: str):
+        labels = {"idle": "Mic", "starting": "Wait", "recording": "Stop", "transcribing": "Wait"}
+        self.voice_button.configure(text=labels[state],
+                                    state=NORMAL if state in ("idle", "recording") else DISABLED)
 
 
 class ResultRow(ttk.Frame):
@@ -102,7 +131,7 @@ class ResultRow(ttk.Frame):
         sizes = get_font_sizes()
         colors = get_colors(self)
 
-        self.configure(style="Result.TFrame", height=58)
+        self.configure(style="Result.TFrame", height=112)
         self.pack_propagate(False)
 
         # Icon
@@ -120,7 +149,7 @@ class ResultRow(ttk.Frame):
 
         # Text content
         text_frame = ttk.Frame(self, style="Result.TFrame")
-        text_frame.pack(side=LEFT, fill=BOTH, expand=True, pady=8)
+        text_frame.pack(side=LEFT, fill=BOTH, expand=True, pady=5)
 
         self.name_label = ttk.Label(
             text_frame,
@@ -128,37 +157,39 @@ class ResultRow(ttk.Frame):
             font=(font_family, sizes["heading"], "bold"),
             foreground=colors["fg"],
             anchor=W,
+            wraplength=580,
+            justify=LEFT,
             style="ResultName.TLabel",
         )
         self.name_label.pack(fill=X)
 
-        path = result.get("file_path", "")
-        short_path = ("…" + path[-40:]) if len(path) > 43 else path
-        self.path_label = ttk.Label(
+        score = max(0, min(100, round(result.get("base_score", 0) * 100)))
+        self.reason_label = ttk.Label(
             text_frame,
-            text=short_path,
-            font=(font_family, sizes["small"]),
-            foreground=colors["secondary"],
-            anchor=W,
-            style="ResultPath.TLabel",
-        )
-        self.path_label.pack(fill=X)
-
-        # Score
-        score = int(result.get("similarity", 0) * 100)
-        self.score_label = ttk.Label(
-            self,
-            text=f"{score}%",
+            text=f"{result.get('match_reason', 'Semantic match')} · similarity {score}%",
             font=(font_family, sizes["small"], "bold"),
-            foreground=colors["secondary"],
-            width=5,
-            anchor=E,
-            style="ResultScore.TLabel",
+            foreground=colors["info"],
+            anchor=W,
+            style="ResultReason.TLabel",
         )
-        self.score_label.pack(side=RIGHT, padx=(0, 10))
+        self.reason_label.pack(fill=X, pady=(2, 0))
+
+        snippet = passage_snippet(result.get("content", ""), result.get("query", ""))
+        self.snippet_label = ttk.Label(
+            text_frame,
+            text=snippet or "No passage preview available",
+            font=(font_family, sizes["small"]),
+            foreground=colors["fg"],
+            anchor=W,
+            justify=LEFT,
+            wraplength=580,
+            style="ResultSnippet.TLabel",
+        )
+        self.snippet_label.pack(fill=X, pady=(2, 0))
 
         # Bind events
-        for widget in [self, text_frame, self.name_label, self.path_label, self.score_label, self.icon_label]:
+        for widget in [self, text_frame, self.name_label, self.reason_label,
+                       self.snippet_label, self.icon_label]:
             widget.bind("<Enter>", lambda e, i=index: self.on_select(i))
             widget.bind("<Button-1>", lambda e, i=index: self._on_click(i))
 
@@ -173,13 +204,13 @@ class ResultRow(ttk.Frame):
         if selected:
             self.configure(style="Selected.TFrame")
             self.name_label.configure(foreground=colors["fg"], style="SelectedName.TLabel")
-            self.path_label.configure(foreground="#d0e8ff", style="SelectedPath.TLabel")
-            self.score_label.configure(foreground=colors["fg"], style="SelectedScore.TLabel")
+            self.reason_label.configure(style="SelectedReason.TLabel")
+            self.snippet_label.configure(style="SelectedSnippet.TLabel")
         else:
             self.configure(style="Result.TFrame")
             self.name_label.configure(foreground=colors["fg"], style="ResultName.TLabel")
-            self.path_label.configure(foreground=colors["secondary"], style="ResultPath.TLabel")
-            self.score_label.configure(foreground=colors["secondary"], style="ResultScore.TLabel")
+            self.reason_label.configure(style="ResultReason.TLabel")
+            self.snippet_label.configure(style="ResultSnippet.TLabel")
 
 
 class ResultList(ttk.Frame):
@@ -198,9 +229,13 @@ class ResultList(ttk.Frame):
         self.on_open = on_open
         self.rows: List[ResultRow] = []
         self.selected_index = -1
+        self.configure(style="Result.TFrame")
 
         # Canvas + scrollbar for smooth scrolling
-        self.canvas = tk.Canvas(self, highlightthickness=0)
+        self.canvas = tk.Canvas(
+            self, highlightthickness=0, borderwidth=0,
+            background=get_colors(self)["bg"],
+        )
         self.scrollbar = ttk.Scrollbar(self, orient=VERTICAL, command=self.canvas.yview)
         self.canvas.configure(yscrollcommand=self.scrollbar.set)
 
@@ -208,7 +243,7 @@ class ResultList(ttk.Frame):
         self.canvas.pack(side=LEFT, fill=BOTH, expand=True)
 
         # Inner frame for rows
-        self.inner_frame = ttk.Frame(self.canvas)
+        self.inner_frame = ttk.Frame(self.canvas, style="Result.TFrame")
         self.canvas_window = self.canvas.create_window((0, 0), window=self.inner_frame, anchor=NW)
 
         self.inner_frame.bind("<Configure>", self._on_frame_configure)
@@ -224,6 +259,9 @@ class ResultList(ttk.Frame):
 
     def _on_canvas_configure(self, event):
         self.canvas.itemconfig(self.canvas_window, width=event.width)
+        for row in self.rows:
+            row.name_label.configure(wraplength=max(160, event.width - 95))
+            row.snippet_label.configure(wraplength=max(160, event.width - 95))
 
     def _on_mousewheel(self, event):
         if event.num == 4 or event.delta > 0:
@@ -265,6 +303,13 @@ class ResultList(ttk.Frame):
             self.add_result(i, result)
         if results:
             self._on_row_select(0)
+
+    def set_viewport_height(self, height: int):
+        self.canvas.configure(height=height)
+        if len(self.rows) * 116 + 8 > height:
+            self.scrollbar.pack(side=RIGHT, fill=Y)
+        else:
+            self.scrollbar.pack_forget()
 
     def navigate(self, delta: int):
         if not self.rows:
@@ -434,13 +479,15 @@ class Footer(ttk.Frame):
 
         self.configure(style="Footer.TFrame", height=38)
         self.pack_propagate(False)
+        self._status_text = ""
+        self._indexing = False
 
         # Status label
         self.status_label = ttk.Label(
             self,
             text="",
             font=(font_family, sizes["body"]),
-            foreground=colors["secondary"],
+            foreground=colors["fg"],
             style="Status.TLabel",
         )
         self.status_label.pack(side=LEFT, padx=2)
@@ -466,15 +513,27 @@ class Footer(ttk.Frame):
         self.index_button.pack(side=RIGHT)
 
     def set_status(self, text: str):
-        self.status_label.configure(text=text)
+        self._status_text = text
+        if not self._indexing:
+            self.status_label.configure(text=text)
 
-    def show_progress(self, show: bool = True, value: float = 0):
+    def show_progress(self, show: bool = True, value: float = 0,
+                      current: int = 0, total: int = 0, phase: str = ""):
         if show:
+            self._indexing = True
             self.progress.pack(side=LEFT, padx=(8, 0))
-            self.progress["value"] = value * 100
+            self.progress["value"] = max(0, min(100, value * 100))
+            if phase:
+                self.status_label.configure(text=phase)
+            elif total:
+                self.status_label.configure(text=f"Indexing {value:.0%} · {current}/{total} files")
+            else:
+                self.status_label.configure(text=f"Indexing {value:.0%}")
         else:
+            self._indexing = False
             self.progress.pack_forget()
             self.progress["value"] = 0
+            self.status_label.configure(text=self._status_text)
 
     def set_index_enabled(self, enabled: bool):
         self.index_button.configure(state=NORMAL if enabled else DISABLED)

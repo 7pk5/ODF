@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ODF opening-text retrieval check</title>
+  <style>
+    :root {color-scheme:light dark;--bg:#f5f7fb;--card:#fff;--ink:#172333;--soft:#526174;--line:#dce3ee;--blue:#2769be;--green:#16805c;--track:#e2e8f1}
+    @media(prefers-color-scheme:dark){:root{--bg:#101820;--card:#1b2733;--ink:#f1f5f9;--soft:#b3c0cf;--line:#38495a;--blue:#86bafa;--green:#62d3a4;--track:#394957}}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+    main{max-width:1020px;margin:auto;padding:36px 20px 70px} h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin:0 0 12px} h2{font-size:1.25rem;margin:0 0 14px} p{margin:0 0 14px}
+    .eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;color:var(--blue);font-weight:800}.intro,.note{color:var(--soft)}.intro{max-width:760px;margin-bottom:26px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:20px}.card strong{font-size:1.9rem;display:block;line-height:1.2}.card span{font-size:.88rem;color:var(--soft)}
+    .panel{margin:18px 0}.methods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}button[aria-pressed="true"]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);color:var(--blue);font-weight:700}
+    .chart{display:grid;grid-template-columns:160px 1fr 65px;gap:13px;align-items:center;margin:15px 0}.track{height:23px;background:var(--track);border-radius:5px;overflow:hidden}.fill{height:100%;background:var(--blue)}.fill.green{background:var(--green)}.chart b{text-align:right;font-variant-numeric:tabular-nums}.detail{border-left:4px solid var(--blue);padding-left:15px;margin-top:20px}.detail p{margin:7px 0}
+    .note{font-size:.9rem}a{color:var(--blue)}@media(max-width:650px){.grid{grid-template-columns:1fr}.chart{grid-template-columns:110px 1fr 55px;gap:7px}}
+  </style>
+</head>
+<body><main>
+  <div class="eyebrow">ODF · 100 research papers · 15 fields</div>
+  <h1>Opening-text ranking improved the first result</h1>
+  <p class="intro">Held-out queries were run through the actual ODF app search path. The first two extracted passages provide a local BM25 signal that reorders files already accepted by the relevance filter.</p>
+  <div class="grid">
+    <div class="card"><strong>54 / 55</strong><span>Known paper ranked first · ODF 1.0.5</span></div>
+    <div class="card"><strong>55 / 55</strong><span>Known paper in top ten</span></div>
+    <div class="card"><strong>0 / 15</strong><span>Irrelevant queries returning files</span></div>
+  </div>
+  <section class="panel" aria-labelledby="comparison"><h2 id="comparison">Choose a method</h2>
+    <div class="methods" id="methods"></div>
+    <div class="chart"><span>First result</span><div class="track"><div class="fill" id="firstbar"></div></div><b id="first"></b></div>
+    <div class="chart"><span>Top ten</span><div class="track"><div class="fill green" id="topbar"></div></div><b id="top"></b></div>
+    <div class="detail" id="detail" aria-live="polite"></div>
+  </section>
+  <section class="panel"><h2>What the result means</h2>
+    <p>The 1.0.5 query-level check confirmed that the accepted file sets were identical to 1.0.4. It changed their order. The 55/55 result from supplied arXiv abstracts is an experiment; arbitrary local files do not include those abstracts as metadata.</p>
+    <p class="note">Queries were assistant-authored from paper abstracts and have one labeled source paper each. Other returned papers may also be relevant. This is a focused retrieval test, not a general accuracy claim. The 104 ms median in the 1.0.5 run was measured separately from the baseline and does not establish a speed gain.</p>
+  </section>
+  <p class="note">Read the <a href="OPENING_TEXT_PROTOTYPE.md">method and limits</a>, <a href="opening_text_app_results.json">app-level query results</a>, and <a href="ADVANCED_COMPARISON.md">full comparison</a>.</p>
+</main><script>
+const methods=[
+ {id:"app",name:"ODF 1.0.5 · extracted text",first:54,top:55,neg:0,detail:"Measured end-to-end in ODF with first-two-passage BM25, existing relevance filter, and migrated local manifest."},
+ {id:"baseline",name:"ODF 1.0.4",first:52,top:55,neg:0,detail:"Measured ODF baseline with its semantic and keyword guardrail, before opening-text reordering."},
+ {id:"abstract",name:"Supplied abstracts · experimental",first:55,top:55,neg:0,detail:"Reordered only accepted files using arXiv titles and author abstracts. These fields are unavailable in ordinary local documents; latency was estimated, not measured end-to-end."},
+ {id:"rerank",name:"Local MiniLM + cutoff · experimental",first:54,top:54,neg:0,detail:"Cross-encoder test with a development-selected rejection cutoff. About 2 seconds per query in this CPU run; one known source paper was lost from the top ten."}
+];
+const host=document.getElementById("methods");
+function choose(id){const item=methods.find(x=>x.id===id);document.querySelectorAll("button[data-id]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===id)));document.getElementById("firstbar").style.width=(100*item.first/55)+"%";document.getElementById("topbar").style.width=(100*item.top/55)+"%";document.getElementById("first").textContent=item.first+"/55";document.getElementById("top").textContent=item.top+"/55";document.getElementById("detail").innerHTML="<strong>Irrelevant queries returning files: "+item.neg+"/15</strong><p>"+item.detail+"</p>"}
+for(const item of methods){const button=document.createElement("button");button.type="button";button.dataset.id=item.id;button.textContent=item.name;button.addEventListener("click",()=>choose(item.id));host.append(button)}choose("app");
+</script></body></html>

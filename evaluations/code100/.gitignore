@@ -1,0 +1,5 @@
+corpus/
+no_comment_corpus/
+no_comment_state/
+state/
+*.log

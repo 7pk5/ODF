@@ -1,0 +1,3 @@
+evaluations/research100/*.patch -whitespace
+evaluations/research100/*.csv -whitespace
+evaluations/code100/*.csv -whitespace

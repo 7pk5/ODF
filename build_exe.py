@@ -38,13 +38,14 @@ def build_exe():
         subprocess.check_call([sys.executable, "-m", "pip", "install", "pyinstaller"])
 
     # ── 2. Ensure dependencies are installed ─────────────────────
-    for pkg in ["fastembed", "ttkbootstrap", "watchdog", "platformdirs"]:
+    for pkg in ["fastembed", "ttkbootstrap", "watchdog", "platformdirs", "faster_whisper", "sounddevice"]:
         try:
             __import__(pkg)
             print(f"{pkg} found.")
         except ImportError:
-            print(f"Installing {pkg}...")
-            subprocess.check_call([sys.executable, "-m", "pip", "install", pkg])
+            requirement = "faster-whisper" if pkg == "faster_whisper" else pkg
+            print(f"Installing {requirement}...")
+            subprocess.check_call([sys.executable, "-m", "pip", "install", requirement])
 
     # ── 3. (Model is downloaded on first launch by the end user) ──
     #       The AI model is NOT bundled in the EXE — this keeps the
@@ -89,6 +90,10 @@ def build_exe():
         "--collect-all", "ttkbootstrap",
         "--collect-all", "watchdog",
         "--collect-all", "platformdirs",
+        "--collect-all", "faster_whisper",
+        "--collect-all", "ctranslate2",
+        "--collect-all", "av",
+        "--collect-all", "sounddevice",
 
         # Hidden imports that PyInstaller may miss
         "--hidden-import", "PIL._tkinter_finder",

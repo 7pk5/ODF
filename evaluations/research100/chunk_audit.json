@@ -1,0 +1,110 @@
+{
+  "chunks": 9956,
+  "mean_tokens": 232.02551225391724,
+  "median_tokens": 220.0,
+  "max_tokens": 742,
+  "above_512_tokens": 55,
+  "above_512_fraction": 0.005524306950582563,
+  "examples": [
+    {
+      "arxiv_id": "2612.34847v1",
+      "chunk_index": 101,
+      "tokens": 742
+    },
+    {
+      "arxiv_id": "2612.36831v1",
+      "chunk_index": 45,
+      "tokens": 669
+    },
+    {
+      "arxiv_id": "2612.34847v1",
+      "chunk_index": 102,
+      "tokens": 643
+    },
+    {
+      "arxiv_id": "2612.35564v1",
+      "chunk_index": 64,
+      "tokens": 642
+    },
+    {
+      "arxiv_id": "2612.36831v1",
+      "chunk_index": 44,
+      "tokens": 636
+    },
+    {
+      "arxiv_id": "2612.37047v1",
+      "chunk_index": 108,
+      "tokens": 618
+    },
+    {
+      "arxiv_id": "2612.36894v1",
+      "chunk_index": 53,
+      "tokens": 616
+    },
+    {
+      "arxiv_id": "2612.37353v1",
+      "chunk_index": 62,
+      "tokens": 610
+    },
+    {
+      "arxiv_id": "2612.36894v1",
+      "chunk_index": 56,
+      "tokens": 595
+    },
+    {
+      "arxiv_id": "2612.35564v1",
+      "chunk_index": 60,
+      "tokens": 594
+    },
+    {
+      "arxiv_id": "2612.37697v1",
+      "chunk_index": 98,
+      "tokens": 583
+    },
+    {
+      "arxiv_id": "2612.36894v1",
+      "chunk_index": 85,
+      "tokens": 581
+    },
+    {
+      "arxiv_id": "2612.37709v1",
+      "chunk_index": 39,
+      "tokens": 579
+    },
+    {
+      "arxiv_id": "2612.28446v1",
+      "chunk_index": 63,
+      "tokens": 575
+    },
+    {
+      "arxiv_id": "2612.37210v1",
+      "chunk_index": 127,
+      "tokens": 575
+    },
+    {
+      "arxiv_id": "2612.36831v1",
+      "chunk_index": 59,
+      "tokens": 573
+    },
+    {
+      "arxiv_id": "2612.36968v1",
+      "chunk_index": 126,
+      "tokens": 573
+    },
+    {
+      "arxiv_id": "2612.37697v1",
+      "chunk_index": 72,
+      "tokens": 570
+    },
+    {
+      "arxiv_id": "2612.37709v1",
+      "chunk_index": 50,
+      "tokens": 566
+    },
+    {
+      "arxiv_id": "2612.34847v1",
+      "chunk_index": 44,
+      "tokens": 561
+    }
+  ]
+}

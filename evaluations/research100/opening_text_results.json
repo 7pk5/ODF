@@ -1,0 +1,1145 @@
+{
+  "method": "FTS5 BM25 on extracted opening PDF chunks, reranking only ODF-accepted files",
+  "chosen": {
+    "depth": 2,
+    "lead_weight": 1,
+    "rank_weight": 2,
+    "development": {
+      "top1": 45,
+      "top10": 45,
+      "total": 45
+    },
+    "test": {
+      "top1": 54,
+      "top10": 55,
+      "total": 55
+    }
+  },
+  "choices": [
+    {
+      "depth": 1,
+      "lead_weight": 1,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 1,
+      "lead_weight": 1,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 1,
+      "lead_weight": 1,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 1,
+      "lead_weight": 1,
+      "rank_weight": 2,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 1,
+      "lead_weight": 1,
+      "rank_weight": 5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 1,
+      "lead_weight": 3,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 1,
+      "lead_weight": 3,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 1,
+      "lead_weight": 3,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 1,
+      "lead_weight": 3,
+      "rank_weight": 2,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 1,
+      "lead_weight": 3,
+      "rank_weight": 5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 1,
+      "lead_weight": 5,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 1,
+      "lead_weight": 5,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 1,
+      "lead_weight": 5,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 1,
+      "lead_weight": 5,
+      "rank_weight": 2,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 1,
+      "lead_weight": 5,
+      "rank_weight": 5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 1,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 1,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 1,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 1,
+      "rank_weight": 2,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 1,
+      "rank_weight": 5,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 3,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 3,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 3,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 3,
+      "rank_weight": 2,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 3,
+      "rank_weight": 5,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 5,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 5,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 5,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 5,
+      "rank_weight": 2,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 2,
+      "lead_weight": 5,
+      "rank_weight": 5,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 1,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 1,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 1,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 1,
+      "rank_weight": 2,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 1,
+      "rank_weight": 5,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 3,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 3,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 3,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 3,
+      "rank_weight": 2,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 3,
+      "rank_weight": 5,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 5,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 5,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 5,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 5,
+      "rank_weight": 2,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 4,
+      "lead_weight": 5,
+      "rank_weight": 5,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 1,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 1,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 1,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 1,
+      "rank_weight": 2,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 55,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 1,
+      "rank_weight": 5,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 55,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 3,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 3,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 3,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 3,
+      "rank_weight": 2,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 3,
+      "rank_weight": 5,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 5,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 5,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 5,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 53,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 5,
+      "rank_weight": 2,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 6,
+      "lead_weight": 5,
+      "rank_weight": 5,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 1,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 1,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 1,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 1,
+      "rank_weight": 2,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 55,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 1,
+      "rank_weight": 5,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 55,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 3,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 3,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 3,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 3,
+      "rank_weight": 2,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 3,
+      "rank_weight": 5,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 5,
+      "rank_weight": 0.25,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 5,
+      "rank_weight": 0.5,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 5,
+      "rank_weight": 1,
+      "development": {
+        "top1": 44,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 52,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 5,
+      "rank_weight": 2,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    },
+    {
+      "depth": 8,
+      "lead_weight": 5,
+      "rank_weight": 5,
+      "development": {
+        "top1": 45,
+        "top10": 45,
+        "total": 45
+      },
+      "test": {
+        "top1": 54,
+        "top10": 55,
+        "total": 55
+      }
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 # ODF - Offline Document Finder
 ## Privacy Policy
 
-**Version 1.0**
-**Effective Date: 2026-10-24**
+**Version 1.1**
+**Effective Date: 2026-12-23**
 
 ---
 
@@ -21,6 +21,8 @@
 | **Indexed folder list** | `~/.local/share/ODF/folder_registry.db` | Manage watched folders |
 | **Configuration** | `~/.config/ODF/config.json` | User preferences |
 | **AI model** (embedding weights) | `~/.cache/ODF/models/` | Local embedding generation |
+| **Voice query audio** (only after clicking Mic) | Temporary WAV in the system temporary directory | Local speech transcription; removed after normal completion or cancel |
+| **Whisper model** (only after first voice query) | `~/.cache/ODF/models/whisper/` | Local voice transcription |
 | **Logs** | `~/.local/share/ODF/logs/odf.log` | Debugging, crash diagnosis |
 
 **All data above stays on your device.** We (the developers) cannot access it.
@@ -31,7 +33,8 @@
 
 | Feature | Connection | Data Sent | Default |
 |---------|------------|-----------|---------|
-| **AI Model Download** (first launch) | `huggingface.co` | None (public model download) | **Required** (one-time, ~130 MB) |
+| **Embedding model download** (first launch) | `huggingface.co` | None (public model download) | **Required** (one-time) |
+| **Whisper model download** (first use of Mic) | `huggingface.co` | None (public model download; no microphone audio or transcript) | **Only if Mic is used** |
 | **Update Check** | `api.github.com` | None (public API, no auth) | **Disabled** |
 | **Crash Reporting** | `mailto:` (your email client) | Minimal crash report (see below) | **Disabled** |
 

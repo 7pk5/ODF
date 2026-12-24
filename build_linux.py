@@ -41,13 +41,14 @@ def build_appimage(installer_only=False):
         subprocess.check_call([sys.executable, "-m", "pip", "install", "pyinstaller"])
 
     # ── 2. Ensure dependencies are installed ─────────────────────
-    for pkg in ["fastembed", "ttkbootstrap", "watchdog", "platformdirs"]:
+    for pkg in ["fastembed", "ttkbootstrap", "watchdog", "platformdirs", "faster_whisper"]:
         try:
             __import__(pkg)
             print(f"{pkg} found.")
         except ImportError:
-            print(f"Installing {pkg}...")
-            subprocess.check_call([sys.executable, "-m", "pip", "install", pkg])
+            requirement = "faster-whisper" if pkg == "faster_whisper" else pkg
+            print(f"Installing {requirement}...")
+            subprocess.check_call([sys.executable, "-m", "pip", "install", requirement])
 
     # ── 3. PyInstaller command (--onedir for AppImage) ──────────
     icon_args = []
@@ -81,6 +82,9 @@ def build_appimage(installer_only=False):
         "--collect-all", "ttkbootstrap",
         "--collect-all", "watchdog",
         "--collect-all", "platformdirs",
+        "--collect-all", "faster_whisper",
+        "--collect-all", "ctranslate2",
+        "--collect-all", "av",
 
         "--hidden-import", "PIL._tkinter_finder",
         "--hidden-import", "fastembed",
@@ -280,5 +284,15 @@ if __name__ == "__main__":
                 build_deb(Path("dist/ODF"))
             if "--installer" in sys.argv:
                 subprocess.check_call(["bash", str(project / "package_linux.sh"), "dist/ODF", sys.executable])
+        import hashlib
+        import platform
+        artifacts = [project / "dist" / name for name in
+                     (f"ODF-linux-{platform.machine()}.run", "odf-amd64.deb")]
+        with (project / "dist" / "SHA256SUMS.txt").open("w") as sums:
+            for artifact in artifacts:
+                if artifact.exists():
+                    with artifact.open("rb") as package:
+                        digest = hashlib.file_digest(package, "sha256").hexdigest()
+                    sums.write(f"{digest}  {artifact.name}\n")
     else:
         build_appimage()

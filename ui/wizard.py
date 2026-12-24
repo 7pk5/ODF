@@ -113,7 +113,7 @@ class WizardDialog(ttk.Toplevel):
         ttk.Label(f, text="Welcome to ODF", font=("", 16, "bold")).pack(anchor=W, pady=(0, 10))
         ttk.Label(f,
             text="Offline Document Finder helps you find documents instantly using AI-powered semantic search.\n\n"
-                 "• Search PDF, DOCX, and TXT files by meaning, not just keywords\n"
+                 "• Search documents and readable source code in any language\n"
                  "• Works completely offline - your data never leaves your computer\n"
                  "• Press Ctrl+K anywhere to open the search window\n\n"
                  "This wizard will help you set up ODF in a few quick steps.",
@@ -340,7 +340,8 @@ class WizardDialog(ttk.Toplevel):
 
     def _finish(self):
         # Save all settings
-        config.set("terms_accepted", {"version": "1.0", "date": "2026-10-24"})
+        from datetime import date
+        config.set("terms_accepted", {"version": "1.1", "date": date.today().isoformat()})
         config.set("update_check.enabled", self.wizard_update_var.get())
         config.set("crash_reporting.enabled", self.wizard_crash_var.get())
         config.set("hotkey", self.wizard_hotkey_var.get() or "ctrl+k")

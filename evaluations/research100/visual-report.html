@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ODF · Research search evaluation</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#f7f8fa; --ink:#1b2430; --muted:#596474; --panel:#fff; --line:#dce2e8; --good:#087b59; --bad:#b23a32; --accent:#3166a7; --track:#e7ebef; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#111820; --ink:#eaf0f6; --muted:#b0bdc9; --panel:#1b2631; --line:#35414d; --good:#49caa0; --bad:#ff8176; --accent:#91bdf3; --track:#34404a; } }
+    * { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,sans-serif }
+    main { max-width:1120px; margin:auto; padding:32px 20px 70px } h1,h2,h3,p { margin-top:0 } h1 { font-size:clamp(1.8rem,4vw,2.7rem); line-height:1.15; margin-bottom:8px } h2 { font-size:1.35rem; margin-bottom:14px } h3 { font-size:1rem; margin-bottom:6px }
+    .eyebrow { color:var(--accent); font-weight:750; text-transform:uppercase; letter-spacing:.08em; font-size:.75rem; margin-bottom:8px }
+    .sub,.note { color:var(--muted) } .sub { max-width:780px; margin-bottom:25px } .note { font-size:.89rem }
+    .stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:32px }
+    .stat,.panel,.fix { background:var(--panel); border:1px solid var(--line); border-radius:12px }
+    .stat { padding:17px } .stat strong { display:block; font-size:1.85rem; line-height:1.15; font-variant-numeric:tabular-nums } .stat span { color:var(--muted); font-size:.86rem }
+    .panel { padding:22px; margin:22px 0 } .grid { display:grid; grid-template-columns:1.45fr 1fr; gap:20px; align-items:start }
+    .legend { display:flex; gap:20px; flex-wrap:wrap; font-size:.88rem; margin-bottom:15px } .key { display:inline-block; width:13px; height:13px; border-radius:3px; vertical-align:-1px; margin-right:5px } .key.good { background:var(--good) } .key.bad { background:var(--bad) }
+    .chart-head,.row { display:grid; grid-template-columns:105px minmax(115px,1fr) minmax(115px,1fr); gap:12px; align-items:center } .chart-head { font-size:.79rem; color:var(--muted); margin-bottom:5px }
+    .row { width:100%; text-align:left; border:1px solid transparent; background:transparent; color:var(--ink); padding:10px 8px; border-radius:8px; font:inherit } .row:hover,.row:focus-visible { border-color:var(--accent) } .row.active { background:color-mix(in srgb,var(--accent) 10%,var(--panel)); border-color:var(--accent) } .row strong { font-size:.9rem }
+    .meter { height:17px; background:var(--track); border-radius:4px; position:relative; overflow:hidden } .fill { height:100%; display:block; border-radius:4px } .fill.good { background:var(--good) } .fill.bad { background:var(--bad) } .measure { min-width:0 } .measure span { display:block; font-size:.82rem; margin-top:2px; font-variant-numeric:tabular-nums }
+    .detail { border-left:4px solid var(--accent); padding-left:17px } .detail .large { font-size:1.75rem; font-weight:750; line-height:1.2; margin:6px 0 14px; font-variant-numeric:tabular-nums } .detail dl { display:grid; grid-template-columns:1fr auto; gap:8px 14px; margin:0 0 16px } dt { color:var(--muted) } dd { margin:0; font-weight:700; font-variant-numeric:tabular-nums }
+    .takeaway { font-weight:600 } .fixes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px } .fix { padding:19px } .fix .number { color:var(--accent); font-weight:800; font-size:.78rem; margin-bottom:8px } .fix p { margin-bottom:9px } .fix small { color:var(--muted); display:block; line-height:1.45 }
+    .audit { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px } .audit .panel { margin:0 } .barpair { display:flex; height:24px; overflow:hidden; border-radius:5px; background:var(--track); margin:14px 0 8px } .barpair i { display:block; height:100%; background:var(--bad); width:40%; font-style:normal } .barpair i.small { background:var(--accent); width:.5524%; min-width:3px }
+    .footer { margin-top:30px; font-size:.88rem; color:var(--muted) } a { color:var(--accent) } button { cursor:pointer }
+    @media (max-width:760px) { .stats { grid-template-columns:repeat(2,1fr) } .grid,.fixes,.audit { grid-template-columns:1fr } .chart-head,.row { grid-template-columns:83px 1fr 1fr; gap:7px } .row { padding:8px 3px } .panel { padding:16px } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">ODF · 100-paper evaluation</div>
+  <h1>Finds the intended paper. Needs better abstention.</h1>
+  <p class="sub">Held-out test: 55 paraphrased searches with a known source paper, plus 15 irrelevant searches. Compare the published search with raw similarity cutoffs and the temporary word rule.</p>
+  <div class="stats" aria-label="Evaluation scope">
+    <div class="stat"><strong>100</strong><span>arXiv PDFs · 15 fields</span></div>
+    <div class="stat"><strong>9,956</strong><span>indexed passages</span></div>
+    <div class="stat"><strong>55/55</strong><span>known papers in top 10, published search</span></div>
+    <div class="stat"><strong>15/15</strong><span>irrelevant queries returned files</span></div>
+  </div>
+
+  <section class="panel" aria-labelledby="tradeoff-title">
+    <h2 id="tradeoff-title">Search quality versus unwanted results</h2>
+    <p class="note">Each row shows held-out counts. More green is better; less red is better. Select a row for exact counts. Cutoff 0.70 was selected using development queries only.</p>
+    <div class="legend"><span><i class="key good"></i>Known paper recovered in top 10, out of 55</span><span><i class="key bad"></i>Irrelevant queries returning files, out of 15</span></div>
+    <div class="grid">
+      <div id="chart" aria-label="Results by search configuration">
+        <div class="chart-head"><span>Setting</span><span>Recovery ↑</span><span>Unwanted returns ↓</span></div>
+      </div>
+      <div id="detail" class="detail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <h2>Fixes, in implementation order</h2>
+  <div class="fixes">
+    <article class="fix"><div class="number">01 · Search behavior</div><h3>Restore semantic search as the default</h3><p>Remove the all-query-words gate from normal results. It rejected every held-out paraphrase (0/55), despite recovering most exact titles.</p><small>Verify: paraphrase Hit@10 returns to the release baseline while title lookup still works.</small></article>
+    <article class="fix"><div class="number">02 · Rejection policy</div><h3>Filter on raw similarity, then validate</h3><p>Use 0.70 as a provisional candidate, not a universal guarantee. It kept 55/55 known papers and reduced unwanted returns to 2/15. A 0.80 cutoff lost 9 valid papers.</p><small>Verify on new short, typo, nonsense and out-of-corpus queries; inspect false accepts and false rejects before shipping.</small></article>
+    <article class="fix"><div class="number">03 · Corpus coverage</div><h3>Remove the 100,000-character blind spot</h3><p>Forty PDFs hit the extraction cap, so later sections may never enter the index. Add bounded page-by-page extraction and resumable indexing, then rerun known-item tests aimed at later pages.</p><small>Verify: queries answered only in later sections can retrieve their source paper without unbounded memory use.</small></article>
+    <article class="fix"><div class="number">04 · Chunk boundaries</div><h3>Limit chunks by model tokens</h3><p>55 of 9,956 passages exceeded 512 tokens and may be truncated by the encoder. Split by tokenizer budget while preserving useful overlap.</p><small>Verify: zero indexed passages exceed the model budget; compare recovery before and after reindexing.</small></article>
+    <article class="fix"><div class="number">05 · User trust</div><h3>Show why a file appeared</h3><p>Show a short matched passage and location, plus a clear “No strong match” state when abstaining. Keep model, mode and raw scores out of ordinary result cards.</p><small>Verify with real users: the displayed passage supports their decision to open or skip a file.</small></article>
+    <article class="fix"><div class="number">06 · Evaluation</div><h3>Expand the test before a new release</h3><p>Get independent relevance judgments for several returned files per query. Add short, ambiguous, misspelled, scanned and multilingual cases, then measure precision and abstention by query type.</p><small>Current labels identify only one source paper per query; they do not measure the relevance of every returned file.</small></article>
+  </div>
+
+  <section class="panel" aria-labelledby="coverage-title">
+    <h2 id="coverage-title">Indexing coverage warnings</h2>
+    <div class="audit">
+      <div><strong>40/100 PDFs reached the text cap</strong><div class="barpair" role="img" aria-label="40 of 100 PDFs hit 100,000-character cap"><i></i></div><p class="note">Potential missing content after the first 100,000 extracted characters.</p></div>
+      <div><strong>55/9,956 passages exceeded 512 tokens</strong><div class="barpair" role="img" aria-label="55 of 9,956 passages exceed 512 tokens"><i class="small"></i></div><p class="note">0.55% may be truncated during embedding; the PDF cap is the larger coverage issue.</p></div>
+    </div>
+  </section>
+
+  <p class="footer">Scope: English arXiv convenience sample; one assistant-authored abstract-based source label per positive query. Other returned papers may also be relevant. The cutoff applies to raw cosine scores of the baseline’s ten candidates. Read the <a href="REPORT.md">method and full results</a> and <a href="results.csv">query-level results</a>. Frozen baseline: <code>4bfda36</code>.</p>
+</main>
+<script>
+const rows = [
+  {id:"release", label:"Published", recovered:55, unwanted:15, first:52, note:"All known source papers were present, but every irrelevant test query returned files. The ranking model is useful; abstention is missing."},
+  {id:"words", label:"All words", recovered:0, unwanted:0, first:0, note:"The strict word gate eliminated irrelevant results and every held-out paraphrase. It should not be the default search rule."},
+  {id:"062", label:"Cutoff .62", recovered:55, unwanted:8, first:52, note:"The earlier provisional threshold still returned files for 8 of 15 irrelevant queries, including all 7 gibberish queries."},
+  {id:"070", label:"Cutoff .70", recovered:55, unwanted:2, first:52, note:"Selected on development data. It kept all known source papers but accepted 2 gibberish test queries. Validate more broadly before a release."},
+  {id:"075", label:"Cutoff .75", recovered:53, unwanted:1, first:50, note:"This stricter cutoff lost 2 known source papers and still accepted 1 irrelevant test query."},
+  {id:"080", label:"Cutoff .80", recovered:46, unwanted:0, first:44, note:"It rejected all 15 irrelevant test queries but lost 9 of 55 valid source papers."},
+  {id:"085", label:"Cutoff .85", recovered:20, unwanted:0, first:20, note:"At this cutoff, most valid source papers disappear from the result list."},
+  {id:"090", label:"Cutoff .90", recovered:1, unwanted:0, first:1, note:"Almost all valid paraphrase searches abstain."}
+];
+const chart=document.getElementById("chart"), detail=document.getElementById("detail");
+function select(id) {
+  const r=rows.find(x=>x.id===id); if(!r) return;
+  document.querySelectorAll(".row").forEach(b=>{const on=b.dataset.id===id;b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));});
+  detail.innerHTML=`<div class="eyebrow">Selected setting</div><h3>${r.label}</h3><div class="large">${r.recovered}/55 recovered</div><dl><dt>Known paper at rank 1</dt><dd>${r.first}/55</dd><dt>Irrelevant queries returning files</dt><dd>${r.unwanted}/15</dd><dt>Irrelevant queries rejected</dt><dd>${15-r.unwanted}/15</dd></dl><p class="takeaway">${r.note}</p>`;
+}
+for(const r of rows) {
+  const b=document.createElement("button"); b.type="button"; b.className="row"; b.dataset.id=r.id; b.setAttribute("aria-pressed","false");
+  b.innerHTML=`<strong>${r.label}</strong><span class="measure"><span class="meter"><i class="fill good" style="width:${100*r.recovered/55}%"></i></span><span>${r.recovered}/55</span></span><span class="measure"><span class="meter"><i class="fill bad" style="width:${100*r.unwanted/15}%"></i></span><span>${r.unwanted}/15</span></span>`;
+  b.addEventListener("click",()=>select(r.id)); chart.appendChild(b);
+}
+select("070");
+</script>
+</body>
+</html>

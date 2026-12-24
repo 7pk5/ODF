@@ -8,19 +8,71 @@
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)]()
 [![Runs Offline](https://img.shields.io/badge/inference-100%25%20local%20CPU-orange.svg)]()
 
+### Local preview (1.0.9)
+
+Search combines semantic retrieval with keyword matching. One- or two-word
+queries rank opening PDF passages, where the title and abstract usually appear,
+while other file types remain fully searchable. Short passage-only word matches
+require similarity of at least 0.60 and must be close to the best result;
+exact identifiers and filename matches remain available. Results show the matching
+passage, similarity percentage, and open the file when clicked. Up to 10
+accepted results can be scrolled. Indexing shows progress and the final
+file and chunk counts. The **Mic** button records a spoken query and transcribes
+it locally with the free Whisper base model; its first use downloads the model.
+See the [search-rule evaluation](evaluations/research100/NEW_RULES.md) for measured results and limits.
+Queries written as a complete filename (such as `notes.pdf`) use exact filename
+lookup; if that file is not indexed, ODF shows no result.
+The search footer uses readable contrast and identifies missing filenames clearly.
+
+The local manifest also indexes each document's first two extracted passages.
+BM25 on that opening text reorders only files already accepted by the search
+guardrail; it cannot add a rejected file. An existing manifest is upgraded on
+launch without re-indexing documents. In the [100-paper check](evaluations/research100/OPENING_TEXT_PROTOTYPE.md),
+held-out rank-one accuracy was 54/55 versus 52/55 with the previous order.
+
+ODF also indexes readable source files in any programming language, including
+unfamiliar extensions and extensionless scripts. It skips binary and hidden files
+and common generated dependency folders. Source extraction reads at most
+1,000,000 characters per file; PDF, DOCX, and TXT retain their 100,000-character
+limit. The [isolated code-search benchmark](evaluations/code100/REPORT.md) tests 100
+synthetic large files in 20 languages. Semantic ranking quality can vary across
+languages and coding styles; code is never executed during indexing. Source files
+need no comments: ODF also indexes words split from descriptive identifiers, while
+keeping the original code chunks. Existing source files receive this update during
+the next index pass. On 100 synthetic comment-free files, target rank-one retrieval
+rose from 1/100 to 72/100; 20 unrelated queries returned no files in either run.
+Identifier words do not explain behavior hidden in opaque names or code logic.
+
 ## Install ODF on Ubuntu 24.04 (amd64)
+
+### Install for your user account without sudo
+
+Once the release is published, install with one terminal command:
+
+```bash
+installer=$(mktemp /tmp/odf-XXXXXXXX.run) && curl -fL https://github.com/7pk5/ODF/releases/download/linux-v1.0.9/ODF-linux-x86_64.run -o "$installer" && bash "$installer" && rm -f "$installer"
+```
+
+Or download [ODF-linux-x86_64.run](https://github.com/7pk5/ODF/releases/download/linux-v1.0.9/ODF-linux-x86_64.run), then run:
+
+```bash
+bash ./ODF-linux-x86_64.run
+```
+
+This installs ODF under `~/.local` and keeps your documents, index, and models in
+your user account. Run `~/.local/bin/odf` if `~/.local/bin` is not on `PATH`.
 
 ### Download and install in one command
 
 Run this from any directory in a terminal with `curl` installed.
 
 ```bash
-pkg=$(mktemp /tmp/odf-XXXXXXXX.deb) && curl -fL https://github.com/7pk5/ODF/releases/download/linux-v1.0.0-rc.1/odf-amd64.deb -o "$pkg" && chmod 644 "$pkg" && sudo apt install "$pkg" && rm -f "$pkg"
+pkg=$(mktemp /tmp/odf-XXXXXXXX.deb) && curl -fL https://github.com/7pk5/ODF/releases/download/linux-v1.0.9/odf-amd64.deb -o "$pkg" && chmod 644 "$pkg" && sudo apt install "$pkg" && rm -f "$pkg"
 ```
 
 ### Manual download
 
-[Download odf-amd64.deb](https://github.com/7pk5/ODF/releases/download/linux-v1.0.0-rc.1/odf-amd64.deb). Double-click the downloaded package or open a terminal **in the folder containing the file** and run
+[Download odf-amd64.deb](https://github.com/7pk5/ODF/releases/download/linux-v1.0.9/odf-amd64.deb). Double-click the downloaded package or open a terminal **in the folder containing the file** and run
 
 ```bash
 sudo apt install ./odf-amd64.deb
@@ -37,6 +89,9 @@ odf
 The first launch needs internet access to download the embedding model if it is missing. After that, document indexing and search run locally.
 
 ### Uninstall ODF
+
+For the no-sudo install, run `~/.local/lib/odf/current/uninstall.sh` and answer
+`y` to remove the app while keeping your documents and index. For the `.deb`:
 
 ```bash
 sudo apt remove odf
@@ -347,10 +402,10 @@ Measured characteristics on a typical 4-core laptop CPU (no GPU):
 
 | Limitation | Detail |
 |---|---|
-| **File types** | `.pdf` and `.docx` only. No XLSX/PPTX/TXT/images yet. |
+| **File types** | PDF, DOCX, TXT, and readable source text with any extension or none. Binary files, XLSX, PPTX, and images are not indexed. |
 | **Scanned PDFs** | Image-only PDFs have no text layer and are skipped (no OCR yet — see [Roadmap](#roadmap)). |
 | **Language** | The embedding model is optimised for English; other languages work with reduced accuracy. |
-| **Content cap** | Extraction is capped at 100,000 characters per file (~50–70 pages). |
+| **Content cap** | PDF, DOCX, and TXT are capped at 100,000 characters; source text at 1,000,000 characters. |
 | **Protected files** | Password-protected PDFs and encrypted DOCX cannot be read. |
 | **Filters** | No date/type/folder filtering in search yet — all indexed content is searched together. |
 | **EXE platform** | The packaged binary targets Windows; Linux supports a Debian package. macOS users run from source. |
@@ -364,7 +419,7 @@ Planned retrieval-quality improvements, in priority order:
 3. **File-level result grouping** — dedupe chunks so one long document can't crowd out other relevant files.
 4. **Cross-encoder re-ranking** — a small ONNX re-ranker over the top candidates for sharper ordering.
 5. **OCR support** — optional RapidOCR (ONNX) pass for scanned PDFs.
-6. **More formats** — TXT, XLSX, PPTX.
+6. **More formats** — XLSX and PPTX.
 7. **Search filters** — by file type, date range, and source folder.
 
 ## Project Structure

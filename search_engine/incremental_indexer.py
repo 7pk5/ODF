@@ -10,12 +10,13 @@ import threading
 from typing import Dict, List, Set, Optional, Callable, Generator, Any
 import logging
 
-from .file_indexer import FileIndexer
+from .file_indexer import FileIndexer, DOCUMENT_EXTENSIONS
 from .vector_search import VectorSearch
 from .file_manifest import FileManifest
 from .folder_registry import FolderRegistry
 
 logger = logging.getLogger(__name__)
+CODE_INDEX_VERSION = 2
 
 
 class IncrementalIndexer:
@@ -83,7 +84,10 @@ class IncrementalIndexer:
             modified_files = []
             for path in existing_files:
                 manifest_entry = entries[path]
-                if len(manifest_entry["doc_id"]) == 32 or (manifest_entry["mtime"], manifest_entry["size"]) != disk_files[path]:
+                is_code = os.path.splitext(path.lower())[1] not in DOCUMENT_EXTENSIONS
+                if (len(manifest_entry["doc_id"]) == 32
+                        or (manifest_entry["mtime"], manifest_entry["size"]) != disk_files[path]
+                        or (is_code and manifest_entry.get("index_version", 1) < CODE_INDEX_VERSION)):
                     modified_files.append(path)
 
             stats = {
@@ -113,7 +117,9 @@ class IncrementalIndexer:
             # 6. Update folder status
             total_files = len(disk_paths)
             self.folder_registry.update_status(folder_id, "idle", file_count=total_files)
-            self.manifest.get_stats(folder_id)  # Trigger stats update
+            folder_stats = self.manifest.get_stats(folder_id)
+            stats["indexed_files"] = folder_stats["count"]
+            stats["indexed_chunks"] = folder_stats["total_chunks"] or 0
 
             logger.info(f"Index complete for folder {folder_id}: {stats}")
             return stats
@@ -130,8 +136,6 @@ class IncrementalIndexer:
     def _scan_folder(self, folder_path: str) -> Dict[str, tuple]:
         """Scan folder and return {file_path: (mtime, size)} for supported files."""
         files = {}
-        supported = self.file_indexer.supported_extensions
-
         def scan_error(error):
             raise error
 
@@ -140,29 +144,18 @@ class IncrementalIndexer:
             dirs[:] = [d for d in dirs if not self._should_skip_folder(os.path.join(root, d))]
 
             for f in filenames:
-                _, ext = os.path.splitext(f.lower())
-                if ext in supported:
-                    full_path = os.path.join(root, f)
-                    if os.path.islink(full_path):
-                        continue
-                    try:
-                        stat = os.stat(full_path)
-                        files[full_path] = (stat.st_mtime, stat.st_size)
-                    except FileNotFoundError:
-                        continue
+                full_path = os.path.join(root, f)
+                if os.path.islink(full_path) or not self.file_indexer.is_supported_file(full_path):
+                    continue
+                try:
+                    stat = os.stat(full_path)
+                    files[full_path] = (stat.st_mtime, stat.st_size)
+                except FileNotFoundError:
+                    continue
         return files
 
     def _should_skip_folder(self, folder_path: str) -> bool:
-        name = os.path.basename(folder_path)
-        if name.startswith('.'):
-            return True
-        ignore = {
-            'node_modules', 'site-packages', 'dist-info', '__pycache__',
-            'venv', 'env', 'odf_env', 'libs', 'include', 'scripts', 'bin', 'obj'
-        }
-        if name.lower() in ignore:
-            return True
-        return False
+        return self.file_indexer._should_skip_folder(folder_path)
 
     def _process_files(
         self,
@@ -177,21 +170,33 @@ class IncrementalIndexer:
         processed = 0
         batch = []
         count = 0
+        if progress_callback:
+            progress_callback(0, len(file_paths), "")
         for doc in self.file_indexer.process_files(file_paths):
             if self._cancel:
                 return processed
             path = doc["metadata"]["source"]
             doc["id"] = hashlib.sha256(f"{path}\0{doc['content']}".encode()).hexdigest()
             chunks = self.vector_search._recursive_text_split(doc["content"])
+            if doc["metadata"]["type"] not in DOCUMENT_EXTENSIONS:
+                comments = self.file_indexer.code_comment_summary(doc["content"])
+                symbols = self.file_indexer.code_symbol_summary(doc["content"])
+                comment_chunks = self.vector_search._recursive_text_split(comments)
+                symbol_chunks = self.vector_search._recursive_text_split(symbols)
+                doc["comment_chunks"] = len(comment_chunks)
+                doc["symbol_chunks"] = len(symbol_chunks)
+                chunks = comment_chunks + symbol_chunks + chunks
             if batch and count + len(chunks) > self.batch_size:
                 processed += self._publish(batch, folder_id)
+                if progress_callback:
+                    progress_callback(processed, len(file_paths), batch[-1][0]["metadata"]["filename"])
                 batch, count = [], 0
             batch.append((doc, chunks))
             count += len(chunks)
-            if progress_callback:
-                progress_callback(processed + len(batch), len(file_paths), doc["metadata"]["filename"])
         if batch and not self._cancel:
             processed += self._publish(batch, folder_id)
+            if progress_callback:
+                progress_callback(processed, len(file_paths), batch[-1][0]["metadata"]["filename"])
         return processed
 
     def _publish(self, batch, folder_id):
@@ -202,7 +207,12 @@ class IncrementalIndexer:
             for index, chunk in enumerate(chunks):
                 ids.append(f"{doc['id']}_chunk_{index}")
                 documents.append(chunk)
-                metadata.append(dict(doc["metadata"], folder_id=folder_id, chunk_index=index))
+                chunk_meta = dict(doc["metadata"], folder_id=folder_id, chunk_index=index)
+                if index < doc.get("comment_chunks", 0):
+                    chunk_meta["chunk_kind"] = "comment"
+                elif index < doc.get("comment_chunks", 0) + doc.get("symbol_chunks", 0):
+                    chunk_meta["chunk_kind"] = "symbol"
+                metadata.append(chunk_meta)
                 if len(ids) == self.batch_size:
                     if self._cancel:
                         return 0
@@ -222,10 +232,12 @@ class IncrementalIndexer:
             if (stat.st_mtime_ns, stat.st_size) != (meta["mtime_ns"], meta["size"]):
                 continue
             self.manifest.upsert(path, folder_id, doc["id"], stat.st_mtime, stat.st_size,
-                                 len(chunks), time.time(), chunks)
+                                 len(chunks), time.time(), chunks,
+                                 index_version=CODE_INDEX_VERSION)
             published += 1
             previous = collection.get(where={"source": path}, include=[])["ids"]
-            stale = [cid for cid in previous if not cid.startswith(doc["id"] + "_chunk_")]
+            current_ids = {f"{doc['id']}_chunk_{index}" for index in range(len(chunks))}
+            stale = [cid for cid in previous if cid not in current_ids]
             if stale:
                 collection.delete(ids=stale)
         return published
@@ -289,9 +301,12 @@ class IncrementalIndexer:
                 if not os.path.exists(path) or os.path.realpath(path) != path:
                     self.vector_search.delete_by_source(path)
                     self.manifest.delete(path)
-                elif os.path.splitext(path)[1].lower() in self.file_indexer.supported_extensions:
+                elif self.file_indexer.is_supported_file(path):
                     if not self._process_files([path], folder_id):
                         continue
+                elif self.manifest.get(path):
+                    self.vector_search.delete_by_source(path)
+                    self.manifest.delete(path)
                 self.manifest.acknowledge(token)
             count = len(self.manifest.get_paths(folder_id))
             self.folder_registry.update_status(folder_id, "idle", file_count=count)

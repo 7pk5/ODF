@@ -14,6 +14,9 @@ from contextlib import contextmanager
 import logging
 
 logger = logging.getLogger(__name__)
+OVERVIEW_STOPWORDS = set(
+    "a an and are as at be by can do does for from how in is it of on or the to what when where which who with using via one".split()
+)
 
 
 class FileManifest:
@@ -42,9 +45,12 @@ class FileManifest:
                     mtime REAL NOT NULL,
                     size INTEGER NOT NULL,
                     chunks_count INTEGER NOT NULL DEFAULT 0,
-                    indexed_at REAL NOT NULL
+                    indexed_at REAL NOT NULL,
+                    index_version INTEGER NOT NULL DEFAULT 1
                 )
             """)
+            if "index_version" not in {row[1] for row in conn.execute("PRAGMA table_info(files)")}:
+                conn.execute("ALTER TABLE files ADD COLUMN index_version INTEGER NOT NULL DEFAULT 1")
             conn.execute("""
                 CREATE INDEX IF NOT EXISTS idx_files_folder ON files(folder_id)
             """)
@@ -58,10 +64,30 @@ class FileManifest:
             try:
                 conn.execute("CREATE VIRTUAL TABLE IF NOT EXISTS lexical USING fts5(filename, body)")
                 self.fts = True
+                overview_exists = conn.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='overview'"
+                ).fetchone() is not None
+                conn.execute("CREATE VIRTUAL TABLE IF NOT EXISTS overview USING "
+                             "fts5(file_path UNINDEXED, doc_id UNINDEXED, lead, later)")
+                self.overview_available = True
+                if not overview_exists:
+                    # Upgrade existing indexes from text already saved locally.
+                    for path, doc_id in conn.execute("SELECT file_path, doc_id FROM files"):
+                        first = []
+                        for index in (0, 1):
+                            row = conn.execute("""
+                                SELECT l.body FROM passages p JOIN lexical l ON l.rowid=p.rowid
+                                WHERE p.path=? AND p.chunk_id=?
+                            """, (path, f"{doc_id}_chunk_{index}")).fetchone()
+                            first.append(row[0] if row else "")
+                        if any(first):
+                            conn.execute("INSERT INTO overview VALUES (?,?,?,?)",
+                                         (path, doc_id, first[0], first[1]))
             except sqlite3.OperationalError as exc:
                 if "no such module" not in str(exc):
                     raise
                 self.fts = False
+                self.overview_available = False
             conn.commit()
 
     def enqueue(self, folder_id, paths):
@@ -81,22 +107,47 @@ class FileManifest:
 
     def _remove_passages(self, conn, path):
         if self.fts:
+            if self.overview_available:
+                conn.execute("DELETE FROM overview WHERE file_path=?", (path,))
             conn.execute("DELETE FROM lexical WHERE rowid IN (SELECT rowid FROM passages WHERE path=?)", (path,))
             conn.execute("DELETE FROM passages WHERE path=?", (path,))
 
-    def upsert(self, file_path, folder_id, doc_id, mtime, size, chunks_count, indexed_at, chunks=()):
+    def upsert(self, file_path, folder_id, doc_id, mtime, size, chunks_count, indexed_at,
+               chunks=(), index_version=1):
         with self._lock, self._conn() as conn:
             self._remove_passages(conn, file_path)
             conn.execute("""
-                INSERT OR REPLACE INTO files (file_path, folder_id, doc_id, mtime, size, chunks_count, indexed_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-            """, (file_path, folder_id, doc_id, mtime, size, chunks_count, indexed_at))
+                INSERT OR REPLACE INTO files (file_path, folder_id, doc_id, mtime, size, chunks_count, indexed_at, index_version)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """, (file_path, folder_id, doc_id, mtime, size, chunks_count, indexed_at, index_version))
             if self.fts:
                 for i, chunk in enumerate(chunks):
                     row = conn.execute("INSERT INTO passages VALUES (?, ?)", (file_path, f"{doc_id}_chunk_{i}"))
                     conn.execute("INSERT INTO lexical(rowid, filename, body) VALUES (?,?,?)",
                                  (row.lastrowid, os.path.basename(file_path), chunk))
+                if self.overview_available and chunks:
+                    conn.execute("INSERT INTO overview VALUES (?,?,?,?)",
+                                 (file_path, doc_id, chunks[0], chunks[1] if len(chunks) > 1 else ""))
             conn.commit()
+
+    def overview_ranks(self, query, limit=10):
+        """Rank files by ODF's stored opening text; does not accept new files."""
+        if not self.overview_available:
+            return []
+        terms = [term for term in re.findall(r"[^\W_]+", query.casefold())
+                 if term not in OVERVIEW_STOPWORDS and len(term) > 1]
+        if not terms:
+            return []
+        expression = " OR ".join(f'"{term}"' for term in dict.fromkeys(terms[:20]))
+        try:
+            with self._conn() as conn:
+                return [row[0] for row in conn.execute("""
+                    SELECT file_path FROM overview WHERE overview MATCH ?
+                    ORDER BY bm25(overview, 0, 0, 1, 1) LIMIT ?
+                """, (expression, limit))]
+        except sqlite3.Error:
+            logger.exception("Opening-text search unavailable")
+            return []
 
     def lexical_hits(self, query, limit):
         terms = re.findall(r"[^\W_]+", query)[:24]
@@ -118,6 +169,18 @@ class FileManifest:
                 placeholders = ",".join("?" for _ in batch)
                 result.update(conn.execute(f"SELECT file_path, doc_id FROM files WHERE file_path IN ({placeholders})", batch))
             return result
+
+    def matching_filename(self, filename, limit=10):
+        """Find exact names for explicit filename searches, case insensitively."""
+        matches = []
+        needle = filename.casefold()
+        with self._conn() as conn:
+            for path, doc_id in conn.execute("SELECT file_path, doc_id FROM files ORDER BY file_path"):
+                if os.path.basename(path).casefold() == needle:
+                    matches.append((path, doc_id))
+                    if len(matches) >= limit:
+                        break
+        return matches
 
     def delete(self, file_path):
         with self._lock, self._conn() as conn:

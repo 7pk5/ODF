@@ -1,0 +1,3602 @@
+[
+  {
+    "query_id": "2612.37744v1_title",
+    "query": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 119.5,
+    "hits": [
+      {
+        "paper": "2612.37744v1",
+        "raw_cosine": 0.8648,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37744v1_paraphrase",
+    "query": "How can one mixture of experts checkpoint support devices with different memory capacities?",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 97.69,
+    "hits": [
+      {
+        "paper": "2612.37744v1",
+        "raw_cosine": 0.785,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37718v1_title",
+    "query": "DReg: Distributional Registration for Dynamic Risk Prediction with an Unknown Time Origin",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 95.72,
+    "hits": [
+      {
+        "paper": "2612.37718v1",
+        "raw_cosine": 0.8652,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37718v1_paraphrase",
+    "query": "Predict disease risk when the recorded onset time is uncertain using biomarker histories.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 93.75,
+    "hits": [
+      {
+        "paper": "2612.37718v1",
+        "raw_cosine": 0.85,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37709v1_title",
+    "query": "FuseSpec: Draft and Verify in Parallel with a Unified Model for Efficient Self-Speculative Decoding",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 105.58,
+    "hits": [
+      {
+        "paper": "2612.37709v1",
+        "raw_cosine": 0.9327,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37709v1_paraphrase",
+    "query": "Speed up language generation by drafting the next tokens while checking the current proposal.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 98.13,
+    "hits": [
+      {
+        "paper": "2612.37709v1",
+        "raw_cosine": 0.7574,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.29391v1",
+        "raw_cosine": 0.73,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37697v1_title",
+    "query": "VoxWM: A Self-Evolving Voxel World Model",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 91.48,
+    "hits": [
+      {
+        "paper": "2612.37697v1",
+        "raw_cosine": 0.836,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37697v1_paraphrase",
+    "query": "Keep an editable three dimensional environment consistent when a viewer leaves and returns.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 91.56,
+    "hits": [
+      {
+        "paper": "2612.37697v1",
+        "raw_cosine": 0.7324,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37681v1_title",
+    "query": "Learning Conditional and Joint Transmitter Placement from City Maps",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 89.66,
+    "hits": [
+      {
+        "paper": "2612.37681v1",
+        "raw_cosine": 0.8978,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37681v1_paraphrase",
+    "query": "Choose interacting radio transmitter locations directly from a city layout without an expensive search.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 93.95,
+    "hits": [
+      {
+        "paper": "2612.37681v1",
+        "raw_cosine": 0.7733,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37678v1_title",
+    "query": "Source-Relative Conditioning for Learning Solution Operators in Heterogeneous Media",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 29.71,
+    "hits": [
+      {
+        "paper": "2612.37678v1",
+        "raw_cosine": 0.9003,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37678v1_paraphrase",
+    "query": "Tell a convolutional surrogate where a moving heat source lies in a nonuniform material.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 107.74,
+    "hits": [
+      {
+        "paper": "2612.37678v1",
+        "raw_cosine": 0.8103,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37670v1_title",
+    "query": "OTLA: Weighted Layer Alignment via Optimal Transport for Model Transfer Across Depths",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 96.73,
+    "hits": [
+      {
+        "paper": "2612.37670v1",
+        "raw_cosine": 0.9099,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37670v1_paraphrase",
+    "query": "Transfer learned task weight changes between neural networks that have different numbers of layers.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 93.92,
+    "hits": [
+      {
+        "paper": "2612.37670v1",
+        "raw_cosine": 0.8061,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.37634v1",
+        "raw_cosine": 0.7772,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.37705v1",
+        "raw_cosine": 0.7688,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.37744v1",
+        "raw_cosine": 0.7671,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37705v1_title",
+    "query": "Propagation-Guided Residual Learning from Sparse Measurements for Indoor Path-Loss Maps across Unseen Frequencies and Antennas",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 109.18,
+    "hits": [
+      {
+        "paper": "2612.37705v1",
+        "raw_cosine": 0.9167,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37705v1_paraphrase",
+    "query": "Adapt indoor radio attenuation predictions to unfamiliar antennas using a few measured locations.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 113.17,
+    "hits": [
+      {
+        "paper": "2612.37705v1",
+        "raw_cosine": 0.8392,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37699v1_title",
+    "query": "Shape from Radar: Panoramic Point Splatting for 3D Geometry and Novel Views from Rotating mmWave Radar Apertures",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 108.14,
+    "hits": [
+      {
+        "paper": "2612.37699v1",
+        "raw_cosine": 0.9333,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37699v1_paraphrase",
+    "query": "Recover scene geometry from hundreds of rotating millimeter wave radar views in bad weather.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 99.66,
+    "hits": [
+      {
+        "paper": "2612.37699v1",
+        "raw_cosine": 0.8634,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37491v1_title",
+    "query": "One-Bit Modulo Fold-Flag Architecture for Band-Limited Signal Reconstruction",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 101.08,
+    "hits": [
+      {
+        "paper": "2612.37491v1",
+        "raw_cosine": 0.8948,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37491v1_paraphrase",
+    "query": "Distinguish zero crossings from folding events when reconstructing signals using a one bit converter.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 100.5,
+    "hits": [
+      {
+        "paper": "2612.37491v1",
+        "raw_cosine": 0.8622,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37445v1_title",
+    "query": "Learning Bundle Auctions for KV-Cache Trading Across Handovers in Vehicular Edge LLM Services",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 167.59,
+    "hits": [
+      {
+        "paper": "2612.37445v1",
+        "raw_cosine": 0.9277,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37445v1_paraphrase",
+    "query": "Price language model cache memory bundles as vehicles move between edge computing servers.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 101.42,
+    "hits": [
+      {
+        "paper": "2612.37445v1",
+        "raw_cosine": 0.8168,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37367v1_title",
+    "query": "A Novel Low-Complexity ISAC Beamforming for Multiuser Massive MIMO",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 168.16,
+    "hits": [
+      {
+        "paper": "2612.37367v1",
+        "raw_cosine": 0.8911,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37367v1_paraphrase",
+    "query": "Reduce the computation needed to steer massive antenna arrays for simultaneous radar and communications.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 96.62,
+    "hits": [
+      {
+        "paper": "2612.37367v1",
+        "raw_cosine": 0.8045,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37353v1_title",
+    "query": "Target Detection using Denoising Score Matching",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 98.83,
+    "hits": [
+      {
+        "paper": "2612.37353v1",
+        "raw_cosine": 0.863,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37353v1_paraphrase",
+    "query": "Detect weak targets in hyperspectral images by learning the background distribution with a diffusion score model.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 102.25,
+    "hits": [
+      {
+        "paper": "2612.37353v1",
+        "raw_cosine": 0.8514,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37256v1_title",
+    "query": "On the Performance of Joint Power Control and Distributed MMSE Design in Uplink Cell-Free Massive MIMO",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 105.08,
+    "hits": [
+      {
+        "paper": "2612.37256v1",
+        "raw_cosine": 0.9133,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37256v1_paraphrase",
+    "query": "Reduce interference and transmission power by jointly optimizing distributed uplink receivers and user powers.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 101.88,
+    "hits": [
+      {
+        "paper": "2612.37256v1",
+        "raw_cosine": 0.8255,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37751v1_title",
+    "query": "Two Space Telescopes, Three Detection Methods, and a Pair of Transiting Brown Dwarfs on Eccentric 100-Day Orbits",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 176.76,
+    "hits": [
+      {
+        "paper": "2612.37751v1",
+        "raw_cosine": 0.8918,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37751v1_paraphrase",
+    "query": "Confirm long period eclipsing brown dwarfs by combining transit observations with stellar motion measurements.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 170.06,
+    "hits": [
+      {
+        "paper": "2612.37751v1",
+        "raw_cosine": 0.8412,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37733v1_title",
+    "query": "$\\textit{Roman Space Telescope}$ Characterization of Distant Activity in Comet C/2024 R4 (PANSTARRS) at 5.3 au",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 171.54,
+    "hits": [
+      {
+        "paper": "2612.37733v1",
+        "raw_cosine": 0.8853,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37733v1_paraphrase",
+    "query": "Observe how an icy comet releases material while it is still more than five astronomical units from the Sun.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 173.99,
+    "hits": [
+      {
+        "paper": "2612.37733v1",
+        "raw_cosine": 0.7069,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37695v1_title",
+    "query": "Validating Gaia's Cold Jupiters around Hot Stars with Pulsation Timing",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 99.19,
+    "hits": [
+      {
+        "paper": "2612.37695v1",
+        "raw_cosine": 0.8654,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37695v1_paraphrase",
+    "query": "Check giant planet candidates around pulsating hot stars using changes in the timing of their pulsations.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 170.74,
+    "hits": [
+      {
+        "paper": "2612.37695v1",
+        "raw_cosine": 0.7716,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37662v1_title",
+    "query": "Exoplanet atmospheric characterization with ELT/MICADO through simulated long-slit spectroscopy of AF Lep b",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 170.67,
+    "hits": [
+      {
+        "paper": "2612.37662v1",
+        "raw_cosine": 0.9391,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37662v1_paraphrase",
+    "query": "Simulate how a very large telescope can measure the atmosphere of the directly imaged planet AF Lep b.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 168.27,
+    "hits": [
+      {
+        "paper": "2612.37662v1",
+        "raw_cosine": 0.7707,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.37523v1",
+        "raw_cosine": 0.7581,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37650v1_title",
+    "query": "Eccentricities of the Gaia DR4 Gold Sample: Evidence for Distinct Giant and Super-Giant Planet Populations",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 173.82,
+    "hits": [
+      {
+        "paper": "2612.37650v1",
+        "raw_cosine": 0.9117,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37650v1_paraphrase",
+    "query": "Use stellar astrometry to distinguish eccentricity populations of giant planets with different masses.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 166.97,
+    "hits": [
+      {
+        "paper": "2612.37650v1",
+        "raw_cosine": 0.8324,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37523v1_title",
+    "query": "Prospects for Exoplanet Atmospheric Characterization with the Proposed 13.7 m National Large Optical-Infrared Telescope (NLOT)",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 176.32,
+    "hits": [
+      {
+        "paper": "2612.37523v1",
+        "raw_cosine": 0.8375,
+        "reason": "Exact words in passage"
+      },
+      {
+        "paper": "2612.37662v1",
+        "raw_cosine": 0.8298,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37523v1_paraphrase",
+    "query": "Assess whether a large telescope in Hanle can detect molecules in exoplanet atmospheres using high resolution spectra.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 174.27,
+    "hits": [
+      {
+        "paper": "2612.37523v1",
+        "raw_cosine": 0.8429,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37210v1_title",
+    "query": "Linear and KAM stability of spatial three-body orbits, and their continuation to unequal masses",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 105.91,
+    "hits": [
+      {
+        "paper": "2612.37210v1",
+        "raw_cosine": 0.9187,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37210v1_paraphrase",
+    "query": "Find stable spatial three body configurations that survive when the bodies have unequal masses.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 97.08,
+    "hits": [
+      {
+        "paper": "2612.37210v1",
+        "raw_cosine": 0.8043,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37747v1_title",
+    "query": "The Non-Abelian Quantum Geometry of the Intrinsic Spin Hall Effect",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 105.86,
+    "hits": [
+      {
+        "paper": "2612.37747v1",
+        "raw_cosine": 0.9017,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37747v1_paraphrase",
+    "query": "Explain conserved spin transport using non Abelian geometry in the spin Hall effect.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 98.44,
+    "hits": [
+      {
+        "paper": "2612.37747v1",
+        "raw_cosine": 0.9114,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37614v1_title",
+    "query": "Multimodal Autonomous Exploration of the Time-Temperature Parameter Space for Thin-Film Solid-State Metal Dealloying",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 106.42,
+    "hits": [
+      {
+        "paper": "2612.37614v1",
+        "raw_cosine": 0.8899,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37614v1_paraphrase",
+    "query": "Let X ray measurements autonomously select heating times and temperatures for metal thin film dealloying.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 101.31,
+    "hits": [
+      {
+        "paper": "2612.37614v1",
+        "raw_cosine": 0.8791,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37576v1_title",
+    "query": "Ferroelectric hysteresis measurements: the good, the bad, the ugly",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 173.14,
+    "hits": [
+      {
+        "paper": "2612.37576v1",
+        "raw_cosine": 0.8842,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37576v1_paraphrase",
+    "query": "How can measurements distinguish genuine ferroelectric switching from misleading electrical hysteresis loops?",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 102.41,
+    "hits": [
+      {
+        "paper": "2612.37576v1",
+        "raw_cosine": 0.8785,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37498v1_title",
+    "query": "Shape Matters: Effects of Molecular Weight Distribution on Phase Selection in Disperse Diblock Copolymers",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 105.82,
+    "hits": [
+      {
+        "paper": "2612.37498v1",
+        "raw_cosine": 0.9255,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37498v1_paraphrase",
+    "query": "Explain how the shape of polymer chain length distributions selects different spherical crystal packings.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 99.62,
+    "hits": [
+      {
+        "paper": "2612.37498v1",
+        "raw_cosine": 0.857,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37475v1_title",
+    "query": "Handedness-odd photoinjection from coherent phonon rotation in BaTiO$_3$",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 102.98,
+    "hits": [
+      {
+        "paper": "2612.37475v1",
+        "raw_cosine": 0.8941,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37475v1_paraphrase",
+    "query": "Detect opposite directions of ionic rotation through light induced electrical currents in barium titanate.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 173.51,
+    "hits": [
+      {
+        "paper": "2612.37475v1",
+        "raw_cosine": 0.8376,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37301v1_title",
+    "query": "Reusing Stochastic Models: Path Experts, Their Interaction, and Competing Instantons",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 99.32,
+    "hits": [
+      {
+        "paper": "2612.37301v1",
+        "raw_cosine": 0.8448,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37301v1_paraphrase",
+    "query": "Combine stochastic models of the same process to estimate interacting rare event pathways.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 2,
+    "latency_ms": 98.37,
+    "hits": [
+      {
+        "paper": "2612.36675v1",
+        "raw_cosine": 0.7835,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.37301v1",
+        "raw_cosine": 0.7827,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.37668v1",
+        "raw_cosine": 0.7547,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.33788v1",
+        "raw_cosine": 0.7444,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37287v1_title",
+    "query": "Model-Free Stability Rules in Intermetallics from Simple Geometrical Packing",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 99.69,
+    "hits": [
+      {
+        "paper": "2612.37287v1",
+        "raw_cosine": 0.9054,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37287v1_paraphrase",
+    "query": "Predict stable intermetallic crystal structures using simple atomic geometry without fitting a learned model.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 100.36,
+    "hits": [
+      {
+        "paper": "2612.37287v1",
+        "raw_cosine": 0.8705,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.35451v1",
+        "raw_cosine": 0.8369,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.36891v1",
+        "raw_cosine": 0.8367,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37625v1_title",
+    "query": "A Multidimensional Kinetic-Continuum Framework for Sessile-Droplet Evaporation with Interfacial Temperature Discontinuity",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 110.95,
+    "hits": [
+      {
+        "paper": "2612.37625v1",
+        "raw_cosine": 0.9272,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37625v1_paraphrase",
+    "query": "Why can the temperature jump across an evaporating droplet interface have either sign?",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 169.51,
+    "hits": [
+      {
+        "paper": "2612.37625v1",
+        "raw_cosine": 0.8574,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37495v1_title",
+    "query": "Gauge-invariant hydrodynamic theory of premixed flames beyond the Markstein approximation",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 105.29,
+    "hits": [
+      {
+        "paper": "2612.37495v1",
+        "raw_cosine": 0.917,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37495v1_paraphrase",
+    "query": "Describe how flame front diffusion stabilizes short wavelength disturbances in premixed combustion.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 2,
+    "latency_ms": 100.23,
+    "hits": [
+      {
+        "paper": "2612.37350v1",
+        "raw_cosine": 0.7865,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.37495v1",
+        "raw_cosine": 0.7843,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37450v1_title",
+    "query": "From confined active rotors to vortex tripoles, self-rotating droplets with edge currents, and gyromers",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 106.64,
+    "hits": [
+      {
+        "paper": "2612.37450v1",
+        "raw_cosine": 0.9027,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37450v1_paraphrase",
+    "query": "Explain spontaneously rotating and elongated active droplets with currents along their boundaries.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 92.48,
+    "hits": [
+      {
+        "paper": "2612.37450v1",
+        "raw_cosine": 0.8217,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37401v1_title",
+    "query": "Measurement of elastohydrodynamic adhesion in normal lubrication",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 88.34,
+    "hits": [
+      {
+        "paper": "2612.37401v1",
+        "raw_cosine": 0.9086,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37401v1_paraphrase",
+    "query": "Measure the viscous adhesion between a hard sphere and a deformable surface in liquid.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 95.48,
+    "hits": [
+      {
+        "paper": "2612.37401v1",
+        "raw_cosine": 0.8499,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37350v1_title",
+    "query": "Acoustic perturbation equations with a variable-density operator for single-source analysis of combustion noise",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 101.72,
+    "hits": [
+      {
+        "paper": "2612.37350v1",
+        "raw_cosine": 0.9264,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37350v1_paraphrase",
+    "query": "Correct low frequency combustion sound predictions by changing the density operator in acoustic equations.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 92.93,
+    "hits": [
+      {
+        "paper": "2612.37350v1",
+        "raw_cosine": 0.8646,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37147v1_title",
+    "query": "Rotational symmetry and optimal shear dispersion in multiple-relaxation-time regularized lattice Boltzmann models on D3Q27",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 97.76,
+    "hits": [
+      {
+        "paper": "2612.37147v1",
+        "raw_cosine": 0.9392,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37147v1_paraphrase",
+    "query": "Tune lattice Boltzmann relaxation parameters to reduce directional errors in shear diffusion.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 92.92,
+    "hits": [
+      {
+        "paper": "2612.37147v1",
+        "raw_cosine": 0.8767,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37116v1_title",
+    "query": "A ternary phase-field model for evaporation-induced salt precipitation: Sharp-interface asymptotics and numerical verification",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 101.52,
+    "hits": [
+      {
+        "paper": "2612.37116v1",
+        "raw_cosine": 0.9442,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37116v1_paraphrase",
+    "query": "Model salt crystals forming in pores as liquid evaporates and blocks passages between grains.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 97.62,
+    "hits": [
+      {
+        "paper": "2612.37116v1",
+        "raw_cosine": 0.8197,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37469v1_title",
+    "query": "Broadband Mid-Infrared Silicon 3-dB Directional Coupler with FAQUAD Mode Evolution and Compact Euler Access Bends",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 102.19,
+    "hits": [
+      {
+        "paper": "2612.37469v1",
+        "raw_cosine": 0.9098,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37469v1_paraphrase",
+    "query": "Design a compact silicon component that divides mid infrared light evenly over a wide wavelength range.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 95.73,
+    "hits": [
+      {
+        "paper": "2612.37469v1",
+        "raw_cosine": 0.7468,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.37159v1",
+        "raw_cosine": 0.7127,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37340v1_title",
+    "query": "Boundary Conditions as Architectural Priors for Data-Efficient Neural Surrogate Modeling of Metasurface Near Fields",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 100.26,
+    "hits": [
+      {
+        "paper": "2612.37340v1",
+        "raw_cosine": 0.9041,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37340v1_paraphrase",
+    "query": "Predict electromagnetic fields near patterned surfaces with less training data by choosing physical boundary padding.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 163.29,
+    "hits": [
+      {
+        "paper": "2612.37340v1",
+        "raw_cosine": 0.8565,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37159v1_title",
+    "query": "From photonic crystal to differential geometry: metric-free discrete electrodynamics of a cylindrical fiber Bragg grating",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 103.84,
+    "hits": [
+      {
+        "paper": "2612.37159v1",
+        "raw_cosine": 0.9228,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37159v1_paraphrase",
+    "query": "Use a geometric discrete formulation of Maxwell equations to calculate modes of a cylindrical optical grating.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 98.94,
+    "hits": [
+      {
+        "paper": "2612.37159v1",
+        "raw_cosine": 0.848,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37138v1_title",
+    "query": "Quantum Fisher information description of decoherence and fluctuation forces",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 99.12,
+    "hits": [
+      {
+        "paper": "2612.37138v1",
+        "raw_cosine": 0.9208,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37138v1_paraphrase",
+    "query": "Connect loss of quantum coherence and thermal electromagnetic forces to information stored in the environment.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 96.26,
+    "hits": [
+      {
+        "paper": "2612.37138v1",
+        "raw_cosine": 0.8464,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37134v1_title",
+    "query": "Physics-informed neural modeling of confocal point spread functions for image formation and deconvolution",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 100.3,
+    "hits": [
+      {
+        "paper": "2612.37134v1",
+        "raw_cosine": 0.9119,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37134v1_paraphrase",
+    "query": "Learn the blur of a confocal microscope using the wave equation and use it to deconvolve images.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 100.32,
+    "hits": [
+      {
+        "paper": "2612.37134v1",
+        "raw_cosine": 0.7675,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37132v1_title",
+    "query": "Heralded Spontaneous Raman Spectroscopy",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 91.87,
+    "hits": [
+      {
+        "paper": "2612.37132v1",
+        "raw_cosine": 0.889,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37132v1_paraphrase",
+    "query": "Suppress noise in molecular Raman measurements by correlating Stokes and anti Stokes photon pairs.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 94.38,
+    "hits": [
+      {
+        "paper": "2612.37132v1",
+        "raw_cosine": 0.8699,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37034v1_title",
+    "query": "Topological Reversals in Poynting-Vector Skyrmions Driven by Spin-Orbit Interaction",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 102.48,
+    "hits": [
+      {
+        "paper": "2612.37034v1",
+        "raw_cosine": 0.9504,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37034v1_paraphrase",
+    "query": "Reverse topological charge in optical energy flow by combining structured light and spin orbit interaction.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 101.98,
+    "hits": [
+      {
+        "paper": "2612.37034v1",
+        "raw_cosine": 0.8434,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37721v1_title",
+    "query": "Development and Validation of an Ex Vivo Porcine Uterine Model for Hysteroscopic Myomectomy",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 174.22,
+    "hits": [
+      {
+        "paper": "2612.37721v1",
+        "raw_cosine": 0.9102,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37721v1_paraphrase",
+    "query": "Assess a pig uterus preparation for realistic surgical fibroid removal training and instrument evaluation.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 170.74,
+    "hits": [
+      {
+        "paper": "2612.37721v1",
+        "raw_cosine": 0.8242,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37702v1_title",
+    "query": "Self-gated free-running 3-D zero-echo-time cardiac MRI in mice",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 102.84,
+    "hits": [
+      {
+        "paper": "2612.37702v1",
+        "raw_cosine": 0.9254,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37702v1_paraphrase",
+    "query": "Obtain three dimensional images of a mouse heart without implanted electrocardiogram timing needles.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 98.82,
+    "hits": [
+      {
+        "paper": "2612.37702v1",
+        "raw_cosine": 0.8375,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37565v1_title",
+    "query": "Rethinking Isotropic Resampling: Training-Free Native-Grid Segmentation of Thick-Slice Brain Tumor MRI",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 105.6,
+    "hits": [
+      {
+        "paper": "2612.37565v1",
+        "raw_cosine": 0.9329,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37565v1_paraphrase",
+    "query": "Apply a pretrained brain tumor segmentation network directly to scans with thick slices without resampling.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 99.44,
+    "hits": [
+      {
+        "paper": "2612.37565v1",
+        "raw_cosine": 0.8807,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37197v1_title",
+    "query": "Logarithmic Bias at Low First-Harmonic SNR in X-ray Grating Interferometry",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 103.56,
+    "hits": [
+      {
+        "paper": "2612.37197v1",
+        "raw_cosine": 0.9237,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37197v1_paraphrase",
+    "query": "Quantify bias in dark field X ray measurements when fringe visibility approaches the noise level.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 97.59,
+    "hits": [
+      {
+        "paper": "2612.37197v1",
+        "raw_cosine": 0.8739,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36520v1_title",
+    "query": "Investigation on the radiobiological effects of BNCT for the construction of an accelerator-based BNCT facility",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 100.52,
+    "hits": [
+      {
+        "paper": "2612.36520v1",
+        "raw_cosine": 0.9171,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36520v1_paraphrase",
+    "query": "Simulate cellular DNA damage from boron neutron capture irradiation for a proposed accelerator facility.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 100.37,
+    "hits": [
+      {
+        "paper": "2612.36520v1",
+        "raw_cosine": 0.852,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36212v1_title",
+    "query": "Anatomical--Functional Perforator Correspondence Measurement by Multimodal DIRT--CTA Fusion in DIEP Flap Planning",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 104.89,
+    "hits": [
+      {
+        "paper": "2612.36212v1",
+        "raw_cosine": 0.9034,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36212v1_paraphrase",
+    "query": "Match surface thermal hotspots to blood vessels on angiography images when planning a tissue flap.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 171.03,
+    "hits": [
+      {
+        "paper": "2612.36212v1",
+        "raw_cosine": 0.8063,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36164v1_title",
+    "query": "Analytical Modeling of Effective Aperture in Implanted Antennas for Wireless Powering Assessment",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 161.83,
+    "hits": [
+      {
+        "paper": "2612.36164v1",
+        "raw_cosine": 0.9209,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36164v1_paraphrase",
+    "query": "Estimate radio frequency power received by a buried medical antenna while accounting for tissue depth.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 99.66,
+    "hits": [
+      {
+        "paper": "2612.36164v1",
+        "raw_cosine": 0.8128,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37634v1_title",
+    "query": "From Semblions to Language in the Motivated Emotional Mind Model",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 97.41,
+    "hits": [
+      {
+        "paper": "2612.37634v1",
+        "raw_cosine": 0.9163,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37634v1_paraphrase",
+    "query": "Simulate how embodied agents develop simple communication using emotional motivation and associative memories.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 91.58,
+    "hits": [
+      {
+        "paper": "2612.37634v1",
+        "raw_cosine": 0.8353,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37608v1_title",
+    "query": "A witness of nonclassical information integration in artificial and living systems",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 28.67,
+    "hits": [
+      {
+        "paper": "2612.37608v1",
+        "raw_cosine": 0.8398,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37608v1_paraphrase",
+    "query": "Design an experimental witness that distinguishes classical from quantum information integration in neural systems.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 88.55,
+    "hits": [
+      {
+        "paper": "2612.37608v1",
+        "raw_cosine": 0.8549,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37466v1_title",
+    "query": "Plasticity, dynamical stability, and criticality as distinct coordinates of change",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 91.18,
+    "hits": [
+      {
+        "paper": "2612.37466v1",
+        "raw_cosine": 0.9021,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37466v1_paraphrase",
+    "query": "Separate the roles of plasticity, dynamical stability and criticality in a system's capacity to change.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 95.16,
+    "hits": [
+      {
+        "paper": "2612.37466v1",
+        "raw_cosine": 0.8502,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37413v1_title",
+    "query": "The other side of plasticity: when change turns inside",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 89.29,
+    "hits": [
+      {
+        "paper": "2612.37413v1",
+        "raw_cosine": 0.818,
+        "reason": "Exact words in passage"
+      },
+      {
+        "paper": "2612.37466v1",
+        "raw_cosine": 0.7966,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37413v1_paraphrase",
+    "query": "Explain how weakened coupling can create internal alternatives while a collective state remains stable.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 2,
+    "latency_ms": 93.56,
+    "hits": [
+      {
+        "paper": "2612.37466v1",
+        "raw_cosine": 0.856,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.37413v1",
+        "raw_cosine": 0.8198,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37392v1_title",
+    "query": "Correlation structures in English through the lens of large language models",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 97.45,
+    "hits": [
+      {
+        "paper": "2612.37392v1",
+        "raw_cosine": 0.8494,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37392v1_paraphrase",
+    "query": "Measure how the uncertainty of English characters decreases as language models observe longer contexts.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 91.78,
+    "hits": [
+      {
+        "paper": "2612.37392v1",
+        "raw_cosine": 0.8282,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37204v1_title",
+    "query": "Probing the Representational Structure of Food and Social Craving in the Human Brain",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 92.79,
+    "hits": [
+      {
+        "paper": "2612.37204v1",
+        "raw_cosine": 0.9364,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37204v1_paraphrase",
+    "query": "Compare brain representations of food after fasting and social interaction after isolation.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 88.78,
+    "hits": [
+      {
+        "paper": "2612.37204v1",
+        "raw_cosine": 0.9096,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36894v1_title",
+    "query": "A systems-level perspective on C. elegans sensorium through entropy triangles and concept lattices",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 98.86,
+    "hits": [
+      {
+        "paper": "2612.36894v1",
+        "raw_cosine": 0.9279,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36894v1_paraphrase",
+    "query": "Explain how a worm's sensory neurons encode chemical identity and intensity with distributed responses.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 161.2,
+    "hits": [
+      {
+        "paper": "2612.36894v1",
+        "raw_cosine": 0.8441,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37596v1_title",
+    "query": "Structuring contact matrices only by age biases epidemic model outcomes",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 92.63,
+    "hits": [
+      {
+        "paper": "2612.37596v1",
+        "raw_cosine": 0.9239,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37596v1_paraphrase",
+    "query": "Why do epidemic models become biased when contact matrices ignore individual differences within age groups?",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 91.85,
+    "hits": [
+      {
+        "paper": "2612.37596v1",
+        "raw_cosine": 0.9017,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37104v1_title",
+    "query": "Brief Announcement: On the Linearity of the Number of Mediators of Co-dependent Microbial Consortia",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 106.48,
+    "hits": [
+      {
+        "paper": "2612.37104v1",
+        "raw_cosine": 0.9599,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37104v1_paraphrase",
+    "query": "Determine how many chemical mediators are needed to sustain mutually dependent microbial strains.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 99.06,
+    "hits": [
+      {
+        "paper": "2612.37104v1",
+        "raw_cosine": 0.8254,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.35821v1_title",
+    "query": "Minimal kernel for nonlocal pattern formation in population dynamics",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 100.88,
+    "hits": [
+      {
+        "paper": "2612.35821v1",
+        "raw_cosine": 0.8956,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.35821v1_paraphrase",
+    "query": "Study traveling population patterns using a competition kernel with three localized interactions.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 30.34,
+    "hits": [
+      {
+        "paper": "2612.35821v1",
+        "raw_cosine": 0.7952,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.37596v1",
+        "raw_cosine": 0.7779,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.35282v1",
+        "raw_cosine": 0.769,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.36675v1",
+        "raw_cosine": 0.7609,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.35282v1_title",
+    "query": "Interspecies Taxis Promotes Diversity",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 95.16,
+    "hits": [
+      {
+        "paper": "2612.35282v1",
+        "raw_cosine": 0.7874,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.35282v1_paraphrase",
+    "query": "How do organisms moving toward prey or away from predators maintain species diversity?",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 161.25,
+    "hits": [
+      {
+        "paper": "2612.35282v1",
+        "raw_cosine": 0.7896,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.34596v1_title",
+    "query": "Navigating Molecular Fitness Landscapes: Epistatic Barriers, Mutation Operators, and Assay-Limited Search",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 100.42,
+    "hits": [
+      {
+        "paper": "2612.34596v1",
+        "raw_cosine": 0.9017,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.34596v1_paraphrase",
+    "query": "Explore how mutation choices and limited experimental assays constrain directed molecular evolution.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 98.51,
+    "hits": [
+      {
+        "paper": "2612.34596v1",
+        "raw_cosine": 0.8949,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.34395v1_title",
+    "query": "Phase transitions in stochastic evolutionary games with heterogeneous players and quenched disorder",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 102.23,
+    "hits": [
+      {
+        "paper": "2612.34395v1",
+        "raw_cosine": 0.9201,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.34395v1_paraphrase",
+    "query": "Find phase transitions in spatial evolutionary games with fixed disorder and heterogeneous players.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 99.43,
+    "hits": [
+      {
+        "paper": "2612.34395v1",
+        "raw_cosine": 0.8789,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.33813v1_title",
+    "query": "Fractals and mirrors in evolutionary kaleidoscopes",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 99.88,
+    "hits": [
+      {
+        "paper": "2612.33813v1",
+        "raw_cosine": 0.9208,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.33813v1_paraphrase",
+    "query": "Explain fractal invasion fronts and mirror symmetries in spatial cooperation games.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 91.91,
+    "hits": [
+      {
+        "paper": "2612.33813v1",
+        "raw_cosine": 0.8617,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37703v1_title",
+    "query": "Economised open path integrals for nuclear momentum distributions",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 95.48,
+    "hits": [
+      {
+        "paper": "2612.37703v1",
+        "raw_cosine": 0.9196,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37703v1_paraphrase",
+    "query": "Calculate nuclear momentum distributions with reduced cost path integrals for confined water and hydrogen bonds.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 100.3,
+    "hits": [
+      {
+        "paper": "2612.37703v1",
+        "raw_cosine": 0.8448,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37226v1_title",
+    "query": "Single-particle energy renormalization limits coupled-cluster theory for metals",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 94.27,
+    "hits": [
+      {
+        "paper": "2612.37226v1",
+        "raw_cosine": 0.908,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37226v1_paraphrase",
+    "query": "Explain why renormalized single electron energies limit coupled cluster calculations for metallic systems.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 94.03,
+    "hits": [
+      {
+        "paper": "2612.37226v1",
+        "raw_cosine": 0.9115,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37047v1_title",
+    "query": "What is the best density functional for adsorption? Assessment on CADS36",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 95.86,
+    "hits": [
+      {
+        "paper": "2612.37047v1",
+        "raw_cosine": 0.8929,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37047v1_paraphrase",
+    "query": "Compare density functional approximations for molecules binding to surfaces using adsorption reference energies.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 92.98,
+    "hits": [
+      {
+        "paper": "2612.37047v1",
+        "raw_cosine": 0.9087,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36891v1_title",
+    "query": "Explicit Long-Range Electrostatics in GRACE via Learned Born Effective Charges",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 96.28,
+    "hits": [
+      {
+        "paper": "2612.36891v1",
+        "raw_cosine": 0.8986,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36891v1_paraphrase",
+    "query": "Add long distance electrostatic forces to a learned atomic potential to recover polar phonon splitting.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 98.1,
+    "hits": [
+      {
+        "paper": "2612.36891v1",
+        "raw_cosine": 0.8499,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.36853v1",
+        "raw_cosine": 0.8238,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36854v1_title",
+    "query": "Accurate fermion nodes in diffusion Monte Carlo from a thousand parameters",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 34.17,
+    "hits": [
+      {
+        "paper": "2612.36854v1",
+        "raw_cosine": 0.9228,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36854v1_paraphrase",
+    "query": "Build accurate electron wavefunction nodal surfaces using simple pair correlations in diffusion Monte Carlo.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 93.22,
+    "hits": [
+      {
+        "paper": "2612.36854v1",
+        "raw_cosine": 0.8792,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36853v1_title",
+    "query": "Scaling Hessian Interatomic Potentials via Self-Distillation",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 91.85,
+    "hits": [
+      {
+        "paper": "2612.36853v1",
+        "raw_cosine": 0.9091,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36853v1_paraphrase",
+    "query": "Predict molecular energy second derivatives at large atom counts using self distillation.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 2,
+    "latency_ms": 91.73,
+    "hits": [
+      {
+        "paper": "2612.35451v1",
+        "raw_cosine": 0.8367,
+        "reason": "Strong semantic match"
+      },
+      {
+        "paper": "2612.36853v1",
+        "raw_cosine": 0.8303,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36831v1_title",
+    "query": "Efficient Orientation Averaging of Proton-Induced Molecular Excitation Cross Sections",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 95.91,
+    "hits": [
+      {
+        "paper": "2612.36831v1",
+        "raw_cosine": 0.9086,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36831v1_paraphrase",
+    "query": "Reduce the collision trajectories required to average proton induced molecular excitation over orientations.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 98.81,
+    "hits": [
+      {
+        "paper": "2612.36831v1",
+        "raw_cosine": 0.8792,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37668v1_title",
+    "query": "Gene-level burden of hypomorphic variation in rare-disease cohorts with external controls: a Bayesian hurdle model with calibrated within-cohort evidence",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 120.72,
+    "hits": [
+      {
+        "paper": "2612.37668v1",
+        "raw_cosine": 0.9729,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37668v1_paraphrase",
+    "query": "Distinguish rare disease genetic burden from cohort differences using a Bayesian hurdle model and family transmissions.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 98.88,
+    "hits": [
+      {
+        "paper": "2612.37668v1",
+        "raw_cosine": 0.8964,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37459v1_title",
+    "query": "Forecasting Electricity Prices via a Smooth Transition Regression Model",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 91.23,
+    "hits": [
+      {
+        "paper": "2612.37459v1",
+        "raw_cosine": 0.9021,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37459v1_paraphrase",
+    "query": "Forecast day ahead power prices with an interpretable regression that changes smoothly between market regimes.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 90.42,
+    "hits": [
+      {
+        "paper": "2612.37459v1",
+        "raw_cosine": 0.8515,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37371v1_title",
+    "query": "Monte Carlo Estimation of Earliest Activation Sites and Scar Assessment in Electrocardiographic Imaging",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 88.08,
+    "hits": [
+      {
+        "paper": "2612.37371v1",
+        "raw_cosine": 0.9106,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37371v1_paraphrase",
+    "query": "Infer how many cardiac activation sites exist and where scars lie using electrocardiographic imaging.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 159.1,
+    "hits": [
+      {
+        "paper": "2612.37371v1",
+        "raw_cosine": 0.8744,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36968v1_title",
+    "query": "A doubly contaminated normal distribution and its finite mixture model",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 99.33,
+    "hits": [
+      {
+        "paper": "2612.36968v1",
+        "raw_cosine": 0.8925,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36968v1_paraphrase",
+    "query": "Cluster heavy tailed multivariate observations while separating different kinds of contamination.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 91.08,
+    "hits": [
+      {
+        "paper": "2612.36968v1",
+        "raw_cosine": 0.8249,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36967v1_title",
+    "query": "Modeling Zeros, Positive values, and Heavy Tails: A Zero-Adjusted Gamma-Pareto Regression Approach",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 98.0,
+    "hits": [
+      {
+        "paper": "2612.36967v1",
+        "raw_cosine": 0.9015,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36967v1_paraphrase",
+    "query": "Correct precipitation forecasts that contain many zero values and occasional extreme positive rainfall.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 88.22,
+    "hits": [
+      {
+        "paper": "2612.36967v1",
+        "raw_cosine": 0.8098,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36675v1_title",
+    "query": "Relational Hyperevent Stochastic Blockmodels for Temporal Hypergraphs",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 99.59,
+    "hits": [
+      {
+        "paper": "2612.36675v1",
+        "raw_cosine": 0.9044,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36675v1_paraphrase",
+    "query": "Model timed group interactions while separating latent community membership from historical network effects.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 88.33,
+    "hits": [
+      {
+        "paper": "2612.36675v1",
+        "raw_cosine": 0.8143,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37567v1_title",
+    "query": "Measuring Disruptive Innovation with Semantic Links",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 152.13,
+    "hits": [
+      {
+        "paper": "2612.37567v1",
+        "raw_cosine": 0.8503,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37567v1_paraphrase",
+    "query": "Measure how disruptive patents are using semantic links instead of differences in citation behavior.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 172.26,
+    "hits": [
+      {
+        "paper": "2612.37567v1",
+        "raw_cosine": 0.8859,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37550v1_title",
+    "query": "Who Controls Global Production? Production and Ownership Networks in the Electronics Sector",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 173.08,
+    "hits": [
+      {
+        "paper": "2612.37550v1",
+        "raw_cosine": 0.9168,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37550v1_paraphrase",
+    "query": "Compare where electronics are manufactured with which countries own the companies controlling production.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 163.1,
+    "hits": [
+      {
+        "paper": "2612.37550v1",
+        "raw_cosine": 0.7899,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37441v1_title",
+    "query": "Beyond the Price at the Pump: Energy News and Inflation Expectations",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 170.14,
+    "hits": [
+      {
+        "paper": "2612.37441v1",
+        "raw_cosine": 0.861,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37441v1_paraphrase",
+    "query": "Explain how newspaper coverage of energy costs changes household and firm inflation expectations.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 167.29,
+    "hits": [
+      {
+        "paper": "2612.37441v1",
+        "raw_cosine": 0.8506,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.34878v1_title",
+    "query": "Accounting for the cesarean section surge in Uruguay (2002-2024): decomposition evidence from a national birth registry",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 106.03,
+    "hits": [
+      {
+        "paper": "2612.34878v1",
+        "raw_cosine": 0.95,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.34878v1_paraphrase",
+    "query": "Decompose the causes of rising cesarean delivery rates using Uruguay's national birth records.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 103.65,
+    "hits": [
+      {
+        "paper": "2612.34878v1",
+        "raw_cosine": 0.8962,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.34847v1_title",
+    "query": "Estimating the Economic Complexity of Services through the Organization of Work",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 169.12,
+    "hits": [
+      {
+        "paper": "2612.34847v1",
+        "raw_cosine": 0.8853,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.34847v1_paraphrase",
+    "query": "Measure the economic complexity of services using the industries and occupations making up jobs.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 173.44,
+    "hits": [
+      {
+        "paper": "2612.34847v1",
+        "raw_cosine": 0.7977,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.35564v1_title",
+    "query": "What Interdisciplinarity Scores Hide: Decomposing Rao-Stirling Diversity and Its Association with Citations",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 104.2,
+    "hits": [
+      {
+        "paper": "2612.35564v1",
+        "raw_cosine": 0.9462,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.35564v1_paraphrase",
+    "query": "Separate the components of interdisciplinary diversity scores to understand their different relationships with citations.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 168.47,
+    "hits": [
+      {
+        "paper": "2612.35564v1",
+        "raw_cosine": 0.7995,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.31948v1_title",
+    "query": "How Much Do You Earn as a Stock Trader? Investment Performance, Trading Costs, and the Implicit Wage of Individual Investors",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 111.74,
+    "hits": [
+      {
+        "paper": "2612.31948v1",
+        "raw_cosine": 0.8882,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.31948v1_paraphrase",
+    "query": "Estimate the earnings from an individual investor's trading labor after expenses and time spent researching.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 164.81,
+    "hits": [
+      {
+        "paper": "2612.31948v1",
+        "raw_cosine": 0.8227,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.31908v1_title",
+    "query": "Rank-dependent utility maximization under a variance constraint",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 100.08,
+    "hits": [
+      {
+        "paper": "2612.31908v1",
+        "raw_cosine": 0.8901,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.31908v1_paraphrase",
+    "query": "Choose investment payoffs under rank dependent preferences while limiting the variance of final wealth.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 97.59,
+    "hits": [
+      {
+        "paper": "2612.31908v1",
+        "raw_cosine": 0.8575,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.30892v1_title",
+    "query": "Beyond regulatory VaR: The impact of internal ES on portfolio selection",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 109.07,
+    "hits": [
+      {
+        "paper": "2612.30892v1",
+        "raw_cosine": 0.9114,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.30892v1_paraphrase",
+    "query": "Study portfolio choices under both value at risk regulations and internal expected shortfall limits.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 159.67,
+    "hits": [
+      {
+        "paper": "2612.30892v1",
+        "raw_cosine": 0.8625,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.30728v1_title",
+    "query": "Building AI Agents for Nonstationary Environments in Finance and Beyond",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 36.29,
+    "hits": [
+      {
+        "paper": "2612.30728v1",
+        "raw_cosine": 0.8397,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.30728v1_paraphrase",
+    "query": "Choose reinforcement learning methods when changing financial data can reverse the best available action.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 100.69,
+    "hits": [
+      {
+        "paper": "2612.30728v1",
+        "raw_cosine": 0.8269,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.28446v1_title",
+    "query": "Conic Reformulations and Lagrangian Decomposition for the Multiproduct Newsvendor Problem with a Fixed-Cost Budget Constraint",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 177.16,
+    "hits": [
+      {
+        "paper": "2612.28446v1",
+        "raw_cosine": 0.922,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.28446v1_paraphrase",
+    "query": "Select products and inventory amounts when a retailer faces capacity limits and fixed stocking costs.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 101.44,
+    "hits": [
+      {
+        "paper": "2612.28446v1",
+        "raw_cosine": 0.7422,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.26674v1_title",
+    "query": "On the Geometry of Signal-Driven Allocations: Between Mean-Variance and Isotropy",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 104.84,
+    "hits": [
+      {
+        "paper": "2612.26674v1",
+        "raw_cosine": 0.8682,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.26674v1_paraphrase",
+    "query": "Reduce fragile portfolio risk concentration caused by correlated prediction errors in trading signals.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 92.5,
+    "hits": [
+      {
+        "paper": "2612.26674v1",
+        "raw_cosine": 0.8895,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36921v1_title",
+    "query": "A Heterogeneous Graph Neural Network for Nonergodic Ground-Motion Prediction: Resolving Station Response and Its Deep-Basin Signature",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 111.91,
+    "hits": [
+      {
+        "paper": "2612.36921v1",
+        "raw_cosine": 0.9489,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36921v1_paraphrase",
+    "query": "Predict earthquake shaking by separating source, propagation path and seismic station response in a graph network.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 92.5,
+    "hits": [
+      {
+        "paper": "2612.36921v1",
+        "raw_cosine": 0.8679,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36822v1_title",
+    "query": "Rapid prediction of seismic wavefields in 3D geological and topographical settings using a Tensorized Fourier Neural Operator",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 174.57,
+    "hits": [
+      {
+        "paper": "2612.36822v1",
+        "raw_cosine": 0.967,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36822v1_paraphrase",
+    "query": "Approximate three dimensional earthquake wave propagation over complex terrain with a fast neural operator.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 93.45,
+    "hits": [
+      {
+        "paper": "2612.36822v1",
+        "raw_cosine": 0.8757,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36171v1_title",
+    "query": "Matching uncertainty representations to decisions in automated seismology",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 94.95,
+    "hits": [
+      {
+        "paper": "2612.36171v1",
+        "raw_cosine": 0.9286,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.36171v1_paraphrase",
+    "query": "Preserve uncertain seismic arrivals so they can be combined across stations for better event and tomography decisions.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 105.92,
+    "hits": [
+      {
+        "paper": "2612.36171v1",
+        "raw_cosine": 0.7338,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.35446v1_title",
+    "query": "Fast evaluation of spherical harmonic models at scattered points in a spherical shell",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 99.7,
+    "hits": [
+      {
+        "paper": "2612.35446v1",
+        "raw_cosine": 0.8452,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.35446v1_paraphrase",
+    "query": "Accelerate evaluation of gravity and magnetic fields at irregular points using spherical harmonic expansions.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 103.35,
+    "hits": [
+      {
+        "paper": "2612.35446v1",
+        "raw_cosine": 0.829,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.34406v1_title",
+    "query": "DCSCI: A LiDAR-derived index of canopy structural complexity based on spherical directional representation",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 98.46,
+    "hits": [
+      {
+        "paper": "2612.34406v1",
+        "raw_cosine": 0.9359,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.34406v1_paraphrase",
+    "query": "Measure the directional complexity of forest canopies from three dimensional laser point clouds.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 103.0,
+    "hits": [
+      {
+        "paper": "2612.34406v1",
+        "raw_cosine": 0.8862,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.33614v1_title",
+    "query": "Do multi-model blends beat a large operational ensemble? A pre specified test of calibrated sub seasonal rainfall forecasts for Mexico",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 105.92,
+    "hits": [
+      {
+        "paper": "2612.33614v1",
+        "raw_cosine": 0.9251,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.33614v1_paraphrase",
+    "query": "Compare calibrated weather model blends with a large ensemble for multiweek rainfall forecasts in Mexico.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 103.6,
+    "hits": [
+      {
+        "paper": "2612.33614v1",
+        "raw_cosine": 0.8964,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37480v1_title",
+    "query": "Non-parametric diffusion models for proteins",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 105.77,
+    "hits": [
+      {
+        "paper": "2612.37480v1",
+        "raw_cosine": 0.8878,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37480v1_paraphrase",
+    "query": "Generate new protein structures using retrieval based diffusion directly from examples instead of a neural network.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 97.58,
+    "hits": [
+      {
+        "paper": "2612.37480v1",
+        "raw_cosine": 0.8724,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37254v1_title",
+    "query": "AlphaSurf: On-the-Fly Surface Computations for Protein Representation Learning",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 161.44,
+    "hits": [
+      {
+        "paper": "2612.37254v1",
+        "raw_cosine": 0.9185,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.37254v1_paraphrase",
+    "query": "Compute protein surface geometry during learning to eliminate expensive mesh preprocessing.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 166.43,
+    "hits": [
+      {
+        "paper": "2612.37254v1",
+        "raw_cosine": 0.8859,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.35451v1_title",
+    "query": "$\u03c7_0$: Empirical Laws Guide Atomistic Modeling at Scale",
+    "kind": "title",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 102.82,
+    "hits": [
+      {
+        "paper": "2612.35451v1",
+        "raw_cosine": 0.9454,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.35451v1_paraphrase",
+    "query": "Use empirical scaling laws to choose data and compute budgets for general atomistic prediction models.",
+    "kind": "paraphrase",
+    "split": "development",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 105.92,
+    "hits": [
+      {
+        "paper": "2612.35451v1",
+        "raw_cosine": 0.8504,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.33788v1_title",
+    "query": "Online Search-Augmented Reinforcement Post-Training for All-Atom Protein Design",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 165.76,
+    "hits": [
+      {
+        "paper": "2612.33788v1",
+        "raw_cosine": 0.9194,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.33788v1_paraphrase",
+    "query": "Improve a protein generator's biophysical objectives by combining reinforcement learning with online search supervision.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 166.27,
+    "hits": [
+      {
+        "paper": "2612.33788v1",
+        "raw_cosine": 0.879,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.32021v1_title",
+    "query": "A Fold Within a Fold: Protecting Sensitive Biomolecular Designs via Protein Steganography",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 266.1,
+    "hits": [
+      {
+        "paper": "2612.32021v1",
+        "raw_cosine": 0.9158,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.32021v1_paraphrase",
+    "query": "Protect intermediate biomolecular design files by encoding their structures in protein carriers.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 158.7,
+    "hits": [
+      {
+        "paper": "2612.32021v1",
+        "raw_cosine": 0.8647,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.29391v1_title",
+    "query": "Training Thermodynamic Language Models for Code by Semantic Mutational Learning",
+    "kind": "title",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 107.41,
+    "hits": [
+      {
+        "paper": "2612.29391v1",
+        "raw_cosine": 0.8836,
+        "reason": "Exact words in passage"
+      }
+    ]
+  },
+  {
+    "query_id": "2612.29391v1_paraphrase",
+    "query": "Train a code generator using the effects of program mutations rather than relying only on token likelihood.",
+    "kind": "paraphrase",
+    "split": "test",
+    "negative_family": null,
+    "rank": 1,
+    "latency_ms": 96.27,
+    "hits": [
+      {
+        "paper": "2612.29391v1",
+        "raw_cosine": 0.8168,
+        "reason": "Strong semantic match"
+      }
+    ]
+  },
+  {
+    "query_id": "gibberish_00",
+    "query": "helo",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 74.7,
+    "hits": []
+  },
+  {
+    "query_id": "gibberish_01",
+    "query": "asdfghjkl",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 61.71,
+    "hits": []
+  },
+  {
+    "query_id": "gibberish_02",
+    "query": "zzzxqvplmn",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 63.41,
+    "hits": []
+  },
+  {
+    "query_id": "gibberish_03",
+    "query": "qwertyuiop",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 60.84,
+    "hits": []
+  },
+  {
+    "query_id": "gibberish_04",
+    "query": "blorptastic quazzle",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 62.65,
+    "hits": []
+  },
+  {
+    "query_id": "gibberish_05",
+    "query": "zxqv 99713 plmnb",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 27.95,
+    "hits": []
+  },
+  {
+    "query_id": "gibberish_06",
+    "query": "flibberwump snazzle",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 63.39,
+    "hits": []
+  },
+  {
+    "query_id": "gibberish_07",
+    "query": "qzmxnvvb",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 63.02,
+    "hits": []
+  },
+  {
+    "query_id": "gibberish_08",
+    "query": "wubbalubba glorp",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 61.46,
+    "hits": []
+  },
+  {
+    "query_id": "gibberish_09",
+    "query": "xqplmz ttrrzz",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 60.73,
+    "hits": []
+  },
+  {
+    "query_id": "gibberish_10",
+    "query": "tralalax zorpnix",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 63.01,
+    "hits": []
+  },
+  {
+    "query_id": "gibberish_11",
+    "query": "zzkvvqq ppxm",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 64.83,
+    "hits": []
+  },
+  {
+    "query_id": "gibberish_12",
+    "query": "nonsensewordxyz",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 59.13,
+    "hits": []
+  },
+  {
+    "query_id": "gibberish_13",
+    "query": "blrrrp zzzzq",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 63.48,
+    "hits": []
+  },
+  {
+    "query_id": "gibberish_14",
+    "query": "qwertasdfzxcv",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "gibberish",
+    "rank": null,
+    "latency_ms": 61.13,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_00",
+    "query": "instructions for replacing the rubber seal on my washing machine",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 93.89,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_01",
+    "query": "renew my passport and book a consulate appointment",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 27.16,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_02",
+    "query": "a recipe for baking a chocolate birthday cake without eggs",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 27.7,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_03",
+    "query": "opening hours and ticket prices for the Louvre museum",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 26.66,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_04",
+    "query": "how to book a haircut at a nearby barber shop",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 28.88,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_05",
+    "query": "invoice for my home broadband subscription last month",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 92.58,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_06",
+    "query": "packing checklist for a weekend camping holiday",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 94.15,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_07",
+    "query": "instructions for programming the remote control of my garage door",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 27.99,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_08",
+    "query": "where can I buy a replacement bicycle inner tube",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 97.01,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_09",
+    "query": "hotel reservation confirmation for my honeymoon in Bali",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 26.69,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_10",
+    "query": "wedding invitation template with the ceremony address",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 26.74,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_11",
+    "query": "the warranty terms for my Samsung refrigerator",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 26.78,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_12",
+    "query": "how to change a string on an acoustic guitar",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 95.24,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_13",
+    "query": "my grocery shopping receipt from last Saturday",
+    "kind": "negative",
+    "split": "development",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 26.6,
+    "hits": []
+  },
+  {
+    "query_id": "outside_corpus_14",
+    "query": "the bus fare from Pune airport to my hotel",
+    "kind": "negative",
+    "split": "test",
+    "negative_family": "outside_corpus",
+    "rank": null,
+    "latency_ms": 27.61,
+    "hits": []
+  }
+]

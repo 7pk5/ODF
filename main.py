@@ -38,7 +38,7 @@ from ui.update_banner import UpdateChecker as UIUpdateChecker, UpdateBanner
 from ui.crash_dialog import CrashDialog
 
 
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.9"
 GITHUB_OWNER = "your-org"  # Replace with your GitHub org/user
 GITHUB_REPO = "ODF"         # Replace with your repo name
 
@@ -182,7 +182,8 @@ class ODFApp:
         root = ttk.Window(title="ODF", themename=config.get("theme", "darkly"))
         root.withdraw()
         selection = []
-        if not config.get("terms_accepted.date"):
+        if (not config.get("terms_accepted.date")
+                or config.get("terms_accepted.version") != "1.1"):
             wizard = WizardDialog(root, on_complete=selection.append)
             root.wait_window(wizard)
             if not selection:
@@ -197,13 +198,9 @@ class ODFApp:
     def _after_wizard(self, index_folder):
         """Called after wizard completes."""
         if index_folder:
-            # Add and index folder
-            fid = self.incremental_indexer.folder_registry.add_folder(index_folder)
-            threading.Thread(
-                target=self.incremental_indexer.index_folder,
-                args=(fid,),
-                daemon=True
-            ).start()
+            self.search_window.root.after(
+                150, lambda: self.search_window.start_indexing_folder(index_folder)
+            )
 
         self._launch_main_window()
 
@@ -329,7 +326,12 @@ class ODFApp:
 
         # Run tray in background thread
         def run_tray():
-            self._tray_icon.run()
+            try:
+                self._tray_icon.run()
+            except NotImplementedError:
+                logging.info("Tray backend unavailable; search window remains usable")
+            except Exception as exc:
+                logging.warning("Tray unavailable: %s", exc)
 
         tray_thread = threading.Thread(target=run_tray, daemon=True)
         tray_thread.start()
@@ -385,6 +387,11 @@ def main():
                 root.destroy()
         if "--check-model" in sys.argv:
             assert Embedder().embed_text("offline search").size == 384
+        if "--check-voice" in sys.argv:
+            from faster_whisper import WhisperModel
+            WhisperModel("base", device="cpu", compute_type="int8",
+                         download_root=str(paths.model_cache_dir / "whisper"),
+                         local_files_only=True)
         return
     config.set_config_path(str(paths.config_dir / "config.json"))
     paths.update_from_config(config.load())

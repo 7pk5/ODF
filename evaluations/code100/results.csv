@@ -1,0 +1,141 @@
+kind,language,zone,query,target,rank,returned,elapsed_ms,top3
+semantic,Python,opening,Which source handles identify duplicate records for train bookings?,case_001.py,1,2,24.1,case_001.py; case_005.py
+semantic,Python,middle,Which source handles work out when entries time out for train bookings?,case_002.py,1,3,22.8,case_002.py; case_003.py; case_001.py
+semantic,Python,middle,Which source handles merge late arriving changes for train bookings?,case_003.py,1,1,21.7,case_003.py
+semantic,Python,middle,Which source handles check whether access is allowed for train bookings?,case_004.py,1,1,22.8,case_004.py
+semantic,Python,after_100k,Which source handles report unusual behavior trends for train bookings?,case_005.py,1,1,23.0,case_005.py
+semantic,JavaScript,opening,Which source handles identify duplicate records for emergency patient queue?,case_006.js,,0,22.0,
+semantic,JavaScript,middle,Which source handles work out when entries time out for emergency patient queue?,case_007.js,,0,22.7,
+semantic,JavaScript,middle,Which source handles merge late arriving changes for emergency patient queue?,case_008.js,,0,20.2,
+semantic,JavaScript,middle,Which source handles check whether access is allowed for emergency patient queue?,case_009.js,,0,60.3,
+semantic,JavaScript,after_100k,Which source handles report unusual behavior trends for emergency patient queue?,case_010.js,1,1,25.3,case_010.js
+semantic,TypeScript,opening,Which source handles identify duplicate records for stockroom items?,case_011.ts,,0,21.0,
+semantic,TypeScript,middle,Which source handles work out when entries time out for stockroom items?,case_012.ts,,0,21.8,
+semantic,TypeScript,middle,Which source handles merge late arriving changes for stockroom items?,case_013.ts,,1,22.0,case_078.sql
+semantic,TypeScript,middle,Which source handles check whether access is allowed for stockroom items?,case_014.ts,,0,21.3,
+semantic,TypeScript,after_100k,Which source handles report unusual behavior trends for stockroom items?,case_015.ts,,0,20.1,
+semantic,Go,opening,Which source handles identify duplicate records for climate sensor readings?,case_016.go,,0,24.3,
+semantic,Go,middle,Which source handles work out when entries time out for climate sensor readings?,case_017.go,,0,21.7,
+semantic,Go,middle,Which source handles merge late arriving changes for climate sensor readings?,case_018.go,1,1,20.4,case_018.go
+semantic,Go,middle,Which source handles check whether access is allowed for climate sensor readings?,case_019.go,,0,21.2,
+semantic,Go,after_100k,Which source handles report unusual behavior trends for climate sensor readings?,case_020.go,,0,21.6,
+semantic,Rust,opening,Which source handles identify duplicate records for money movements?,case_021.rs,1,1,56.6,case_021.rs
+semantic,Rust,middle,Which source handles work out when entries time out for money movements?,case_022.rs,,0,20.7,
+semantic,Rust,middle,Which source handles merge late arriving changes for money movements?,case_023.rs,1,2,20.3,case_023.rs; case_003.py
+semantic,Rust,middle,Which source handles check whether access is allowed for money movements?,case_024.rs,,0,22.6,
+semantic,Rust,after_100k,Which source handles report unusual behavior trends for money movements?,case_025.rs,,0,54.3,
+semantic,Java,opening,Which source handles identify duplicate records for spacecraft signals?,case_026.java,,0,23.2,
+semantic,Java,middle,Which source handles work out when entries time out for spacecraft signals?,case_027.java,,0,21.4,
+semantic,Java,middle,Which source handles merge late arriving changes for spacecraft signals?,case_028.java,,0,20.6,
+semantic,Java,middle,Which source handles check whether access is allowed for spacecraft signals?,case_029.java,,0,20.1,
+semantic,Java,after_100k,Which source handles report unusual behavior trends for spacecraft signals?,case_030.java,,0,19.4,
+semantic,C,opening,Which source handles identify duplicate records for student registration?,case_031.c,,0,54.7,
+semantic,C,middle,Which source handles work out when entries time out for student registration?,case_032.c,,0,25.4,
+semantic,C,middle,Which source handles merge late arriving changes for student registration?,case_033.c,,0,23.7,
+semantic,C,middle,Which source handles check whether access is allowed for student registration?,case_034.c,,0,59.1,
+semantic,C,after_100k,Which source handles report unusual behavior trends for student registration?,case_035.c,,0,22.4,
+semantic,C++,opening,Which source handles identify duplicate records for online playback?,case_036.cpp,,0,21.3,
+semantic,C++,middle,Which source handles work out when entries time out for online playback?,case_037.cpp,,0,22.7,
+semantic,C++,middle,Which source handles merge late arriving changes for online playback?,case_038.cpp,,0,20.7,
+semantic,C++,middle,Which source handles check whether access is allowed for online playback?,case_039.cpp,,0,20.4,
+semantic,C++,after_100k,Which source handles report unusual behavior trends for online playback?,case_040.cpp,,0,20.5,
+semantic,C#,opening,Which source handles identify duplicate records for crop watering?,case_041.cs,,1,19.6,case_045.cs
+semantic,C#,middle,Which source handles work out when entries time out for crop watering?,case_042.cs,,1,21.5,case_043.cs
+semantic,C#,middle,Which source handles merge late arriving changes for crop watering?,case_043.cs,1,1,20.4,case_043.cs
+semantic,C#,middle,Which source handles check whether access is allowed for crop watering?,case_044.cs,,0,21.1,
+semantic,C#,after_100k,Which source handles report unusual behavior trends for crop watering?,case_045.cs,,0,20.0,
+semantic,Ruby,opening,Which source handles identify duplicate records for flight freight?,case_046.rb,,0,19.3,
+semantic,Ruby,middle,Which source handles work out when entries time out for flight freight?,case_047.rb,,0,21.8,
+semantic,Ruby,middle,Which source handles merge late arriving changes for flight freight?,case_048.rb,,0,21.1,
+semantic,Ruby,middle,Which source handles check whether access is allowed for flight freight?,case_049.rb,,0,22.6,
+semantic,Ruby,after_100k,Which source handles report unusual behavior trends for flight freight?,case_050.rb,,0,20.5,
+semantic,Kotlin,opening,Which source handles identify duplicate records for electric network?,case_051.kt,,0,20.6,
+semantic,Kotlin,middle,Which source handles work out when entries time out for electric network?,case_052.kt,,0,23.8,
+semantic,Kotlin,middle,Which source handles merge late arriving changes for electric network?,case_053.kt,,0,22.0,
+semantic,Kotlin,middle,Which source handles check whether access is allowed for electric network?,case_054.kt,,0,22.4,
+semantic,Kotlin,after_100k,Which source handles report unusual behavior trends for electric network?,case_055.kt,,0,21.9,
+semantic,Swift,opening,Which source handles identify duplicate records for book loans?,case_056.swift,,0,20.0,
+semantic,Swift,middle,Which source handles work out when entries time out for book loans?,case_057.swift,,0,22.7,
+semantic,Swift,middle,Which source handles merge late arriving changes for book loans?,case_058.swift,,0,23.3,
+semantic,Swift,middle,Which source handles check whether access is allowed for book loans?,case_059.swift,,0,21.9,
+semantic,Swift,after_100k,Which source handles report unusual behavior trends for book loans?,case_060.swift,,0,57.0,
+semantic,PHP,opening,Which source handles identify duplicate records for animal location records?,case_061.php,1,1,24.3,case_061.php
+semantic,PHP,middle,Which source handles work out when entries time out for animal location records?,case_062.php,2,4,23.6,case_061.php; case_062.php; case_064.php
+semantic,PHP,middle,Which source handles merge late arriving changes for animal location records?,case_063.php,1,1,23.8,case_063.php
+semantic,PHP,middle,Which source handles check whether access is allowed for animal location records?,case_064.php,1,1,23.3,case_064.php
+semantic,PHP,after_100k,Which source handles report unusual behavior trends for animal location records?,case_065.php,,0,22.8,
+semantic,Scala,opening,Which source handles identify duplicate records for voting records?,case_066.scala,,0,54.6,
+semantic,Scala,middle,Which source handles work out when entries time out for voting records?,case_067.scala,,0,25.0,
+semantic,Scala,middle,Which source handles merge late arriving changes for voting records?,case_068.scala,,1,23.4,case_078.sql
+semantic,Scala,middle,Which source handles check whether access is allowed for voting records?,case_069.scala,,0,57.7,
+semantic,Scala,after_100k,Which source handles report unusual behavior trends for voting records?,case_070.scala,,0,59.5,
+semantic,Bash,opening,Which source handles identify duplicate records for food purchases?,case_071.sh,1,1,21.2,case_071.sh
+semantic,Bash,middle,Which source handles work out when entries time out for food purchases?,case_072.sh,1,2,25.7,case_072.sh; case_073.sh
+semantic,Bash,middle,Which source handles merge late arriving changes for food purchases?,case_073.sh,1,1,23.0,case_073.sh
+semantic,Bash,middle,Which source handles check whether access is allowed for food purchases?,case_074.sh,1,1,22.6,case_074.sh
+semantic,Bash,after_100k,Which source handles report unusual behavior trends for food purchases?,case_075.sh,,0,23.6,
+semantic,SQL,opening,Which source handles identify duplicate records for assembly machine events?,case_076.sql,1,1,21.9,case_076.sql
+semantic,SQL,middle,Which source handles work out when entries time out for assembly machine events?,case_077.sql,,0,24.7,
+semantic,SQL,middle,Which source handles merge late arriving changes for assembly machine events?,case_078.sql,,0,23.7,
+semantic,SQL,middle,Which source handles check whether access is allowed for assembly machine events?,case_079.sql,,0,22.4,
+semantic,SQL,after_100k,Which source handles report unusual behavior trends for assembly machine events?,case_080.sql,,0,23.4,
+semantic,R,opening,Which source handles identify duplicate records for ship route data?,case_081.r,,0,24.3,
+semantic,R,middle,Which source handles work out when entries time out for ship route data?,case_082.r,,0,23.6,
+semantic,R,middle,Which source handles merge late arriving changes for ship route data?,case_083.r,1,1,22.9,case_083.r
+semantic,R,middle,Which source handles check whether access is allowed for ship route data?,case_084.r,,0,22.5,
+semantic,R,after_100k,Which source handles report unusual behavior trends for ship route data?,case_085.r,,0,21.7,
+semantic,Lua,opening,Which source handles identify duplicate records for artifact catalog?,case_086.lua,,0,22.1,
+semantic,Lua,middle,Which source handles work out when entries time out for artifact catalog?,case_087.lua,,0,23.9,
+semantic,Lua,middle,Which source handles merge late arriving changes for artifact catalog?,case_088.lua,,0,57.9,
+semantic,Lua,middle,Which source handles check whether access is allowed for artifact catalog?,case_089.lua,,0,24.0,
+semantic,Lua,after_100k,Which source handles report unusual behavior trends for artifact catalog?,case_090.lua,,0,22.0,
+semantic,Julia,opening,Which source handles identify duplicate records for vehicle spaces?,case_091.jl,,1,20.3,case_076.sql
+semantic,Julia,middle,Which source handles work out when entries time out for vehicle spaces?,case_092.jl,2,2,26.0,case_077.sql; case_092.jl
+semantic,Julia,middle,Which source handles merge late arriving changes for vehicle spaces?,case_093.jl,1,2,22.7,case_093.jl; case_078.sql
+semantic,Julia,middle,Which source handles check whether access is allowed for vehicle spaces?,case_094.jl,,0,21.8,
+semantic,Julia,after_100k,Which source handles report unusual behavior trends for vehicle spaces?,case_095.jl,,0,22.1,
+semantic,Dart,opening,Which source handles identify duplicate records for medicine distribution?,case_096.dart,,0,21.2,
+semantic,Dart,middle,Which source handles work out when entries time out for medicine distribution?,case_097.dart,,0,22.8,
+semantic,Dart,middle,Which source handles merge late arriving changes for medicine distribution?,case_098.dart,,0,21.7,
+semantic,Dart,middle,Which source handles check whether access is allowed for medicine distribution?,case_099.dart,,0,21.4,
+semantic,Dart,after_100k,Which source handles report unusual behavior trends for medicine distribution?,case_100.dart,,0,53.6,
+identifier,Python,after_100k,summarize_anomaly_patterns_rail_reservation,case_005.py,1,1,54.3,case_005.py
+identifier,JavaScript,after_100k,summarize_anomaly_patterns_hospital_triage,case_010.js,1,1,56.3,case_010.js
+identifier,TypeScript,after_100k,summarize_anomaly_patterns_warehouse_inventory,case_015.ts,2,3,24.4,case_075.sh; case_015.ts; case_080.sql
+identifier,Go,after_100k,summarize_anomaly_patterns_weather_station,case_020.go,1,5,21.3,case_020.go; case_080.sql; case_075.sh
+identifier,Rust,after_100k,summarize_anomaly_patterns_bank_transfer,case_025.rs,1,2,55.5,case_025.rs; case_075.sh
+identifier,Java,after_100k,summarize_anomaly_patterns_satellite_telemetry,case_030.java,1,1,21.3,case_030.java
+identifier,C,after_100k,summarize_anomaly_patterns_school_enrollment,case_035.c,1,3,25.7,case_035.c; case_030.java; case_045.cs
+identifier,C++,after_100k,summarize_anomaly_patterns_video_streaming,case_040.cpp,1,2,23.6,case_040.cpp; case_075.sh
+identifier,C#,after_100k,summarize_anomaly_patterns_farm_irrigation,case_045.cs,1,1,21.9,case_045.cs
+identifier,Ruby,after_100k,summarize_anomaly_patterns_air_cargo,case_050.rb,1,4,54.6,case_050.rb; case_080.sql; case_075.sh
+identifier,Kotlin,after_100k,summarize_anomaly_patterns_power_grid,case_055.kt,1,2,58.6,case_055.kt; case_080.sql
+identifier,Swift,after_100k,summarize_anomaly_patterns_library_lending,case_060.swift,1,4,54.8,case_060.swift; case_075.sh; case_025.rs
+identifier,PHP,after_100k,summarize_anomaly_patterns_wildlife_tracking,case_065.php,2,6,20.5,case_061.php; case_065.php; case_063.php
+identifier,Scala,after_100k,summarize_anomaly_patterns_election_ballot,case_070.scala,1,1,53.0,case_070.scala
+identifier,Bash,after_100k,summarize_anomaly_patterns_restaurant_ordering,case_075.sh,1,1,21.4,case_075.sh
+identifier,SQL,after_100k,summarize_anomaly_patterns_factory_robotics,case_080.sql,1,1,19.0,case_080.sql
+identifier,R,after_100k,summarize_anomaly_patterns_marine_navigation,case_085.r,2,2,21.4,case_081.r; case_085.r
+identifier,Lua,after_100k,summarize_anomaly_patterns_museum_collection,case_090.lua,1,3,20.7,case_090.lua; case_080.sql; case_075.sh
+identifier,Julia,after_100k,summarize_anomaly_patterns_city_parking,case_095.jl,1,1,21.2,case_095.jl
+identifier,Dart,after_100k,summarize_anomaly_patterns_pharmacy_dispensing,case_100.dart,1,2,51.9,case_100.dart; case_075.sh
+negative,,,qzxv blorpt krindal,,,0,91.5,
+negative,,,nqjhvhh,,,0,86.6,
+negative,,,zzxxyy nonesuch token,,,0,20.7,
+negative,,,plinxor wamble nexth,,,0,18.9,
+negative,,,quorble snix variate,,,0,17.7,
+negative,,,glarbifizant cluster,,,0,118.9,
+negative,,,xqzq wumbulance,,,0,86.0,
+negative,,,frabnix jollo rec,,,0,51.1,
+negative,,,purple marmalade jellyfish orbit,,,0,52.2,
+negative,,,aqua elephant cardamom trumpet,,,0,51.7,
+negative,,,find the cathedral organ pipe tuning schedule,,,0,20.4,
+negative,,,search for lunar cheese recipes,,,0,50.6,
+negative,,,where is the glacier expedition passport list,,,0,82.9,
+negative,,,locate the circus acrobat costume budget,,,0,22.1,
+negative,,,which file computes asteroid mining royalties,,,0,19.6,
+negative,,,show the medieval castle moat census,,,0,17.5,
+negative,,,find the dinosaur fossil paint inventory,,,0,49.8,
+negative,,,who handles spaceship karaoke tickets,,,0,57.4,
+negative,,,where are the bakery croissant oven logs,,,0,54.9,
+negative,,,find the underwater orchestra seating chart,,,0,21.9,
